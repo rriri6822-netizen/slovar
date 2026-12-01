@@ -6,7 +6,7 @@
 <title>Словарь китайского</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff3f8,#1c0918);--pink:#ff5fa8;--soft:light-dark(#ffd9ea,#3a1433);
@@ -71,6 +71,33 @@ label.ck{display:inline-flex;align-items:center;gap:8px}
 label.ck input{width:20px;height:20px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
+/* ===== тема «min»: графит, белый, один оранжевый акцент ===== */
+html.min{--bg:#0f1011;--pink:#ff6a1a;--soft:#1d1f21;--card:#161819;--ink:#ecebe8;--mute:#8b8f93;--line:#2a2d30;--sun:#ff6a1a;--ok:#9fd356;--bad:#ff5a4f;color-scheme:dark}
+html.min body{font-family:"IBM Plex Sans",system-ui,sans-serif}
+html.min header{background:#0f1011;color:var(--ink);border-bottom:1px solid var(--line)}
+html.min h1{font-weight:600;letter-spacing:-.02em}
+html.min h1 .zh{color:var(--pink);opacity:1}
+html.min .count{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mute)}
+html.min nav button{background:transparent;color:var(--mute);border-radius:0;border-bottom:2px solid transparent;padding:12px 16px}
+html.min nav button[aria-selected=true]{background:transparent;color:var(--ink);border-bottom-color:var(--pink)}
+html.min .w,html.min .opt,html.min .chip,html.min input[type=search],html.min select{border-width:1px;border-radius:4px}
+html.min .w{border-radius:4px}
+html.min .w .p{color:var(--pink);font-family:"IBM Plex Mono",monospace;font-size:14px}
+html.min .w.known{border-color:var(--ok)}
+html.min .ic{border-radius:4px;background:transparent;border:1px solid var(--line)}
+html.min .ic.on{background:var(--ok);color:#0f1011;border-color:var(--ok)}
+html.min .btn{border-radius:4px;background:var(--ink);color:#0f1011;font-weight:600}
+html.min .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+html.min .btn.ok{background:var(--ok);color:#0f1011}
+html.min .chip[aria-pressed=true]{background:var(--ink);color:#0f1011;border-color:var(--ink)}
+html.min .face{border-radius:6px;box-shadow:none}
+html.min .front{border:1px solid var(--line);background:var(--card)}
+html.min .backf{background:var(--ink);color:#0f1011}
+html.min .backf .py{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--pink)}
+html.min .opt.right{background:rgba(159,211,86,.12)}
+html.min .opt.wrong{background:rgba(255,90,79,.12)}
+html.min #toast{border-radius:4px}
+
 @media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
 </style>
@@ -113,7 +140,8 @@ label.ck input{width:20px;height:20px}
 const STUDENTS={
   "polina-k4m7":{name:"Полина",sheet:"1rIysUZVyPV3Qn0o5mPwvOys16QpWfeWOhlh8GsLrONA"},
   "rita-p8x2":{name:"Рита",sheet:"1HHX_x42MLUSp5zZR5sAwWVKpYTUf81SzQ8T6Yo2nepM"},
-  "anya-t5q9":{name:"Аня",sheet:"1JYUi99FrOO2mM4-Pgw5kRlItUUv01KjM-E5gY1XvdHs"}
+  "anya-t5q9":{name:"Аня",sheet:"1JYUi99FrOO2mM4-Pgw5kRlItUUv01KjM-E5gY1XvdHs"},
+  "vlad-r7k2":{name:"Влад",sheet:"1zjI4pL7yO818qQDumuoRsk3XvNyHSlDZmXMHfXTiQJU",theme:"min"}
 };
 /* адрес веб-приложения Google Apps Script для прогресса; пусто — прогресс только в браузере */
 const PROGRESS_URL="";
@@ -249,6 +277,7 @@ window.addEventListener("hashchange",()=>location.reload());
 /* ===== старт ===== */
 if(!ST){fail("Откройте свою личную ссылку на словарь — её даст преподаватель.")}
 else{
+  if(ST.theme)document.documentElement.classList.add(ST.theme);
   $("title").innerHTML=`${esc(ST.name)} · словарь <span class="zh">词典</span>`;document.title=`Словарь · ${ST.name}`;
   loadSheet(ST.sheet).then(d=>{W=parse(d);
     if(!W.length){fail("Слов пока нет — преподаватель скоро их добавит.");return}
