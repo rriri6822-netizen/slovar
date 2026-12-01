@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Словарь китайского</title>
+<title>Кабинет · китайский</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@500;700&display=swap">
@@ -11,28 +11,29 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fff3f8,#1c0918);--pink:#ff5fa8;--soft:light-dark(#ffd9ea,#3a1433);
 --card:light-dark(#ffffff,#2a1026);--ink:light-dark(#2b0d25,#ffe9f4);--mute:light-dark(#8a5a7c,#c79bb9);
---line:light-dark(#f6c3dc,#4d1d45);--sun:#ffd23f;--ok:light-dark(#0f8a5f,#5fe0a8);--bad:light-dark(#c8264f,#ff7f9c)}
+--line:light-dark(#f6c3dc,#4d1d45);--sun:#ffd23f;--ok:light-dark(#0f8a5f,#5fe0a8);--bad:light-dark(#c8264f,#ff7f9c);--r:18px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
 .zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-header{background:var(--pink);color:#2b0d25;padding:clamp(22px,4vw,44px) max(5vw,16px) 0}
+header{background:var(--pink);color:#2b0d25;padding:clamp(22px,4vw,40px) max(5vw,16px) 0}
 .top{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
-h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
 h1 .zh{font-size:.8em;margin-left:.25em;opacity:.85}
+h2{font-size:22px;margin:0 0 12px}
 .count{font-weight:500}
-nav{max-width:1100px;margin:18px auto 0;display:flex;gap:6px;flex-wrap:wrap;min-height:20px}
-nav button{font:inherit;font-weight:700;border:0;border-radius:16px 16px 0 0;padding:12px 20px;min-height:44px;background:#ffc2de;color:#2b0d25;cursor:pointer}
+nav{max-width:1100px;margin:18px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;font:inherit;font-weight:700;border:0;border-radius:16px 16px 0 0;padding:12px 18px;min-height:44px;background:#ffc2de;color:#2b0d25;cursor:pointer}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{max-width:1100px;margin:0 auto;padding:22px max(5vw,16px) 60px}
 .msg{padding:50px 0;text-align:center;font-size:18px;color:var(--mute);max-width:560px;margin:0 auto}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 input[type=search],select{flex:1 1 220px;font:inherit;font-size:16px;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
-input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{font:inherit;font-size:15px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
-.w{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-content:start}
+.w{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-content:start}
 .w.known{border-color:var(--ok)}
 .w .h{font-size:30px;line-height:1.2;font-weight:700}
 .w .p{color:var(--pink);font-weight:500;grid-column:1}
@@ -42,7 +43,7 @@ input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid 
 .ic{border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:12px;cursor:pointer;display:grid;place-items:center}
 .ic svg{width:22px;height:22px}
 .ic.on{background:var(--ok);color:#fff}
-.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none}
 .btn.alt{background:var(--soft);color:var(--ink)}
 .btn.ok{background:var(--ok);color:#fff}
 .stage{display:grid;justify-items:center;gap:16px}
@@ -69,10 +70,33 @@ input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid 
 .score{font-size:15px;color:var(--mute)}
 label.ck{display:inline-flex;align-items:center;gap:8px}
 label.ck input{width:20px;height:20px}
+/* главная */
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:10px;align-content:start}
+.tile .num{font-size:44px;font-weight:800;line-height:1}
+.tile .lab{color:var(--mute)}
+.meter{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.hw{display:grid;gap:12px}
+.hwi{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:start}
+.hwi .les{font-weight:700}
+.hwi .txt{grid-column:1/-1}
+.badge{font-size:14px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.badge.ok{background:var(--ok);color:#fff}
+.badge.due{background:var(--sun);color:#2b0d25}
+.lesrow{display:grid;grid-template-columns:7em 1fr 4.5em;gap:12px;align-items:center;padding:8px 0}
+.lesrow b{font-weight:600}.lesrow span{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;background:#19c3dc;color:#fff;border-radius:var(--r);padding:clamp(20px,4vw,40px);overflow:hidden}
+.game h2{font-size:clamp(26px,4vw,38px);line-height:1.1}
+.game p{margin:0 0 16px}
+.game svg{width:100%;height:auto}
+.game .btn{background:#ff4b2b;color:#fff}
+@media(max-width:700px){.game{grid-template-columns:1fr}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
-/* ===== тема «min»: графит, белый, один оранжевый акцент ===== */
-html.min{--bg:#0f1011;--pink:#ff6a1a;--soft:#1d1f21;--card:#161819;--ink:#ecebe8;--mute:#8b8f93;--line:#2a2d30;--sun:#ff6a1a;--ok:#9fd356;--bad:#ff5a4f;color-scheme:dark}
+@media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
+@media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
+/* ===== тема «тёмный»: графит, белый, оранжевый акцент ===== */
+html.min{--bg:#0f1011;--pink:#ff6a1a;--soft:#1d1f21;--card:#161819;--ink:#ecebe8;--mute:#8b8f93;--line:#2a2d30;--sun:#ff6a1a;--ok:#9fd356;--bad:#ff5a4f;--r:4px;color-scheme:dark}
 html.min body{font-family:"IBM Plex Sans",system-ui,sans-serif}
 html.min header{background:#0f1011;color:var(--ink);border-bottom:1px solid var(--line)}
 html.min h1{font-weight:600;letter-spacing:-.02em}
@@ -80,10 +104,8 @@ html.min h1 .zh{color:var(--pink);opacity:1}
 html.min .count{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mute)}
 html.min nav button{background:transparent;color:var(--mute);border-radius:0;border-bottom:2px solid transparent;padding:12px 16px}
 html.min nav button[aria-selected=true]{background:transparent;color:var(--ink);border-bottom-color:var(--pink)}
-html.min .w,html.min .opt,html.min .chip,html.min input[type=search],html.min select{border-width:1px;border-radius:4px}
-html.min .w{border-radius:4px}
-html.min .w .p{color:var(--pink);font-family:"IBM Plex Mono",monospace;font-size:14px}
-html.min .w.known{border-color:var(--ok)}
+html.min .w,html.min .opt,html.min .chip,html.min .tile,html.min .hwi,html.min input[type=search],html.min select{border-width:1px;border-radius:4px}
+html.min .w .p{font-family:"IBM Plex Mono",monospace;font-size:14px}
 html.min .ic{border-radius:4px;background:transparent;border:1px solid var(--line)}
 html.min .ic.on{background:var(--ok);color:#0f1011;border-color:var(--ok)}
 html.min .btn{border-radius:4px;background:var(--ink);color:#0f1011;font-weight:600}
@@ -94,30 +116,34 @@ html.min .face{border-radius:6px;box-shadow:none}
 html.min .front{border:1px solid var(--line);background:var(--card)}
 html.min .backf{background:var(--ink);color:#0f1011}
 html.min .backf .py{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--pink)}
-html.min .opt.right{background:rgba(159,211,86,.12)}
-html.min .opt.wrong{background:rgba(255,90,79,.12)}
-html.min #toast{border-radius:4px}
-
-@media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}}
-@media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
+html.min .tile .num{font-family:"IBM Plex Mono",monospace;font-weight:500}
+html.min .meter{border-radius:0}html.min .meter i{border-radius:0}
+html.min .badge{border-radius:2px;font-family:"IBM Plex Mono",monospace;font-weight:500}
+html.min .badge.ok{color:#0f1011}
+html.min .game{background:#161819;border:1px solid var(--line)}
+html.min .game .btn{background:var(--pink);color:#0f1011}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1 id="title">Мой словарь <span class="zh">词典</span></h1><div class="count" id="count"></div></div>
+  <div class="top"><h1 id="title">Кабинет <span class="zh">学习</span></h1><div class="count" id="count"></div></div>
   <nav role="tablist" id="nav" hidden>
-    <button role="tab" data-tab="list" aria-selected="true">Словарь</button>
+    <button role="tab" data-tab="home" aria-selected="true">Главная</button>
+    <button role="tab" data-tab="list" aria-selected="false">Словарь</button>
     <button role="tab" data-tab="cards" aria-selected="false">Карточки</button>
     <button role="tab" data-tab="quiz" aria-selected="false">Тест</button>
+    <button role="tab" data-tab="hw" aria-selected="false">Домашка</button>
+    <button role="tab" data-tab="game" aria-selected="false" id="gameTab">Игра</button>
   </nav>
 </header>
 <main>
-  <div class="msg" id="msg">Загружаю словарь…</div>
+  <div class="msg" id="msg">Загружаю кабинет…</div>
   <div id="app" hidden>
-  <div class="chips" id="chips"></div>
-  <section id="v-list"><div class="bar"><input type="search" id="q" placeholder="Поиск: иероглиф, пиньинь или перевод" aria-label="Поиск"></div><div class="grid" id="grid"></div></section>
+  <section id="v-home"><div class="home" id="homeTiles"></div><h2 style="margin-top:28px">Прогресс по урокам</h2><div class="tile" id="lessons"></div></section>
+  <section id="v-list" hidden><div class="chips" id="chips"></div><div class="bar"><input type="search" id="q" placeholder="Поиск: иероглиф, пиньинь или перевод" aria-label="Поиск"></div><div class="grid" id="grid"></div></section>
   <section id="v-cards" hidden><div class="stage">
     <div class="row"><select id="side" aria-label="Что показывать сначала" style="flex:none"><option value="zh">Сначала иероглиф</option><option value="ru">Сначала перевод</option></select>
+    <select id="ctopic" aria-label="Урок" style="flex:none"></select>
     <label class="chip ck"><input type="checkbox" id="onlyNew"> Только невыученные</label></div>
     <button class="flip" id="flip" aria-label="Перевернуть карточку"><div class="in"><div class="face front" id="ff"></div><div class="face backf" id="fb"></div></div></button>
     <div class="hint">Нажмите на карточку, чтобы перевернуть</div>
@@ -125,9 +151,17 @@ html.min #toast{border-radius:4px}
     <div class="row"><button class="btn alt" id="prev">← Назад</button><button class="btn alt" id="say">Слушать</button><button class="btn ok" id="know">Знаю ✓</button><button class="btn" id="next">Дальше →</button></div>
     <button class="btn alt" id="shuf">Перемешать</button></div></section>
   <section id="v-quiz" hidden><div class="stage">
-    <select id="qmode" aria-label="Тип вопроса" style="flex:none"><option value="zh">Иероглиф → перевод</option><option value="ru">Перевод → иероглиф</option><option value="py">Иероглиф → пиньинь</option></select>
+    <div class="row"><select id="qmode" aria-label="Тип вопроса" style="flex:none"><option value="zh">Иероглиф → перевод</option><option value="ru">Перевод → иероглиф</option><option value="py">Иероглиф → пиньинь</option></select>
+    <select id="qtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="face front qcard" id="qq"></div><div class="opts" id="opts"></div><div class="score" id="score"></div>
     <button class="btn" id="qnext" hidden>Следующий вопрос →</button></div></section>
+  <section id="v-hw" hidden><h2>Домашние задания</h2><div class="hw" id="hwList"></div></section>
+  <section id="v-game" hidden><div class="game">
+    <div><h2><span class="zh">宝藏之旅</span><br>Путешествие за сокровищем</h2>
+    <p id="gameInfo"></p><a class="btn" id="gameLink" href="#">Играть →</a></div>
+    <svg viewBox="0 0 400 260" aria-hidden="true"><rect width="400" height="260" rx="20" fill="#0fa3c4"/>
+    <path d="M40 200 L120 150 L210 190 L290 110 L360 60" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" fill="none"/>
+    <g id="isles"></g></svg></div></section>
   </div>
 </main>
 <div id="toast" hidden></div>
@@ -136,16 +170,10 @@ html.min #toast{border-radius:4px}
 <script>
 {
 /* ===== НАСТРОЙКИ ===== */
-/* ключ из ссылки (#ключ) → имя и id Google-таблицы ученицы */
-const STUDENTS={
-  "polina-k4m7":{name:"Полина",sheet:"1rIysUZVyPV3Qn0o5mPwvOys16QpWfeWOhlh8GsLrONA"},
-  "rita-p8x2":{name:"Рита",sheet:"1HHX_x42MLUSp5zZR5sAwWVKpYTUf81SzQ8T6Yo2nepM"},
-  "anya-t5q9":{name:"Аня",sheet:"1JYUi99FrOO2mM4-Pgw5kRlItUUv01KjM-E5gY1XvdHs"},
-  "vlad-r7k2":{name:"Влад",sheet:"1zjI4pL7yO818qQDumuoRsk3XvNyHSlDZmXMHfXTiQJU",theme:"min"}
-};
+/* таблица «Кабинеты учеников»: листы «Ученики» и «ДЗ» */
+const CONFIG_SHEET="10YXSqEhgrK44XJG_ZyQnMJkOFLWyw8wCaPac4TDuVeI";
 /* адрес веб-приложения Google Apps Script для прогресса; пусто — прогресс только в браузере */
 const PROGRESS_URL="";
-/* озвучка, записанная заранее: иероглифы → файл в папке audio */
 const AUD=window.AUDIO_DATA||{};
 
 const $=id=>document.getElementById(id);
@@ -156,9 +184,8 @@ const tickIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3000)}
 function fail(m){$("msg").textContent=m;$("msg").hidden=false;$("app").hidden=true;$("nav").hidden=true}
 
-const key=decodeURIComponent(location.hash.slice(1));
-const ST=STUDENTS[key];
-let W=[],topic="",tab="list",known=new Set();
+const key=decodeURIComponent(location.hash.slice(1).split("/")[0]);
+let ST=null,W=[],HW=[],tab="home",topic="",known=new Set();
 const LS="zh-known-"+key;
 try{known=new Set(JSON.parse(localStorage.getItem(LS)||"[]"))}catch(e){}
 
@@ -183,49 +210,84 @@ function saveKnown(){
   try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
   if(!PROGRESS_URL)return;
   clearTimeout(sendT);sendT=setTimeout(()=>{
-    const mine=W.filter(w=>known.has(w.h)).map(w=>w.h);
+    const mine=W.filter(w=>known.has(w.h));const by={};
+    for(const t of topics())by[t]=`${mine.filter(w=>w.t===t).length}/${W.filter(w=>w.t===t).length}`;
     fetch(PROGRESS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
-      body:JSON.stringify({student:ST.name,key,known:mine,total:W.length})}).catch(()=>{});
+      body:JSON.stringify({student:ST.name,key,known:mine.map(w=>w.h),total:W.length,lessons:by})}).catch(()=>{});
   },1500);
 }
 function toggleKnown(h,force){const on=force??!known.has(h);on?known.add(h):known.delete(h);saveKnown();renderAll()}
 
-/* ===== загрузка слов из Google-таблицы ===== */
-function loadSheet(id){
+/* ===== Google-таблицы ===== */
+function gviz(id,sheet){
   return new Promise((res,rej)=>{
     const cb="gv"+Math.random().toString(36).slice(2);const s=document.createElement("script");
     const t=setTimeout(()=>{cleanup();rej("timeout")},15000);
     function cleanup(){clearTimeout(t);delete window[cb];s.remove()}
     window[cb]=d=>{cleanup();d&&d.status!=="error"?res(d):rej("error")};
     s.onerror=()=>{cleanup();rej("net")};
-    s.src=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1&tq=${encodeURIComponent("select *")}`;
+    s.src=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1${sheet?"&sheet="+encodeURIComponent(sheet):""}&tq=${encodeURIComponent("select *")}`;
     document.head.appendChild(s);
   });
 }
-function parse(d){
-  const cols=d.table.cols.map(c=>String(c.label||"").toLowerCase());
-  const find=(re,def)=>{const i=cols.findIndex(c=>re.test(c));return i<0?def:i};
-  const iH=find(/иерог/,0),iP=find(/пинь|pinyin/,1),iR=find(/перев/,2),iE=find(/пример/,3),iT=find(/тема|урок/,-1);
-  const val=(r,i)=>i<0?"":String(r.c?.[i]?.v??"").trim();
+function table(d){
+  const cols=d.table.cols.map(c=>String(c.label||"").toLowerCase().trim());
+  const rows=(d.table.rows||[]).map(r=>cols.map((_,i)=>{const c=r.c?.[i];return String(c?.f??c?.v??"").trim()}));
+  return {cols,rows,col:(re,def=-1)=>{const i=cols.findIndex(c=>re.test(c));return i<0?def:i}};
+}
+function parseWords(d){
+  const T=table(d),iH=T.col(/иерог/,0),iP=T.col(/пинь|pinyin/,1),iR=T.col(/перев/,2),iE=T.col(/пример/,3),iT=T.col(/тема|урок/);
   const seen=new Set(),out=[];
-  for(const r of d.table.rows||[]){const h=val(r,iH);if(!h||seen.has(h))continue;seen.add(h);
-    out.push({h,p:val(r,iP),r:val(r,iR),e:val(r,iE),t:val(r,iT)})}
+  for(const r of T.rows){const h=r[iH];if(!h||seen.has(h))continue;seen.add(h);
+    out.push({h,p:r[iP]||"",r:r[iR]||"",e:iE<0?"":r[iE]||"",t:iT<0?"":r[iT]||""})}
   return out;
 }
 
 /* ===== отрисовка ===== */
+const topics=()=>[...new Set(W.map(w=>w.t).filter(Boolean))];
 const pool=()=>W.filter(w=>!topic||w.t===topic);
 function renderAll(){
-  $("count").textContent=`${W.length} слов · выучено ${W.filter(w=>known.has(w.h)).length}`;
-  const T=[...new Set(W.map(w=>w.t).filter(Boolean))];
+  const k=W.filter(w=>known.has(w.h)).length;
+  $("count").textContent=`${W.length} слов · выучено ${k}`;
+  home();
+  const T=topics();
   $("chips").hidden=!T.length;
   $("chips").innerHTML=[["Все",""],...T.map(t=>[t,t])].map(([n,v])=>`<button class="chip" data-t="${esc(v)}" aria-pressed="${v===topic}">${esc(n)} · ${v?W.filter(w=>w.t===v).length:W.length}</button>`).join("");
+  const opts=[["Все уроки",""],...T.map(t=>[t,t])].map(([n,v])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("");
+  for(const id of ["ctopic","qtopic"]){$(id).innerHTML=opts;$(id).value=topic;$(id).hidden=!T.length}
   list();card();
+}
+function home(){
+  const k=W.filter(w=>known.has(w.h)).length,pct=W.length?Math.round(k/W.length*100):0;
+  const open=HW.filter(h=>!/провер|сдан|готов/i.test(h.status));
+  const nextHw=open[0]||HW[0];
+  $("homeTiles").innerHTML=`
+    <div class="tile"><div class="lab">Выучено слов</div><div class="num">${k} <span style="font-size:20px;color:var(--mute)">из ${W.length}</span></div><div class="meter"><i style="width:${pct}%"></i></div><button class="btn alt" data-go="cards">Учить карточки →</button></div>
+    <div class="tile"><div class="lab">Домашка</div>${nextHw?`<div><b>${esc(nextHw.lesson)}</b> · <span class="badge ${badgeCls(nextHw.status)}">${esc(nextHw.status||"Задано")}</span></div><div>${esc(nextHw.task)}</div>${nextHw.due?`<div class="hint">Срок: ${esc(nextHw.due)}</div>`:""}`:`<div class="hint">Пока ничего не задано</div>`}<button class="btn alt" data-go="hw">Все задания →</button></div>
+    ${ST.islands>0?`<div class="tile"><div class="lab">Игра</div><div><span class="zh" style="font-size:24px;font-weight:700">宝藏之旅</span></div><div>Открыто островов: <b>${Math.min(ST.islands,5)} из 5</b></div><button class="btn alt" data-go="game">Играть →</button></div>`:""}
+    ${ST.note?`<div class="tile"><div class="lab">От преподавателя</div><div>${esc(ST.note)}</div></div>`:""}`;
+  const T=topics();
+  $("lessons").innerHTML=T.length?T.map(t=>{const all=W.filter(w=>w.t===t),kn=all.filter(w=>known.has(w.h)).length,p=all.length?Math.round(kn/all.length*100):0;
+    return `<div class="lesrow"><b>${esc(t)}</b><div class="meter"><i style="width:${p}%"></i></div><span>${kn}/${all.length}</span></div>`}).join("")
+    :`<div class="lesrow"><b>Все слова</b><div class="meter"><i style="width:${pct}%"></i></div><span>${k}/${W.length}</span></div>`;
+}
+const badgeCls=s=>/провер|сдан|готов/i.test(s)?"ok":/задан|^$/i.test(s||"")?"due":"";
+function hw(){
+  $("hwList").innerHTML=HW.length?HW.map(h=>`<div class="hwi"><div class="les">${esc(h.lesson)}</div><span class="badge ${badgeCls(h.status)}">${esc(h.status||"Задано")}</span>
+    <div class="txt">${esc(h.task)}</div>${h.due?`<div class="hint">Срок: ${esc(h.due)}</div>`:""}</div>`).join("")
+    :'<div class="msg">Домашних заданий пока нет.</div>';
+}
+function game(){
+  const n=Math.max(0,Math.min(5,ST.islands));
+  $("gameInfo").textContent=n>=5?"Все острова открыты. Плыви от острова к острову и собери 5 печатей!":`Открыто островов: ${n} из 5. Новые острова откроются после следующих уроков.`;
+  $("gameLink").href=`game.html?k=${encodeURIComponent(key)}&max=${n}`;
+  const P=[[40,200],[120,150],[210,190],[290,110],[360,60]];
+  $("isles").innerHTML=P.map(([x,y],i)=>`<ellipse cx="${x}" cy="${y+8}" rx="30" ry="12" fill="#ffe2a1"/><ellipse cx="${x}" cy="${y+4}" rx="22" ry="8" fill="${i<n?"#7cd06b":"#9aa"}"/>${i<n?"":`<text x="${x}" y="${y-8}" text-anchor="middle" font-size="16">🔒</text>`}`).join("");
 }
 function list(){
   const q=plain($("q").value);
   const items=pool().filter(w=>!q||plain(w.h+w.p+w.r).includes(q));
-  $("grid").innerHTML=items.length?items.map((w,i)=>`<div class="w${known.has(w.h)?" known":""}">
+  $("grid").innerHTML=items.length?items.map(w=>`<div class="w${known.has(w.h)?" known":""}">
     <div class="h zh">${esc(w.h)}</div>
     <div class="acts"><button class="ic" data-say="${esc(w.h)}" aria-label="Слушать">${speakIcon}</button>
     <button class="ic${known.has(w.h)?" on":""}" data-k="${esc(w.h)}" aria-label="Отметить выученным">${tickIcon}</button></div>
@@ -253,12 +315,16 @@ function quiz(){
   $("qq").innerHTML=m==="ru"?`<div class="big ru">${esc(a.r)}</div>`:`<div class="big zh">${esc(a.h)}</div>`;
   $("opts").innerHTML=opts.map(w=>`<button class="opt${m==="ru"?" zh":""}" data-ok="${w===a}">${esc(show(w))}</button>`).join("");
 }
-function showTab(t){tab=t;for(const b of $("nav").children)b.setAttribute("aria-selected",b.dataset.tab===t);for(const v of ["list","cards","quiz"])$("v-"+v).hidden=v!==t}
+function showTab(t){tab=t;for(const b of $("nav").children)b.setAttribute("aria-selected",b.dataset.tab===t);for(const v of ["home","list","cards","quiz","hw","game"])$("v-"+v).hidden=v!==t;
+  if(location.hash!=="#"+key+(t==="home"?"":"/"+t))history.replaceState(null,"","#"+key+(t==="home"?"":"/"+t))}
+function setTopic(t){topic=t;renderAll();buildDeck();quiz()}
 
 /* ===== события ===== */
 const byH=h=>W.find(w=>w.h===h);
 $("nav").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab)};
-$("chips").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;topic=b.dataset.t;renderAll();buildDeck();quiz()};
+$("homeTiles").onclick=e=>{const b=e.target.closest("[data-go]");if(b)showTab(b.dataset.go)};
+$("chips").onclick=e=>{const b=e.target.closest("[data-t]");if(b)setTopic(b.dataset.t)};
+$("ctopic").onchange=e=>setTopic(e.target.value);$("qtopic").onchange=e=>setTopic(e.target.value);
 $("q").oninput=list;
 $("grid").onclick=e=>{const s=e.target.closest("[data-say]");if(s){say(byH(s.dataset.say));return}const k=e.target.closest("[data-k]");if(k)toggleKnown(k.dataset.k)};
 $("flip").onclick=()=>$("flip").classList.toggle("back");
@@ -272,19 +338,30 @@ $("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||$("opts").dataset.
 $("qnext").onclick=quiz;$("qmode").onchange=quiz;
 document.addEventListener("keydown",e=>{if(tab!=="cards"||e.target.matches("input,select"))return;
   if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key===" "){e.preventDefault();$("flip").classList.toggle("back")}});
-window.addEventListener("hashchange",()=>location.reload());
 
 /* ===== старт ===== */
-if(!ST){fail("Откройте свою личную ссылку на словарь — её даст преподаватель.")}
-else{
+if(!key){fail("Откройте свою личную ссылку на кабинет — её даст преподаватель.")}
+else gviz(CONFIG_SHEET,"Ученики").then(d=>{
+  const T=table(d),iK=T.col(/ключ/,0),iN=T.col(/имя/,1),iS=T.col(/словар|таблиц/,2),iSt=T.col(/стиль/,3),iI=T.col(/остров/,4),iNo=T.col(/заметк/);
+  const r=T.rows.find(r=>r[iK]===key);
+  if(!r)throw "nokey";
+  ST={name:r[iN]||"",sheet:r[iS]||"",theme:/т[её]мн|min/i.test(r[iSt]||"")?"min":"",islands:parseInt(r[iI],10)||0,note:iNo<0?"":r[iNo]||""};
   if(ST.theme)document.documentElement.classList.add(ST.theme);
-  $("title").innerHTML=`${esc(ST.name)} · словарь <span class="zh">词典</span>`;document.title=`Словарь · ${ST.name}`;
-  loadSheet(ST.sheet).then(d=>{W=parse(d);
-    if(!W.length){fail("Слов пока нет — преподаватель скоро их добавит.");return}
-    $("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;renderAll();buildDeck();quiz();
-    if(PROGRESS_URL&&known.size)saveKnown();
-  }).catch(()=>fail("Не получилось загрузить слова. Проверьте интернет и обновите страницу."));
-}
+  $("title").innerHTML=`${esc(ST.name)} · кабинет <span class="zh">学习</span>`;document.title=`Кабинет · ${ST.name}`;
+  if(ST.islands<=0)$("gameTab").hidden=true;
+  return Promise.all([
+    ST.sheet?gviz(ST.sheet).then(parseWords):Promise.resolve([]),
+    gviz(CONFIG_SHEET,"ДЗ").then(d=>{const T=table(d),iK=T.col(/ключ/,0),iL=T.col(/урок/,1),iT=T.col(/задан/,2),iD=T.col(/срок/,3),iS=T.col(/статус/,4);
+      return T.rows.filter(r=>r[iK]===key&&r[iT]).map(r=>({lesson:r[iL]||"",task:r[iT],due:iD<0?"":r[iD]||"",status:iS<0?"":r[iS]||""})).reverse()}).catch(()=>[])
+  ]);
+}).then(([words,hwRows])=>{
+  W=words;HW=hwRows;
+  $("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;
+  renderAll();hw();game();buildDeck();quiz();
+  const sub=location.hash.split("/")[1];showTab(["list","cards","quiz","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
+  if(PROGRESS_URL&&known.size)saveKnown();
+}).catch(e=>fail(e==="nokey"?"Такой ссылки нет. Попросите у преподавателя актуальную ссылку.":"Не получилось загрузить кабинет. Проверьте интернет и обновите страницу."));
+window.addEventListener("hashchange",()=>{if(decodeURIComponent(location.hash.slice(1).split("/")[0])!==key)location.reload()});
 }
 </script>
 </body>

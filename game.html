@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝藏之旅 — приключение</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;600;800&family=Noto+Sans+SC:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#19c3dc,#0b5e78);--sea2:light-dark(#0fa3c4,#084a60);--bg:light-dark(#fff4d6,#1c1410);
+--card:light-dark(#fff,#2b211b);--ink:light-dark(#2a1608,#fff1dc);--soft:light-dark(#7a5a3a,#d8b98f);
+--red:#ff4b2b;--red2:#c62e12;--gold:#ffc61a;--gold2:#d99a00;--sand:#ffe2a1;--ok:#14a36a;--bad:#e5334b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif;font-weight:500}
+.hud{background:var(--red);color:#fff;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;box-shadow:0 5px 0 var(--red2)}
+.hud h1{margin:0;font:clamp(22px,3.6vw,34px)/1.05 "Russo One",sans-serif;letter-spacing:.5px}
+.hud h1 .zh{color:var(--gold);font-size:1.15em}
+.pill{background:rgba(0,0,0,.22);border-radius:99px;padding:6px 14px;font-weight:800;white-space:nowrap;color:#fff;text-decoration:none}
+.snd{color:#fff;min-height:36px;font-size:15px}.snd[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.wow{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font:clamp(48px,10vw,96px)/1 "Russo One",sans-serif;color:var(--gold);-webkit-text-stroke:3px var(--red2);pointer-events:none;z-index:8;animation:wow .9s ease-out forwards}
+@keyframes wow{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}30%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
+.hud .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wrap{max-width:1100px;margin:auto;padding:18px max(4vw,14px) 40px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 18px;color:inherit}
+button:focus-visible,.isle:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.btn{background:var(--red);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--red2)}
+.btn.gold{background:var(--gold);color:#2a1608;box-shadow:0 4px 0 var(--gold2)}
+.btn.ghost{background:var(--sand);color:#2a1608;box-shadow:0 4px 0 #d9b56a}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.map{border-radius:28px;overflow:hidden;box-shadow:0 10px 0 var(--sea2);background:var(--sea)}
+.map svg{display:block;width:100%;height:auto}
+.isle{cursor:pointer;outline:none}
+.isle.locked{cursor:not-allowed}
+.isle:not(.locked):hover .bob{transform:translateY(-6px)}
+.bob{transition:transform .25s}
+.hero-pin{animation:hop 1.4s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-8px)}}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:18px}
+.intro p{margin:0;color:var(--soft)}
+@media(max-width:600px){.intro{grid-template-columns:minmax(0,1fr)}}
+.level{display:grid;gap:16px}
+.scene{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.scene svg{display:block;width:100%;height:auto}
+.bubble{position:absolute;right:4%;top:6%;max-width:52%;background:#fff;color:#2a1608;border-radius:18px;padding:10px 14px;font-weight:600;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bubble .zh{font-size:clamp(18px,2.6vw,26px);display:block;line-height:1.25}
+.bubble small{color:#a0522d;font-weight:600}
+@media(max-width:560px){.bubble{position:static;max-width:none;border-radius:0}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.hearts{font-size:26px;letter-spacing:2px;color:var(--red)}
+.steps{display:flex;gap:6px}.steps i{width:22px;height:10px;border-radius:5px;background:var(--sand)}.steps i.ok{background:var(--ok)}.steps i.no{background:var(--bad)}
+.quest{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 8px 0 #e5c477;display:grid;gap:14px}
+.quest h2{margin:0;font:22px/1.2 "Russo One",sans-serif}
+.q .zh{font-size:clamp(26px,4vw,36px)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{background:var(--sand);color:#2a1608;text-align:left;font-weight:600;box-shadow:0 4px 0 #d9b56a;padding:12px 16px}
+.opt .zh{font-size:24px}
+.opt.right{background:var(--ok);color:#fff;box-shadow:0 4px 0 #0b6d46}
+.opt.wrong{background:var(--bad);color:#fff;box-shadow:0 4px 0 #9b1d2e}
+.opt:disabled{cursor:default}
+.answer{min-height:70px;border:3px dashed #e5c477;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tile{background:var(--gold);color:#2a1608;box-shadow:0 4px 0 var(--gold2);padding:6px 14px;line-height:1.15}
+.answer .tile{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2)}
+.tile .zh{font-size:26px;display:block}.tile small{font-size:13px}
+.fb{border-radius:14px;padding:12px 16px;font-weight:600}
+.fb.ok{background:color-mix(in srgb,var(--ok) 18%,transparent)}.fb.bad{background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.fb b{font-size:18px}
+.note{font-size:13px;color:var(--soft)}
+.end{text-align:center;background:var(--card);border-radius:28px;padding:30px 18px;box-shadow:0 10px 0 #e5c477;display:grid;gap:12px;justify-items:center}
+.end .zh.big{font-size:clamp(48px,9vw,84px);color:var(--red);line-height:1}
+.end h2{margin:0;font:clamp(24px,4vw,34px)/1.1 "Russo One",sans-serif}
+.stamps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stamp{width:64px;height:64px;border-radius:50%;border:4px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:30px;transform:rotate(-12deg)}
+.stamp.off{opacity:.25;border-style:dashed}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,520px);background:#2a1608;color:#fff;padding:14px 18px;border-radius:16px;z-index:9;box-shadow:0 6px 0 var(--red);display:none}
+@media(prefers-reduced-motion:reduce){.hero-pin,.bob{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hud">
+  <a class="pill" id="backCab" href="./">← Кабинет</a>
+  <h1><span class="zh">宝藏之旅</span> Путешествие за сокровищем</h1>
+  <div class="sp"><button class="pill snd" id="musBtn" aria-pressed="false">🎵 Музыка</button><button class="pill snd" id="sfxBtn" aria-pressed="true">🔔 Звуки</button><span class="pill" id="coins">🪙 0</span><span class="pill" id="stampsPill">🏮 0/5</span></div>
+</div>
+<div class="wrap" id="app"></div>
+<div id="toast"></div>
+<script>
+{
+/* параметры из кабинета: k — ключ ученика, max — сколько островов открыл преподаватель */
+const PRM=new URLSearchParams(location.search);
+const KEY=(PRM.get('k')||'').replace(/[^a-z0-9-]/gi,'');
+const MAX=Math.max(0,Math.min(5,parseInt(PRM.get('max')??'5',10)||0));
+const STORE='baozang'+(KEY?'-'+KEY:''),STORE_SND='baozangSnd'+(KEY?'-'+KEY:'');
+document.getElementById('backCab').href='./'+(KEY?'#'+KEY:'');
+
+/* q: {t:'mc', ask, py?, ru?, o:[...], a:index, why} | {t:'b', ru, w:['汉|py',...], why} */
+const LV=[
+{id:'hi',name:'Остров Знакомств',zh:'你好岛',stamp:'你',npc:{k:'王玉',hair:'#2a1a12',shirt:'#ff6fb0',st:'long'},sky:['#ffd36e','#ff9a5a'],ground:'#7cd06b',
+ hello:['你好！我叫王玉。','Nǐ hǎo! Wǒ jiào Wáng Yù.','Привет! Я Ван Юй. Ответь на мои вопросы — и получишь печать!'],
+ q:[
+ {t:'mc',ask:'你好！你叫什么名字？',py:'Nǐ hǎo! Nǐ jiào shénme míngzi?',o:['我叫安娜。','我是叫安娜。','安娜我叫。'],a:0,why:'叫 + имя: 我叫安娜。 是 и 叫 вместе не ставятся.'},
+ {t:'mc',ask:'Как сказать «Рад познакомиться»?',o:['认识你很高兴。','你很高兴。','高兴认识很。'],a:0,why:'认识你很高兴 — «знакомство с тобой очень радует». 你很高兴 = «ты рад».'},
+ {t:'mc',ask:'请问',ru:'Как читается?',o:['qǐngwèn','qīngwén','jǐngmèn'],a:0,why:'请问 qǐngwèn — «скажите, пожалуйста».'},
+ {t:'mc',ask:'我___王。',ru:'Моя фамилия — Ван.',o:['姓','叫','的'],a:0,why:'Фамилию называют через 姓: 我姓王。'},
+ {t:'b',ru:'Как тебя зовут?',w:['你|nǐ','叫|jiào','什么|shénme','名字|míngzi','？|'],why:'你叫什么名字？ — вопросительное слово стоит на месте ответа.'},
+ {t:'mc',ask:'Вы случайно толкнули человека. Что скажете?',o:['对不起！','你呢？','认识！'],a:0,why:'对不起 duìbuqǐ — «извините».'}
+ ]},
+{id:'world',name:'Порт Стран',zh:'世界港',stamp:'国',npc:{k:'马克',hair:'#e8b84a',shirt:'#3d6fd9',st:'short'},sky:['#8fe3ff','#38b6ff'],ground:'#ffd98a',
+ hello:['你好！我是马克，我是美国人。','Nǐ hǎo! Wǒ shì Mǎkè, wǒ shì Měiguó rén.','Я Марк из Америки. Корабли отсюда плывут во все страны!'],
+ q:[
+ {t:'mc',ask:'你是哪国人？',py:'Nǐ shì nǎ guó rén?',o:['我是俄罗斯人。','我是俄罗斯。','我住在俄罗斯人。'],a:0,why:'Национальность = страна + 人: 俄罗斯人. Без 人 — это просто страна.'},
+ {t:'mc',ask:'哪里',ru:'Что значит?',o:['где','из какой страны','почему'],a:0,why:'哪里 nǎlǐ — «где». «Из какой страны» — 哪国人.'},
+ {t:'mc',ask:'你住在北京___？',ru:'Ты живёшь в Пекине?',o:['吗','呢','不'],a:0,why:'Вопрос «да/нет» — 吗 в конце фразы.'},
+ {t:'b',ru:'Я не живу в Лондоне.',w:['我|wǒ','不|bù','住在|zhù zài','伦敦|Lúndūn','。|'],why:'不 стоит перед глаголом: 我不住在伦敦。'},
+ {t:'mc',ask:'Какая страна в Европе?',o:['法国','日本','墨西哥'],a:0,why:'法国 Fǎguó — Франция. 日本 — Япония, 墨西哥 — Мексика.'},
+ {t:'mc',ask:'北京',ru:'Как читается?',o:['Běijīng','Bēijìng','Běizhīng'],a:0,why:'北京 Běijīng: 3-й тон + 1-й тон.'}
+ ]},
+{id:'fam',name:'Деревня Семьи',zh:'家庭村',stamp:'家',npc:{k:'安娜',hair:'#5a2e1a',shirt:'#9b5de5',st:'bun'},sky:['#ffc2dc','#ff7fb5'],ground:'#8ed16f',
+ hello:['你好！这是我家的照片。','Nǐ hǎo! Zhè shì wǒ jiā de zhàopiàn.','Это фото моей семьи. Поможешь разобраться, кто есть кто?'],
+ q:[
+ {t:'mc',ask:'你家有几口人？',py:'Nǐ jiā yǒu jǐ kǒu rén?',o:['我家有五口人。','我家有五门人。','我家五口有人。'],a:0,why:'Счётное слово для членов семьи — 口 kǒu (не 门!).'},
+ {t:'mc',ask:'妹妹',ru:'Кто это?',o:['младшая сестра','старшая сестра','мама'],a:0,why:'妹妹 mèimei — младшая сестра, 姐姐 jiějie — старшая.'},
+ {t:'mc',ask:'«старший брат»',o:['哥哥','弟弟','爸爸'],a:0,why:'哥哥 gēge — старший, 弟弟 dìdi — младший.'},
+ {t:'b',ru:'Это фото моей семьи.',w:['这|zhè','是|shì','我家|wǒ jiā','的|de','照片|zhàopiàn','。|'],why:'Владелец + 的 + предмет: 我家的照片.'},
+ {t:'mc',ask:'Выбери правильно:',o:['爸爸的工作','工作爸爸的','的爸爸工作'],a:0,why:'Сначала владелец, потом 的, потом предмет.'},
+ {t:'mc',ask:'弟弟',ru:'Как читается?',o:['dìdi','dīdi','tìti'],a:0,why:'弟弟 dìdi — 4-й тон + лёгкий.'}
+ ]},
+{id:'job',name:'Город Профессий',zh:'工作城',stamp:'工',npc:{k:'丁云',hair:'#1d1d1d',shirt:'#22a6a0',st:'spike'},sky:['#b8f0e0','#5fd3c0'],ground:'#ffcf6e',
+ hello:['你好！我是丁云，我是老师。','Nǐ hǎo! Wǒ shì Dīng Yún, wǒ shì lǎoshī.','Я учитель и работаю в школе. Посмотрим, кто где работает!'],
+ q:[
+ {t:'mc',ask:'她是护士，她在___工作。',ru:'Она медсестра, работает в …',o:['医院','学校','照片'],a:0,why:'护士 и 医生 работают в 医院 yīyuàn — больнице.'},
+ {t:'mc',ask:'我们___是学生。',ru:'Мы все студенты.',o:['都','也','不'],a:0,why:'都 — «все/оба», когда подлежащих несколько.'},
+ {t:'mc',ask:'永民___是韩国人。',ru:'Ёнмин тоже кореец.',o:['也','都','的'],a:0,why:'也 — «тоже», один человек.'},
+ {t:'mc',ask:'Какая фраза правильная?',o:['他在学校工作。','他工作在学校。','他是也老师。'],a:0,why:'在 + место — перед глаголом. 也 — перед 是.'},
+ {t:'b',ru:'Её старший брат работает в школе.',w:['她哥哥|tā gēge','在|zài','学校|xuéxiào','工作|gōngzuò','。|'],why:'Кто → 在 + место → глагол.'},
+ {t:'mc',ask:'老师',ru:'Как читается?',o:['lǎoshī','láoshì','lǎosī'],a:0,why:'老师 lǎoshī — 3-й + 1-й тон.'}
+ ]},
+{id:'dragon',name:'Врата Дракона',zh:'龙门',stamp:'龙',npc:{dragon:1,k:'小龙'},sky:['#ffb36b','#ff4b2b'],ground:'#c9572e',
+ hello:['我是小龙！回答我的问题！','Wǒ shì Xiǎo Lóng! Huídá wǒ de wèntí!','Я Сяо Лун! Ответь на всё — и сокровище твоё!'],
+ q:[
+ {t:'mc',ask:'王玉是中国人___？',o:['吗','呢','几'],a:0,why:'吗 — только в самом конце вопроса.'},
+ {t:'mc',ask:'Выбери правильно:',o:['她是中国人。','她是中国。','她中国人是。'],a:0,why:'是 + страна + 人.'},
+ {t:'b',ru:'Мы все живём в Пекине.',w:['我们|wǒmen','都|dōu','住在|zhù zài','北京|Běijīng','。|'],why:'Кто → 都 → глагол → место.'},
+ {t:'mc',ask:'认识你很高兴！___',ru:'Тебя-то как зовут?',o:['你呢？','你吗？','你不？'],a:0,why:'你呢？ — «а ты?», переспрашиваем тот же вопрос.'},
+ {t:'mc',ask:'Найди правильную фразу:',o:['我不认识安娜。','我不是认识安娜。','我认识不安娜。'],a:0,why:'不 + глагол: 不认识. 是 здесь лишнее.'},
+ {t:'b',ru:'Мой папа — врач.',w:['我爸爸|wǒ bàba','是|shì','医生|yīshēng','。|'],why:'Кто + 是 + профессия.'},
+ {t:'mc',ask:'史蒂夫是哪国人？',ru:'Стив из Канады.',o:['他是加拿大人。','他住在加拿大人。','他是哪国加拿大。'],a:0,why:'Ответ повторяет вопрос, вместо 哪国 — страна.'},
+ {t:'mc',ask:'你姓什么？',o:['我姓李。','我叫姓李。','李我姓。'],a:0,why:'你姓什么？ → 我姓 + фамилия.'}
+ ]}
+];
+const $=s=>document.querySelector(s),app=$('#app');
+let S={open:0,coins:0,stamps:[]};
+try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}hud()};
+const hud=()=>{$('#coins').textContent='🪙 '+S.coins;$('#stampsPill').textContent='🏮 '+S.stamps.length+'/5'};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._h);e._h=setTimeout(()=>e.style.display='none',5000)};
+function say(t){try{const vs=speechSynthesis.getVoices(),v=vs.find(v=>/^zh|cmn/i.test(v.lang));
+ if(vs.length&&!v){toast('Нет китайского голоса на устройстве — откройте в Chrome или добавьте китайский голос в настройках речи.');return}
+ const u=new SpeechSynthesisUtterance(t.replace(/_+/g,''));u.lang='zh-CN';u.rate=.8;if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+try{speechSynthesis.getVoices()}catch(e){}
+
+/* ---- Sound: everything synthesized with Web Audio ---- */
+let AC=null,master=null,musicOn=false,sfxOn=true,musTimer=null,nextT=0,step=0,lastNote=4;
+try{const p=JSON.parse(localStorage.getItem(STORE_SND)||'null');if(p){musicOn=p.m;sfxOn=p.s}}catch(e){}
+const ac=()=>{try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;master.connect(AC.destination)}if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
+function note(f,t,d,type,vol,out){const c=AC,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out||master);o.start(t);o.stop(t+d+.05);return o}
+const SFX={
+ click(){if(!sfxOn||!ac())return;const t=AC.currentTime;note(1200,t,.06,'triangle',.12);note(1800,t+.02,.05,'sine',.06)},
+ wow(){if(!sfxOn||!ac())return;const c=AC,t=c.currentTime;
+  [[1175,0],[1568,.12]].forEach(([f,d])=>{note(f,t+d,.6,'sine',.2);note(f*2,t+d,.25,'sine',.03)});
+  const b=document.createElement('div');b.className='wow';b.textContent='对！';document.body.appendChild(b);setTimeout(()=>b.remove(),950)},
+ bad(){if(!sfxOn||!ac())return;const c=AC,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';
+  o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(110,t+.45);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+.55)},
+ fanfare(){if(!sfxOn||!ac())return;const t=AC.currentTime;[[523,0],[659,.12],[784,.24],[1047,.36],[784,.52],[1047,.64]].forEach(([f,d])=>{note(f,t+d,.3,'square',.06);note(f/2,t+d,.3,'triangle',.08)})}
+};
+const PENT=[262,294,330,392,440,523,587,659,784,880];
+function tick(){if(!AC)return;const spb=.32;
+ while(nextT<AC.currentTime+.6){const t=nextT,bar=step%16;
+  if(step%2===0||Math.random()<.35){lastNote=Math.max(0,Math.min(PENT.length-1,lastNote+[-2,-1,-1,0,1,1,2][Math.random()*7|0]));
+   const f=PENT[lastNote];note(f,t,.9,'triangle',.045);note(f*2,t,.4,'sine',.012)}
+  if(bar===0||bar===8){const r=bar===0?131:98;note(r,t,2.6,'sine',.05);note(r*1.5,t,2.4,'sine',.02)}
+  if(bar%4===0){note(90,t,.18,'sine',.06)}if(bar%4===2){note(180,t,.05,'triangle',.02)}
+  nextT+=spb;step++}}
+function setMusic(on){musicOn=on;$('#musBtn').setAttribute('aria-pressed',on);clearInterval(musTimer);
+ if(on&&ac()){nextT=AC.currentTime+.1;musTimer=setInterval(tick,150);tick()}persist()}
+const persist=()=>{try{localStorage.setItem(STORE_SND,JSON.stringify({m:musicOn,s:sfxOn}))}catch(e){}};
+$('#musBtn').addEventListener('click',e=>{e.stopPropagation();setMusic(!musicOn)});
+$('#sfxBtn').addEventListener('click',e=>{e.stopPropagation();sfxOn=!sfxOn;$('#sfxBtn').setAttribute('aria-pressed',sfxOn);persist();SFX.click()});
+$('#sfxBtn').setAttribute('aria-pressed',sfxOn);
+let firstTap=true;const wanted=(()=>{try{return localStorage.getItem(STORE_SND)===null?true:musicOn}catch(e){return true}})();
+document.addEventListener('pointerdown',e=>{if(firstTap){firstTap=false;if(wanted&&!e.target.closest('#musBtn,#backCab'))setMusic(true)}},true);
+document.addEventListener('click',e=>{if(e.target.closest('button,.isle')&&!e.target.closest('.snd'))SFX.click()},true);
+
+function person(x,base,h,p,flip){
+ const r=h>170?26:20,cy=base-h+r,tt=cy+r+2,th=(h-2*r)*.5,lt=tt+th-4;let back='',top;
+ if(p.st==='long')back=`<rect x="${x-r-4}" y="${cy-r-3}" width="${2*r+8}" height="${r*2.4}" rx="${r}" fill="${p.hair}"/>`;
+ if(p.st==='bun')back=`<circle cx="${x}" cy="${cy-r-4}" r="${r*.55}" fill="${p.hair}"/>`;
+ top=p.st==='spike'?`<path d="M${x-r} ${cy-2} L${x-r+4} ${cy-r-6} L${x-6} ${cy-r+2} L${x+2} ${cy-r-10} L${x+8} ${cy-r} L${x+r-2} ${cy-r-6} L${x+r} ${cy-2} Q${x} ${cy-r*.6} ${x-r} ${cy-2}Z" fill="${p.hair}"/>`
+  :`<path d="M${x-r-1} ${cy+2} A${r+1} ${r+1} 0 0 1 ${x+r+1} ${cy+2} Q${x+(flip?-4:4)} ${cy-r*.55} ${x-r-1} ${cy+2}Z" fill="${p.hair}"/>`;
+ return `<ellipse cx="${x}" cy="${base+4}" rx="${r*1.6}" ry="7" fill="#000" opacity=".18"/>
+ <rect x="${x-r*.55}" y="${lt}" width="${r*.48}" height="${base-lt}" rx="6" fill="#3a2a4a"/><rect x="${x+r*.07}" y="${lt}" width="${r*.48}" height="${base-lt}" rx="6" fill="#3a2a4a"/>
+ <rect x="${x-r*1.05}" y="${tt}" width="${r*2.1}" height="${th}" rx="${r*.7}" fill="${p.shirt}"/><rect x="${x-r*1.05}" y="${tt}" width="${r*2.1}" height="${th*.35}" rx="${r*.6}" fill="#fff" opacity=".2"/>
+ ${back}<circle cx="${x}" cy="${cy}" r="${r}" fill="#ffd9bf"/>${top}
+ <circle cx="${x-r*.35}" cy="${cy+r*.1}" r="3" fill="#2a1608"/><circle cx="${x+r*.35}" cy="${cy+r*.1}" r="3" fill="#2a1608"/>
+ <circle cx="${x-r*.55}" cy="${cy+r*.42}" r="${r*.18}" fill="#ff8fbf" opacity=".7"/><circle cx="${x+r*.55}" cy="${cy+r*.42}" r="${r*.18}" fill="#ff8fbf" opacity=".7"/>
+ <path d="M${x-r*.28} ${cy+r*.45} Q${x} ${cy+r*.75} ${x+r*.28} ${cy+r*.45}" stroke="#2a1608" stroke-width="2.6" fill="none" stroke-linecap="round"/>`}
+const HERO={hair:'#ff4fa3',shirt:'#ffc61a',st:'bun'};
+function dragon(x,base){return `<g>
+ <ellipse cx="${x}" cy="${base+4}" rx="110" ry="12" fill="#000" opacity=".2"/>
+ <path d="M${x-120} ${base-30} C${x-160} ${base-90} ${x-60} ${base-120} ${x-40} ${base-70} C${x-20} ${base-20} ${x+40} ${base-30} ${x+40} ${base-80}" stroke="#ff4b2b" stroke-width="44" fill="none" stroke-linecap="round"/>
+ <path d="M${x-120} ${base-30} C${x-160} ${base-90} ${x-60} ${base-120} ${x-40} ${base-70} C${x-20} ${base-20} ${x+40} ${base-30} ${x+40} ${base-80}" stroke="#ffc61a" stroke-width="10" fill="none" stroke-dasharray="4 18" stroke-linecap="round"/>
+ <path d="M${x+20} ${base-150} l-14 -34 l26 22Z M${x+60} ${base-150} l14 -34 l-26 22Z" fill="#ffc61a"/>
+ <circle cx="${x+40}" cy="${base-120}" r="48" fill="#ff4b2b"/><ellipse cx="${x+40}" cy="${base-98}" rx="34" ry="20" fill="#ffb08a"/>
+ <circle cx="${x+22}" cy="${base-132}" r="9" fill="#fff"/><circle cx="${x+58}" cy="${base-132}" r="9" fill="#fff"/><circle cx="${x+24}" cy="${base-131}" r="5" fill="#2a1608"/><circle cx="${x+56}" cy="${base-131}" r="5" fill="#2a1608"/>
+ <circle cx="${x+30}" cy="${base-100}" r="3" fill="#2a1608"/><circle cx="${x+50}" cy="${base-100}" r="3" fill="#2a1608"/>
+ <path d="M${x-8} ${base-110} q-40 -6 -56 12 M${x+88} ${base-110} q40 -6 56 12" stroke="#ffc61a" stroke-width="5" fill="none" stroke-linecap="round"/></g>`}
+function scene(L){
+ const g=L.sky,id='g'+L.id;
+ const deco=L.id==='dragon'
+  ?`<rect x="420" y="60" width="200" height="22" rx="6" fill="#ffc61a"/><rect x="430" y="82" width="22" height="200" fill="#c62e12"/><rect x="588" y="82" width="22" height="200" fill="#c62e12"/><text x="520" y="78" text-anchor="middle" font-size="18" fill="#c62e12" class="zh">龙 门</text>`
+  :[90,250,460,560].map((x,i)=>`<g><line x1="${x}" y1="0" x2="${x}" y2="${30+i%2*20}" stroke="#2a1608" stroke-width="2"/><ellipse cx="${x}" cy="${50+i%2*20}" rx="16" ry="20" fill="#ff4b2b"/><rect x="${x-8}" y="${28+i%2*20}" width="16" height="6" fill="#ffc61a"/></g>`).join('');
+ return `<svg viewBox="0 0 640 300" aria-label="${L.name}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient></defs>
+ <rect width="640" height="300" fill="url(#${id})"/><circle cx="560" cy="60" r="34" fill="#fff" opacity=".35"/>
+ <path d="M0 210 Q160 170 320 205 T640 195 V300 H0Z" fill="${L.ground}"/><path d="M0 240 Q200 220 400 245 T640 235 V300 H0Z" fill="#000" opacity=".08"/>
+ ${deco}${person(120,262,180,HERO)}<text x="120" y="292" text-anchor="middle" font-size="16" font-weight="800" fill="#2a1608" class="zh">我</text>
+ ${L.npc.dragon?dragon(440,262):person(380,262,210,L.npc,1)+`<rect x="344" y="270" width="72" height="26" rx="9" fill="#2a1608"/><text x="380" y="290" text-anchor="middle" font-size="17" fill="#fff" class="zh">${L.npc.k}</text>`}</svg>`}
+
+const POS=[[130,380],[330,260],[540,370],[700,210],[820,90]];
+const closed=i=>i>=MAX;
+function island(L,i){
+ const [x,y]=POS[i],lock=i>S.open||closed(i),done=S.stamps.includes(L.id),dr=L.id==='dragon';
+ return `<g class="isle ${lock?'locked':''}" data-i="${i}" tabindex="0" role="button" aria-label="${L.name}${lock?' — закрыто':''}">
+ <ellipse cx="${x}" cy="${y+30}" rx="${dr?92:104}" ry="34" fill="#fff" opacity=".35"/>
+ <g class="bob"><ellipse cx="${x}" cy="${y+20}" rx="${dr?80:92}" ry="30" fill="#ffe2a1"/><ellipse cx="${x}" cy="${y+10}" rx="${dr?62:72}" ry="22" fill="${dr?'#c9572e':'#7cd06b'}"/>
+ ${dr?`<rect x="${x-34}" y="${y-56}" width="68" height="12" rx="4" fill="#ffc61a"/><rect x="${x-28}" y="${y-44}" width="10" height="56" fill="#c62e12"/><rect x="${x+18}" y="${y-44}" width="10" height="56" fill="#c62e12"/>`
+  :`<rect x="${x-3}" y="${y-48}" width="6" height="56" fill="#7a4a24"/><rect x="${x-38}" y="${y-50}" width="76" height="34" rx="8" fill="${lock?'#9aa':'#ff4b2b'}"/><text x="${x}" y="${y-25}" text-anchor="middle" font-size="22" fill="#fff" class="zh">${L.zh}</text>`}
+ ${dr?`<text x="${x}" y="${y-62}" text-anchor="middle" font-size="24" fill="#fff" class="zh">${L.zh}</text>`:''}
+ ${lock?`<circle cx="${x+54}" cy="${y-8}" r="16" fill="#2a1608"/><text x="${x+54}" y="${y-2}" text-anchor="middle" font-size="16">🔒</text>`:''}
+ ${done?`<circle cx="${x+56}" cy="${y-10}" r="18" fill="#fff" stroke="#ff4b2b" stroke-width="4"/><text x="${x+56}" y="${y-3}" text-anchor="middle" font-size="20" fill="#ff4b2b" class="zh">${L.stamp}</text>`:''}</g>
+ <text x="${x}" y="${y+76}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" style="paint-order:stroke" stroke="#0a6f86" stroke-width="5">${L.name}</text></g>`}
+function map(){
+ const cur=Math.min(S.open,4,Math.max(0,MAX-1)),[hx,hy]=POS[cur];
+ const path=POS.map(([x,y],i)=>(i?'L':'M')+x+' '+(y+10)).join(' ');
+ const allDone=S.open>4&&S.stamps.includes('dragon');
+ app.innerHTML=`<div class="map"><svg viewBox="0 0 900 500" aria-label="Карта приключения">
+ <rect width="900" height="500" fill="var(--sea)"/>
+ ${Array.from({length:16},(_,i)=>`<path d="M${(i*137)%880} ${30+(i*83)%460} q12 -10 24 0 q12 10 24 0" stroke="#fff" stroke-width="3" fill="none" opacity=".35"/>`).join('')}
+ <path d="${path}" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" fill="none" opacity=".9"/>
+ <g transform="translate(60 60)"><circle r="34" fill="#fff" opacity=".9"/><path d="M0 -28 L7 0 L0 28 L-7 0Z" fill="#ff4b2b"/><text y="-36" text-anchor="middle" font-size="14" fill="#fff" font-weight="800">北</text></g>
+ <g transform="translate(830 430)"><rect x="-34" y="-24" width="68" height="44" rx="8" fill="#a0522d"/><rect x="-34" y="-24" width="68" height="16" rx="6" fill="#c46a3b"/><rect x="-6" y="-14" width="12" height="14" rx="3" fill="#ffc61a"/></g>
+ ${LV.map(island).join('')}
+ <g class="hero-pin"><g transform="translate(${hx-60} ${hy-70})"><circle r="22" fill="#fff"/><circle r="17" fill="#ffd9bf"/><circle cy="-20" r="9" fill="#ff4fa3"/><path d="M-18 -2 A18 18 0 0 1 18 -2 Q4 -12 -18 -2Z" fill="#ff4fa3"/><circle cx="-6" cy="2" r="2.4" fill="#2a1608"/><circle cx="6" cy="2" r="2.4" fill="#2a1608"/><path d="M0 22 L-8 34 L8 34Z" fill="#fff"/></g></g>
+ </svg></div>
+ <div class="intro"><p>${allDone?'Сокровище найдено! Можно пройти любой остров ещё раз.':MAX<5?`Открыто островов: ${MAX} из 5. Остальные откроются после следующих уроков — а пока собирай печати 🏮 на открытых.`:'Плыви от острова к острову, отвечай жителям и собирай печати 🏮. Пять печатей откроют сундук с сокровищем.'}</p>
+ <button class="btn ghost" id="reset">Начать заново</button></div>`;
+ app.querySelectorAll('.isle').forEach(g=>{const go=()=>{const i=+g.dataset.i;
+   if(closed(i)){toast('Этот остров откроется после следующих уроков!');return}
+   if(i>S.open){toast('Сначала пройди предыдущий остров!');return}play(i)};
+  g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+ $('#reset').onclick=()=>{S={open:0,coins:0,stamps:[]};save();map()};
+}
+
+function play(li){
+ const L=LV[li],qs=L.q.map(q=>q.t==='mc'?{...q,order:shuffle(q.o.map((_,i)=>i))}:q);let n=0,hearts=3,res=[];
+ const frame=(bubble,body)=>{app.innerHTML=`<div class="level"><div class="bar"><button class="btn ghost" id="back">← Карта</button>
+  <div class="steps">${qs.map((_,j)=>`<i class="${res[j]===1?'ok':res[j]===0?'no':''}"></i>`).join('')}</div><div class="hearts" aria-label="жизни">${'♥'.repeat(hearts)}${'♡'.repeat(3-hearts)}</div></div>
+  <div class="scene">${scene(L)}<div class="bubble">${bubble}</div></div><div class="quest">${body}</div></div>`;$('#back').onclick=map};
+ const intro=()=>{frame(`<span class="zh">${L.hello[0]}</span><small>${L.hello[1]}</small>`,
+  `<h2>${L.name} · <span class="zh">${L.zh}</span></h2><p>${L.hello[2]}</p><p class="note">${qs.length} заданий, 3 жизни. Ошибся — теряешь ♥, но узнаёшь правило.</p>
+  <div><button class="btn" id="go">Начать</button> <button class="btn gold" id="hl">🔊</button></div>`);
+  $('#go').onclick=ask;$('#hl').onclick=()=>say(L.hello[0])};
+ const after=(ok,why)=>{ok?SFX.wow():SFX.bad();res[n]=ok?1:0;if(ok)S.coins+=10;else hearts--;save();
+  const fb=document.createElement('div');fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=`<b>${ok?'对！ +10 🪙':'不对… −♥'}</b><br>${why}<div style="margin-top:10px"><button class="btn" id="nx">${hearts<=0?'Ох…':'Дальше →'}</button></div>`;
+  $('.quest').appendChild(fb);$('#nx').focus();$('#nx').onclick=()=>{n++;if(hearts<=0)return fail();if(n>=qs.length)return win();ask()}};
+ const ask=()=>{const q=qs[n];
+  if(q.t==='mc'){frame(`<span class="zh">${/[一-鿿]/.test(q.ask)?q.ask:'…'}</span>${q.py?`<small>${q.py}</small>`:''}`,
+   `<div class="q"><h2>${n+1}. ${q.ru||'Выбери ответ'}</h2>${/[一-鿿]/.test(q.ask)?`<div class="zh">${q.ask}</div>`:`<p style="font-size:20px;font-weight:600;margin:0">${q.ask}</p>`}</div>
+   <div class="opts">${q.order.map(i=>`<button class="opt" data-i="${i}">${/[一-鿿]/.test(q.o[i])?`<span class="zh">${q.o[i]}</span>`:q.o[i]}</button>`).join('')}</div>`);
+   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q.a;app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');if(/[一-鿿]/.test(q.o[q.a]))setTimeout(()=>say(q.o[q.a]),1000);after(ok,q.why)});
+  }else{const words=q.w.map(s=>s.split('|'));let pool=shuffle(words.map((w,i)=>({w,i}))),ans=[];
+   const tile=(t,s,j)=>`<button class="tile" data-s="${s}" data-j="${j}"><span class="zh">${t.w[0]}</span>${t.w[1]?`<small>${t.w[1]}</small>`:''}</button>`;
+   const draw=()=>{frame(`<span class="zh">请你说：</span><small>${q.ru}</small>`,
+    `<h2>${n+1}. Собери: «${q.ru}»</h2><div class="answer">${ans.length?ans.map((t,j)=>tile(t,'a',j)).join(''):'<span class="note">Нажимай на слова по порядку</span>'}</div>
+    <div class="pool">${pool.map((t,j)=>tile(t,'p',j)).join('')}</div><div><button class="btn" id="chk" ${pool.length?'disabled style="opacity:.5"':''}>Проверить</button></div>`);
+    app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(b.dataset.s==='p')ans.push(pool.splice(j,1)[0]);else pool.push(ans.splice(j,1)[0]);draw()});
+    $('#chk').onclick=()=>{if(pool.length)return;const need=words.map(w=>w[0]).join(''),ok=ans.map(t=>t.w[0]).join('')===need;
+     $('#chk').disabled=true;app.querySelectorAll('.tile').forEach(x=>x.disabled=true);setTimeout(()=>say(need),1000);after(ok,(ok?'':'Правильно: <span class="zh" style="font-size:22px">'+need+'</span><br>')+q.why)}};
+   draw()}};
+ const fail=()=>{SFX.bad();app.innerHTML=`<div class="end"><div class="zh big">加油！</div><h2>Жизни закончились</h2><p>Не страшно — правила ты уже видел. Попробуй ещё раз!</p>
+  <div><button class="btn" id="again">Ещё раз</button> <button class="btn ghost" id="mp">На карту</button></div></div>`;$('#again').onclick=()=>play(li);$('#mp').onclick=map};
+ const win=()=>{SFX.fanfare();if(!S.stamps.includes(L.id))S.stamps.push(L.id);S.open=Math.max(S.open,li+1);save();
+  const last=L.id==='dragon',got=res.filter(x=>x===1).length,nextClosed=!last&&closed(li+1);
+  app.innerHTML=`<div class="end">${last?`<svg viewBox="0 0 200 140" width="220" aria-label="Сундук с сокровищем"><ellipse cx="100" cy="128" rx="80" ry="10" fill="#000" opacity=".15"/><rect x="30" y="60" width="140" height="64" rx="10" fill="#a0522d"/><path d="M30 64 Q100 0 170 64Z" fill="#c46a3b"/>${[50,75,100,125,150].map((x,i)=>`<circle cx="${x}" cy="${48-(i%2)*10}" r="12" fill="#ffc61a" stroke="#d99a00" stroke-width="3"/>`).join('')}<rect x="90" y="70" width="20" height="24" rx="4" fill="#ffc61a"/></svg>`:''}
+  <div class="zh big">${last?'恭喜你！':'太棒了！'}</div><p style="margin:0;color:var(--red);font-weight:600">${last?'Gōngxǐ nǐ!':'Tài bàng le!'}</p>
+  <h2>${last?'Сокровище твоё!':'Печать «'+L.stamp+'» получена!'}</h2><p>Правильно: ${got} из ${qs.length} · 🪙 всего ${S.coins}</p>
+  ${nextClosed?'<p>Следующий остров откроется после новых уроков!</p>':''}
+  <div class="stamps">${LV.map(x=>`<div class="stamp zh ${S.stamps.includes(x.id)?'':'off'}">${x.stamp}</div>`).join('')}</div>
+  <div><button class="btn" id="mp">${last||nextClosed?'На карту':'Плыть дальше →'}</button> <button class="btn ghost" id="again">Пройти ещё раз</button></div></div>`;
+  $('#mp').onclick=map;$('#again').onclick=()=>play(li)};
+ intro();
+}
+hud();
+if(MAX===0){app.innerHTML='<div class="end"><div class="zh big">🔒</div><h2>Игра скоро откроется</h2><p>Острова откроются после следующих уроков.</p></div>'}else map();
+}
+</script>
+</body>
+</html>

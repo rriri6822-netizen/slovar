@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мои ученики · китайский</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3f8,#1c0918);--pink:#ff5fa8;--soft:light-dark(#ffd9ea,#3a1433);
+--card:light-dark(#fff,#2a1026);--ink:light-dark(#2b0d25,#ffe9f4);--mute:light-dark(#8a5a7c,#c79bb9);--line:light-dark(#f6c3dc,#4d1d45);--ok:light-dark(#0f8a5f,#5fe0a8);--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+header{background:var(--pink);color:#2b0d25;padding:clamp(22px,4vw,40px) max(5vw,16px)}
+.top{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;font-weight:800}
+h1 .zh{font-size:.8em;margin-left:.25em;opacity:.85}
+main{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.st{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start}
+.st h2{margin:0;font-size:24px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-variant-numeric:tabular-nums}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
+.link{font-size:13px;color:var(--mute);overflow-wrap:anywhere;user-select:all}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:12px;padding:9px 14px;min-height:42px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hint{color:var(--mute);font-size:14px}
+.msg{padding:50px 0;text-align:center;color:var(--mute);font-size:18px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;max-width:90vw}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="top"><h1>Мои ученики <span class="zh">学生们</span></h1><div id="count"></div></div></header>
+<main>
+  <div class="msg" id="msg">Загружаю…</div>
+  <div class="grid" id="grid" hidden></div>
+  <p class="hint" style="margin-top:24px">Учеников, домашку и острова в игре меняйте в таблице «Кабинеты учеников», слова — в таблице словаря каждого ученика. Прогресс появляется, когда ученик отмечает слова как выученные.</p>
+</main>
+<div id="toast" hidden></div>
+<script>
+{
+const CONFIG_SHEET="10YXSqEhgrK44XJG_ZyQnMJkOFLWyw8wCaPac4TDuVeI";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const base=location.href.replace(/[?#].*$/,"").replace(/teacher\.html$/,"");
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2500)}
+function gviz(id,sheet){return new Promise((res,rej)=>{const cb="gv"+Math.random().toString(36).slice(2),s=document.createElement("script");
+  const t=setTimeout(()=>{done();rej("timeout")},15000);function done(){clearTimeout(t);delete window[cb];s.remove()}
+  window[cb]=d=>{done();d&&d.status!=="error"?res(d):rej("error")};s.onerror=()=>{done();rej("net")};
+  s.src=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1${sheet?"&sheet="+encodeURIComponent(sheet):""}&tq=${encodeURIComponent("select *")}`;
+  document.head.appendChild(s)})}
+function table(d){const cols=d.table.cols.map(c=>String(c.label||"").toLowerCase().trim());
+  const rows=(d.table.rows||[]).map(r=>cols.map((_,i)=>{const c=r.c?.[i];return String(c?.f??c?.v??"").trim()}));
+  return {rows,col:(re,def=-1)=>{const i=cols.findIndex(c=>re.test(c));return i<0?def:i}}}
+Promise.all([gviz(CONFIG_SHEET,"Ученики"),gviz(CONFIG_SHEET,"ДЗ").catch(()=>null),gviz(CONFIG_SHEET,"Прогресс").catch(()=>null)]).then(async([u,h,p])=>{
+  const U=table(u),iK=U.col(/ключ/,0),iN=U.col(/имя/,1),iS=U.col(/словар|таблиц/,2),iI=U.col(/остров/,4);
+  const S=U.rows.filter(r=>r[iK]).map(r=>({key:r[iK],name:r[iN],sheet:r[iS],isl:parseInt(r[iI],10)||0}));
+  const HW={};if(h){const T=table(h),k=T.col(/ключ/,0),s=T.col(/статус/,4),t=T.col(/задан/,2);for(const r of T.rows)if(r[k]&&r[t]){(HW[r[k]]??=[]).push(r[s]||"Задано")}}
+  const PR={};if(p){const T=table(p),k=T.col(/ключ/,0),kn=T.col(/выучено/,2),up=T.col(/обновл/,6);for(const r of T.rows)if(r[k])PR[r[k]]={known:+r[kn]||0,upd:r[up]||""}}
+  await Promise.all(S.map(s=>s.sheet?gviz(s.sheet).then(d=>{const T=table(d),i=T.col(/иерог/,0);s.words=new Set(T.rows.map(r=>r[i]).filter(Boolean)).size}).catch(()=>{s.words=null}):(s.words=0)));
+  const n=S.length,m10=n%10,m100=n%100;
+  $("count").textContent=`${n} ${m10===1&&m100!==11?"ученик":m10>=2&&m10<=4&&(m100<12||m100>14)?"ученика":"учеников"}`;
+  $("grid").innerHTML=S.map(s=>{const url=base+"#"+s.key,hw=HW[s.key]||[],open=hw.filter(x=>!/провер|сдан|готов/i.test(x)).length,pr=PR[s.key];
+    const pct=pr&&s.words?Math.round(pr.known/s.words*100):0;
+    return `<div class="st"><h2>${esc(s.name)}</h2>
+    <dl class="facts"><dt>Слов</dt><dd>${s.words==null?"таблица недоступна":s.words}</dd>
+    <dt>Выучено</dt><dd>${pr?`${pr.known} (${pct}%)`:"пока нет данных"}</dd>
+    <dt>Домашка</dt><dd>${hw.length?`${open} открыто из ${hw.length}`:"нет"}</dd>
+    <dt>Игра</dt><dd>${s.isl>0?`островов: ${Math.min(5,s.isl)} из 5`:"закрыта"}</dd></dl>
+    ${pr?`<div class="meter"><i style="width:${pct}%"></i></div>`:""}
+    <div class="link">${esc(url)}</div>
+    <div class="row"><button class="btn" data-copy="${esc(url)}">Копировать ссылку</button><a class="btn alt" href="${esc(url)}" target="_blank" rel="noopener">Открыть кабинет</a></div></div>`}).join("");
+  $("msg").hidden=true;$("grid").hidden=false;
+}).catch(()=>{$("msg").textContent="Не получилось загрузить таблицу «Кабинеты учеников». Проверьте, что она открыта по ссылке."});
+$("grid").onclick=e=>{const b=e.target.closest("[data-copy]");if(b)navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast("Ссылка скопирована"),()=>toast("Выделите ссылку и скопируйте вручную"))};
+}
+</script>
+</body>
+</html>
