@@ -36,49 +36,59 @@ main{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 60px}
 </style>
 </head>
 <body>
-<header><div class="top"><h1>Мои ученики <span class="zh">学生们</span></h1><div id="count"></div></div></header>
+<header><div class="top"><h1>Мои ученики <span class="zh">学生们</span></h1><div class="row" style="align-items:center"><div id="count"></div><button class="btn alt" id="out" hidden>Выйти</button></div></div></header>
 <main>
-  <div class="msg" id="msg">Загружаю…</div>
+  <form id="login" class="st" style="max-width:420px;margin:30px auto" autocomplete="on">
+    <h2>Вход для учителя</h2>
+    <input type="text" name="username" value="teacher" autocomplete="username" hidden>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль" style="font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px">
+    <button class="btn" type="submit">Войти</button>
+    <div class="hint" id="loginMsg"></div>
+  </form>
+  <div class="msg" id="msg" hidden>Загружаю…</div>
   <div class="grid" id="grid" hidden></div>
-  <p class="hint" style="margin-top:24px">Учеников, домашку и острова в игре меняйте в таблице «Кабинеты учеников», слова — в таблице словаря каждого ученика. Прогресс появляется, когда ученик отмечает слова как выученные.</p>
+  <p class="hint" id="foot" style="margin-top:24px" hidden>Учеников, домашку, острова и «Осталось уроков» меняйте в Google-таблице «Кабинеты учеников», историю — на листе «Уроки», слова — в таблице словаря каждого ученика. Следующий урок берётся из Google Календаря по имени ученика. Прогресс появляется, когда ученик отмечает слова как выученные.</p>
 </main>
 <div id="toast" hidden></div>
 <script>
 {
-const CONFIG_SHEET="10YXSqEhgrK44XJG_ZyQnMJkOFLWyw8wCaPac4TDuVeI";
+const API="https://script.google.com/macros/s/AKfycby0VlIFWX8RGrJPOwrkZnwaATEuvcn04RWazptkG_SaBefE92KgxRVFk3z3_PPSacgs/exec";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const base=location.href.replace(/[?#].*$/,"").replace(/teacher\.html$/,"");
+const base=location.origin+"/";
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2500)}
-function gviz(id,sheet){return new Promise((res,rej)=>{const cb="gv"+Math.random().toString(36).slice(2),s=document.createElement("script");
-  const t=setTimeout(()=>{done();rej("timeout")},15000);function done(){clearTimeout(t);delete window[cb];s.remove()}
-  window[cb]=d=>{done();d&&d.status!=="error"?res(d):rej("error")};s.onerror=()=>{done();rej("net")};
-  s.src=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1${sheet?"&sheet="+encodeURIComponent(sheet):""}&tq=${encodeURIComponent("select *")}`;
-  document.head.appendChild(s)})}
-function table(d){const cols=d.table.cols.map(c=>String(c.label||"").toLowerCase().trim());
-  const rows=(d.table.rows||[]).map(r=>cols.map((_,i)=>{const c=r.c?.[i];return String(c?.f??c?.v??"").trim()}));
-  return {rows,col:(re,def=-1)=>{const i=cols.findIndex(c=>re.test(c));return i<0?def:i}}}
-Promise.all([gviz(CONFIG_SHEET,"Ученики"),gviz(CONFIG_SHEET,"ДЗ").catch(()=>null),gviz(CONFIG_SHEET,"Прогресс").catch(()=>null)]).then(async([u,h,p])=>{
-  const U=table(u),iK=U.col(/ключ/,0),iN=U.col(/имя/,1),iS=U.col(/словар|таблиц/,2),iI=U.col(/остров/,4);
-  const S=U.rows.filter(r=>r[iK]).map(r=>({key:r[iK],name:r[iN],sheet:r[iS],isl:parseInt(r[iI],10)||0}));
-  const HW={};if(h){const T=table(h),k=T.col(/ключ/,0),s=T.col(/статус/,4),t=T.col(/задан/,2);for(const r of T.rows)if(r[k]&&r[t]){(HW[r[k]]??=[]).push(r[s]||"Задано")}}
-  const PR={};if(p){const T=table(p),k=T.col(/ключ/,0),kn=T.col(/выучено/,2),up=T.col(/обновл/,6);for(const r of T.rows)if(r[k])PR[r[k]]={known:+r[kn]||0,upd:r[up]||""}}
-  await Promise.all(S.map(s=>s.sheet?gviz(s.sheet).then(d=>{const T=table(d),i=T.col(/иерог/,0);s.words=new Set(T.rows.map(r=>r[i]).filter(Boolean)).size}).catch(()=>{s.words=null}):(s.words=0)));
-  const n=S.length,m10=n%10,m100=n%100;
-  $("count").textContent=`${n} ${m10===1&&m100!==11?"ученик":m10>=2&&m10<=4&&(m100<12||m100>14)?"ученика":"учеников"}`;
-  $("grid").innerHTML=S.map(s=>{const url=base+"#"+s.key,hw=HW[s.key]||[],open=hw.filter(x=>!/провер|сдан|готов/i.test(x)).length,pr=PR[s.key];
-    const pct=pr&&s.words?Math.round(pr.known/s.words*100):0;
-    return `<div class="st"><h2>${esc(s.name)}</h2>
-    <dl class="facts"><dt>Слов</dt><dd>${s.words==null?"таблица недоступна":s.words}</dd>
-    <dt>Выучено</dt><dd>${pr?`${pr.known} (${pct}%)`:"пока нет данных"}</dd>
-    <dt>Домашка</dt><dd>${hw.length?`${open} открыто из ${hw.length}`:"нет"}</dd>
-    <dt>Игра</dt><dd>${s.isl>0?`островов: ${Math.min(5,s.isl)} из 5`:"закрыта"}</dd></dl>
-    ${pr?`<div class="meter"><i style="width:${pct}%"></i></div>`:""}
-    <div class="link">${esc(url)}</div>
-    <div class="row"><button class="btn" data-copy="${esc(url)}">Копировать ссылку</button><a class="btn alt" href="${esc(url)}" target="_blank" rel="noopener">Открыть кабинет</a></div></div>`}).join("");
-  $("msg").hidden=true;$("grid").hidden=false;
-}).catch(()=>{$("msg").textContent="Не получилось загрузить таблицу «Кабинеты учеников». Проверьте, что она открыта по ссылке."});
+const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("ru-RU",{day:"numeric",month:"short"}):(d||"")};
+const fmtNext=iso=>{const d=new Date(iso);return d.toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};
+function plural(n,a,b,c){const x=Math.abs(n)%100,y=x%10;return x>10&&x<20?c:y===1?a:y>=2&&y<=4?b:c}
+function load(pass){
+  $("login").hidden=true;$("msg").hidden=false;$("msg").textContent="Загружаю…";
+  fetch(API+"?t="+encodeURIComponent(pass)).then(r=>r.json()).then(d=>{
+    if(d.error==="pass"){try{sessionStorage.removeItem("tp")}catch(e){}$("msg").hidden=true;$("login").hidden=false;$("loginMsg").textContent="Неверный пароль";return}
+    if(!d.students)throw 0;
+    try{sessionStorage.setItem("tp",pass)}catch(e){}
+    const S=d.students,n=S.length;
+    $("count").textContent=`${n} ${plural(n,"ученик","ученика","учеников")}`;
+    $("grid").innerHTML=S.map(s=>{const url=base+"#"+s.key,pct=s.words?Math.round(s.known/s.words*100):0;
+      return `<div class="st"><h2>${esc(s.name)}</h2>
+      <dl class="facts">
+      <dt>Следующий урок</dt><dd>${s.next?esc(fmtNext(s.next)):"нет в календаре"}</dd>
+      <dt>Последний урок</dt><dd>${s.last?esc(s.last.lesson)+(s.last.date?" · "+esc(fmtDate(s.last.date)):""):"—"}</dd>
+      <dt>Осталось оплачено</dt><dd>${s.left==null?"—":`<b style="color:${s.left<=1?"var(--pink)":"inherit"}">${s.left} ${plural(s.left,"урок","урока","уроков")}</b>`}</dd>
+      <dt>Слов</dt><dd>${s.words==null?"таблица недоступна":s.words}</dd>
+      <dt>Выучено</dt><dd>${s.known?`${s.known} (${pct}%)`:"пока нет"}</dd>
+      <dt>Домашка</dt><dd>${s.hwAll?`${s.hwOpen} открыто из ${s.hwAll}`:"нет"}</dd>
+      <dt>Игра</dt><dd>${s.islands>0?`островов: ${Math.min(5,s.islands)} из 5`:"закрыта"}</dd></dl>
+      ${s.known?`<div class="meter"><i style="width:${pct}%"></i></div>`:""}
+      <div class="link">${esc(url)}</div>
+      <div class="row"><button class="btn" data-copy="${esc(url)}">Копировать ссылку</button><a class="btn alt" href="${esc(url)}" target="_blank" rel="noopener">Открыть кабинет</a></div></div>`}).join("");
+    $("msg").hidden=true;$("grid").hidden=false;$("foot").hidden=false;$("out").hidden=false;
+  }).catch(()=>{$("msg").textContent="Не получилось загрузить. Проверьте интернет и обновите страницу."});
+}
+$("login").onsubmit=e=>{e.preventDefault();const p=$("pass").value.trim();if(p)load(p)};
+$("out").onclick=()=>{try{sessionStorage.removeItem("tp")}catch(e){}location.reload()};
 $("grid").onclick=e=>{const b=e.target.closest("[data-copy]");if(b)navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast("Ссылка скопирована"),()=>toast("Выделите ссылку и скопируйте вручную"))};
+let saved=null;try{saved=sessionStorage.getItem("tp")}catch(e){}
+if(saved)load(saved);else $("pass").focus();
 }
 </script>
 </body>
