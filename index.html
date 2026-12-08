@@ -245,6 +245,7 @@ html.ny main,html.ny header{position:relative;z-index:1}
 <main>
   <div class="msg" id="msg">Загружаю кабинет…</div>
   <div id="app" hidden>
+  <div class="chips" id="trbar" hidden><button class="chip" data-sub="quiz">Тест</button><button class="chip" data-sub="tones">Тоны</button><button class="chip" data-sub="pairs">⏱ Пары на время</button><button class="chip" data-sub="phr">🧩 Собери фразу</button></div>
   <section id="v-home"><div class="home" id="homeTiles"></div><h2 style="margin-top:28px">Прогресс по урокам</h2><div class="tile" id="lessons"></div></section>
   <section id="v-list" hidden><div class="chips" id="chips"></div><div class="bar"><input type="search" id="q" placeholder="Поиск: иероглиф, пиньинь или перевод" aria-label="Поиск"></div><div class="grid" id="grid"></div></section>
   <section id="v-cards" hidden><div class="stage">
@@ -261,7 +262,6 @@ html.ny main,html.ny header{position:relative;z-index:1}
     <select id="qtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="face front qcard" id="qq"></div><div class="opts" id="opts"></div><div class="score" id="score"></div>
     <button class="btn" id="qnext" hidden>Следующий вопрос →</button></div></section>
-  <div class="chips" id="trbar" hidden><button class="chip" data-sub="quiz">Тест</button><button class="chip" data-sub="tones">Тоны</button><button class="chip" data-sub="pairs">⏱ Пары на время</button><button class="chip" data-sub="phr">🧩 Собери фразу</button></div>
   <section id="v-pairs" hidden><div class="stage">
     <div class="row"><select id="pgtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="row" style="align-items:baseline;gap:18px"><div class="prog" id="pgtime" style="font-size:28px;font-variant-numeric:tabular-nums">0.0 с</div><div class="hint" id="pgbest"></div></div>
@@ -731,12 +731,12 @@ function chunk(z){
   for(let i=0;i<z.length;){const m=V.find(v=>z.startsWith(v,i));if(m){out.push(m);i+=m.length}else{out.push(z[i]);i++}}
   return out;
 }
-function phNew(){
+function phNew(play){
   const L=phrases().filter(x=>chunk(x.z).length>=2);
   if(!L.length){PH=null;$("phbox").innerHTML='<div class="msg">В этом уроке пока нет фраз. Они появятся, когда к словам добавятся примеры предложений.</div>';return}
   let it;do{it=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&it.z===phLast);phLast=it.z;
   const parts=chunk(it.z);let order;do{order=shuf(parts.map((c,i)=>i))}while(parts.length>1&&order.every((v,i)=>v===i));
-  PH={it,parts,order,placed:[],done:false};phDraw();phSay();
+  PH={it,parts,order,placed:[],done:false};phDraw();if(play)phSay();
 }
 const phSay=()=>{if(PH)say({h:onlyZh(PH.it.w.h)===PH.it.z?PH.it.w.h:PH.it.show})};
 function phDraw(state){
@@ -752,7 +752,7 @@ function phDraw(state){
 $("phbox").onclick=e=>{
   if(!PH)return;
   if(e.target.closest("#phsay")){phSay();return}
-  if(e.target.closest("#phnext")){phNew();return}
+  if(e.target.closest("#phnext")){phNew(true);return}
   if(PH.done)return;
   const p=e.target.closest("[data-put]");if(p)PH.placed.push(+p.dataset.put);
   const b=e.target.closest("[data-back]");if(b)PH.placed.splice(+b.dataset.back,1);
