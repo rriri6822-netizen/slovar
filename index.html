@@ -133,22 +133,6 @@ label.ck input{width:20px;height:20px}
 .chip.zh{font-size:22px;min-width:52px}
 .chip.done{border-color:var(--ok)}
 #wrinfo{text-align:center}
-#printArea{display:none}
-@media print{
-  @page{size:A4;margin:12mm}
-  body{background:#fff!important}
-  body>*:not(#printArea){display:none!important}
-  #printArea{display:block!important;color:#000;font:11pt/1.4 Rubik,system-ui,sans-serif}
-}
-.ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #999;padding-bottom:3mm;margin-bottom:5mm}
-.ph b{font-size:15pt}
-.prow{break-inside:avoid;margin-bottom:4mm}
-.plab{font-size:10pt;margin-bottom:1mm;color:#333}
-.pcells{display:flex}
-.pcell{flex:none;width:15mm;height:15mm;border:1px solid #d33;margin-left:-1px;display:grid;place-items:center;font:10.5mm/1 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M0 5H10M5 0V10M0 0L10 10M10 0L0 10' stroke='%23f2a0a0' stroke-width='.1' stroke-dasharray='.4 .3'/%3E%3C/svg%3E") center/100% 100%;
-  -webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pcell.g{color:#c8c8c8}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
 @media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
@@ -279,7 +263,7 @@ html.ny main,html.ny header{position:relative;z-index:1}
     <div class="row"><button class="btn alt" id="tsay">🔊 Ещё раз</button><button class="btn alt" id="tslow">🐢 Медленно</button><button class="btn" id="tnext" hidden>Дальше →</button></div>
     <div class="hint" id="thint"></div></div></section>
   <section id="v-wr" hidden><div class="stage">
-    <div class="row"><select id="wrtopic" aria-label="Урок" style="flex:none"></select><button class="btn alt" id="wrprint">🖨 Пропись для печати</button></div>
+    <div class="row"><select id="wrtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="chips" id="wrchars"></div>
     <div class="wrbox"><svg class="grid" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50H100M50 0V100M0 0L100 100M100 0L0 100" stroke="var(--line)" stroke-width=".6" stroke-dasharray="3 2" fill="none"/></svg><div id="wrw"></div></div>
     <div id="wrinfo" class="hint"></div>
@@ -297,7 +281,6 @@ html.ny main,html.ny header{position:relative;z-index:1}
   </div>
 </main>
 <div id="toast" hidden></div>
-<div id="printArea"></div>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
 
 <script src="audio.js"></script>
@@ -563,14 +546,6 @@ $("wranim").onclick=()=>{if(!wr)return;wr.cancelQuiz();$("wrres").innerHTML="";w
 $("wrtrace").onclick=()=>wrQuiz(true);$("wrmem").onclick=()=>wrQuiz(false);
 $("wrnext").onclick=()=>{const C=wrChars();wrC=C[(C.indexOf(wrC)+1)%C.length]||"";wrList()};
 $("wrtopic").onchange=e=>setTopic(e.target.value);
-$("wrprint").onclick=()=>{
-  const C=wrChars();if(!C.length){toast("В этом уроке нет иероглифов");return}
-  $("printArea").innerHTML=`<div class="ph"><b>Пропись · ${esc(topic||"все уроки")}</b><span>${esc(ST.name)} · nihaomickey.com</span></div>`+
-    C.map(c=>{const w=pool().find(w=>w.h.includes(c));
-      return `<div class="prow"><div class="plab">${w?`<span class="zh">${esc(w.h)}</span> · ${esc(w.p)} · ${esc(w.r)}`:""}</div><div class="pcells">${
-        Array.from({length:12},(_,i)=>`<div class="pcell${i>0&&i<4?" g":""}">${i<4?esc(c):""}</div>`).join("")}</div></div>`}).join("");
-  setTimeout(()=>window.print(),100);
-};
 
 /* ===== испытание ===== */
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
