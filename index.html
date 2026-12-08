@@ -125,6 +125,30 @@ label.ck input{width:20px;height:20px}
 .resi .zh{font-size:26px;font-weight:700}
 .resi.bad{border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
 .resi.ok{border-color:var(--ok)}
+/* ===== прописи ===== */
+.wrbox{position:relative;width:min(86vw,320px);aspect-ratio:1;background:var(--card);border:3px solid var(--pink);border-radius:18px;overflow:hidden;touch-action:none}
+.wrbox svg.grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wrw{position:absolute;inset:0}
+#wrchars{justify-content:center;max-width:620px}
+.chip.zh{font-size:22px;min-width:52px}
+.chip.done{border-color:var(--ok)}
+#wrinfo{text-align:center}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;color:#000;font:11pt/1.4 Rubik,system-ui,sans-serif}
+}
+.ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #999;padding-bottom:3mm;margin-bottom:5mm}
+.ph b{font-size:15pt}
+.prow{break-inside:avoid;margin-bottom:4mm}
+.plab{font-size:10pt;margin-bottom:1mm;color:#333}
+.pcells{display:flex}
+.pcell{flex:none;width:15mm;height:15mm;border:1px solid #d33;margin-left:-1px;display:grid;place-items:center;font:10.5mm/1 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M0 5H10M5 0V10M0 0L10 10M10 0L0 10' stroke='%23f2a0a0' stroke-width='.1' stroke-dasharray='.4 .3'/%3E%3C/svg%3E") center/100% 100%;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pcell.g{color:#c8c8c8}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
 @media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
@@ -220,6 +244,7 @@ html.ny main,html.ny header{position:relative;z-index:1}
     <button role="tab" data-tab="ch" aria-selected="false">Испытание</button>
     <button role="tab" data-tab="quiz" aria-selected="false">Тест</button>
     <button role="tab" data-tab="tones" aria-selected="false">Тоны</button>
+    <button role="tab" data-tab="wr" aria-selected="false">Прописи</button>
     <button role="tab" data-tab="les" aria-selected="false">Уроки</button>
     <button role="tab" data-tab="hw" aria-selected="false">Домашка</button>
     <button role="tab" data-tab="game" aria-selected="false" id="gameTab">Игра</button>
@@ -253,6 +278,14 @@ html.ny main,html.ny header{position:relative;z-index:1}
     <div class="score" id="tscore"></div>
     <div class="row"><button class="btn alt" id="tsay">🔊 Ещё раз</button><button class="btn alt" id="tslow">🐢 Медленно</button><button class="btn" id="tnext" hidden>Дальше →</button></div>
     <div class="hint" id="thint"></div></div></section>
+  <section id="v-wr" hidden><div class="stage">
+    <div class="row"><select id="wrtopic" aria-label="Урок" style="flex:none"></select><button class="btn alt" id="wrprint">🖨 Пропись для печати</button></div>
+    <div class="chips" id="wrchars"></div>
+    <div class="wrbox"><svg class="grid" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50H100M50 0V100M0 0L100 100M100 0L0 100" stroke="var(--line)" stroke-width=".6" stroke-dasharray="3 2" fill="none"/></svg><div id="wrw"></div></div>
+    <div id="wrinfo" class="hint"></div>
+    <div class="row"><button class="btn alt" id="wranim">▶ Порядок черт</button><button class="btn" id="wrtrace">✍️ По контуру</button><button class="btn alt" id="wrmem">🧠 По памяти</button></div>
+    <div id="wrres"></div>
+    <button class="btn" id="wrnext" hidden>Следующий иероглиф →</button></div></section>
   <section id="v-les" hidden><h2>Мои уроки</h2><div class="les" id="lesList"></div></section>
   <section id="v-hw" hidden><h2>Домашние задания</h2><div class="hw" id="hwList"></div></section>
   <section id="v-game" hidden><div class="game">
@@ -264,6 +297,8 @@ html.ny main,html.ny header{position:relative;z-index:1}
   </div>
 </main>
 <div id="toast" hidden></div>
+<div id="printArea"></div>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
 
 <script src="audio.js"></script>
 <script>
@@ -323,7 +358,7 @@ const LST="zh-theme-"+key;
 function themeFromStyle(st){st=String(st||"").toLowerCase();return /т[её]мн|минимал|min/.test(st)?"min":/светл|light/.test(st)?"light":/китай|cn/.test(st)?"cn":/нов|ny/.test(st)?"ny":"pink"}
 function applyTheme(t){const h=document.documentElement;for(const [k] of THEMES)h.classList.remove(k);if(t&&t!=="pink")h.classList.add(t);
   $("themeList").innerHTML=THEMES.map(([k,n,c])=>`<button role="menuitemradio" aria-checked="${k===t}" data-theme="${k}"><i style="background:${c}"></i>${n}</button>`).join("")}
-function pickTheme(t){try{localStorage.setItem(LST,t)}catch(e){}applyTheme(t)}
+function pickTheme(t){try{localStorage.setItem(LST,t)}catch(e){}applyTheme(t);if(tab==="wr")wrMake()}
 $("themeBtn").onclick=e=>{e.stopPropagation();const L=$("themeList"),open=L.hidden;L.hidden=!open;$("themeBtn").setAttribute("aria-expanded",open)};
 $("themeList").onclick=e=>{const b=e.target.closest("[data-theme]");if(b){pickTheme(b.dataset.theme);$("themeList").hidden=true;$("themeBtn").setAttribute("aria-expanded",false)}};
 document.addEventListener("click",e=>{if(!e.target.closest("#themes")){$("themeList").hidden=true;$("themeBtn").setAttribute("aria-expanded",false)}});
@@ -344,7 +379,7 @@ function renderAll(){
   $("chips").hidden=!T.length;
   $("chips").innerHTML=[["Все",""],...T.map(t=>[t,t])].map(([n,v])=>`<button class="chip" data-t="${esc(v)}" aria-pressed="${v===topic}">${esc(n)} · ${v?W.filter(w=>w.t===v).length:W.length}</button>`).join("");
   const opts=[["Все уроки",""],...T.map(t=>[t,t])].map(([n,v])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("");
-  for(const id of ["ctopic","qtopic","ttopic"]){$(id).innerHTML=opts;$(id).value=topic;$(id).hidden=!T.length}
+  for(const id of ["ctopic","qtopic","ttopic","wrtopic"]){$(id).innerHTML=opts;$(id).value=topic;$(id).hidden=!T.length}
   list();card();
 }
 function home(){
@@ -489,6 +524,54 @@ $("tnext").onclick=()=>tq(true);$("tmode").onchange=()=>tq(true);$("ttopic").onc
 document.addEventListener("keydown",e=>{if(tab!=="tones"||e.target.matches("input,select"))return;
   if(/^[1-4]$/.test(e.key))tPress(+e.key);else if(e.key==="Enter"&&!$("tnext").hidden)tq(true)});
 
+/* ===== прописи ===== */
+let wr=null,wrC="";const wrDone=new Set();
+const wrChars=()=>[...new Set(pool().flatMap(w=>bareH(w.h)).filter(c=>/[㐀-鿿]/.test(c)))];
+function colorOf(v){const s=document.createElement("span");s.style.color=`var(${v})`;document.body.appendChild(s);const c=getComputedStyle(s).color;s.remove();return c}
+function wrList(){
+  const C=wrChars();if(!C.includes(wrC))wrC=C[0]||"";
+  $("wrchars").innerHTML=C.map(c=>`<button class="chip zh${wrDone.has(c)?" done":""}" aria-pressed="${c===wrC}" data-wc="${esc(c)}">${esc(c)}</button>`).join("");
+  wrMake();
+}
+function wrMake(){
+  if($("v-wr").hidden)return;
+  $("wrres").innerHTML="";$("wrnext").hidden=true;const box=$("wrw");box.innerHTML="";wr=null;
+  if(!wrC){$("wrinfo").textContent="В этом уроке нет иероглифов";return}
+  const ws=pool().filter(w=>w.h.includes(wrC)).slice(0,3);
+  $("wrinfo").innerHTML=ws.map(w=>`<span class="zh"><b>${esc(w.h)}</b></span> ${esc(w.p)} — ${esc(w.r)}`).join("<br>");
+  if(!window.HanziWriter){$("wrinfo").insertAdjacentHTML("beforeend","<br>Прописи не загрузились — проверьте интернет и обновите страницу.");return}
+  const size=box.clientWidth||300;
+  wr=HanziWriter.create(box,wrC,{width:size,height:size,padding:Math.round(size/18),showOutline:true,showCharacter:false,
+    strokeColor:colorOf("--ink"),outlineColor:colorOf("--soft"),drawingColor:colorOf("--pink"),highlightColor:colorOf("--ok"),radicalColor:null,
+    drawingWidth:Math.max(14,Math.round(size/16)),strokeAnimationSpeed:1,delayBetweenStrokes:300,
+    onLoadCharDataSuccess:d=>$("wrinfo").insertAdjacentHTML("afterbegin",`<div><b>${d.strokes.length}</b> ${["черта","черты","черт"][(n=>n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2)(d.strokes.length)]}</div>`),
+    onLoadCharDataError:()=>{$("wrinfo").insertAdjacentHTML("beforeend","<br>Для этого иероглифа пока нет прописи.");wr=null}});
+}
+function wrQuiz(outline){
+  if(!wr)return;$("wrres").innerHTML="";$("wrnext").hidden=true;
+  wr.cancelQuiz();wr.hideCharacter();outline?wr.showOutline():wr.hideOutline();
+  const c=wrC;
+  wr.quiz({showHintAfterMisses:outline?2:3,highlightOnComplete:true,onComplete:s=>{
+    if(c!==wrC)return;const m=s.totalMistakes;wrDone.add(c);
+    $("wrres").innerHTML=`<div class="tnote">${m?`Готово! Ошибок в чертах: <b>${m}</b>. Попробуй ещё раз — станет легче.`:`Идеально, без ошибок! ✓${outline?" Теперь попробуй <b>по памяти</b> 🧠":""}`}</div>`;
+    $("wrnext").hidden=false;const b=$("wrchars").querySelector(`[data-wc="${CSS.escape(c)}"]`);if(b)b.classList.add("done");
+    say(byH(c)||{h:c});
+  }});
+}
+$("wrchars").onclick=e=>{const b=e.target.closest("[data-wc]");if(b){wrC=b.dataset.wc;wrList()}};
+$("wranim").onclick=()=>{if(!wr)return;wr.cancelQuiz();$("wrres").innerHTML="";wr.showOutline();wr.hideCharacter({duration:0});wr.animateCharacter()};
+$("wrtrace").onclick=()=>wrQuiz(true);$("wrmem").onclick=()=>wrQuiz(false);
+$("wrnext").onclick=()=>{const C=wrChars();wrC=C[(C.indexOf(wrC)+1)%C.length]||"";wrList()};
+$("wrtopic").onchange=e=>setTopic(e.target.value);
+$("wrprint").onclick=()=>{
+  const C=wrChars();if(!C.length){toast("В этом уроке нет иероглифов");return}
+  $("printArea").innerHTML=`<div class="ph"><b>Пропись · ${esc(topic||"все уроки")}</b><span>${esc(ST.name)} · nihaomickey.com</span></div>`+
+    C.map(c=>{const w=pool().find(w=>w.h.includes(c));
+      return `<div class="prow"><div class="plab">${w?`<span class="zh">${esc(w.h)}</span> · ${esc(w.p)} · ${esc(w.r)}`:""}</div><div class="pcells">${
+        Array.from({length:12},(_,i)=>`<div class="pcell${i>0&&i<4?" g":""}">${i<4?esc(c):""}</div>`).join("")}</div></div>`}).join("");
+  setTimeout(()=>window.print(),100);
+};
+
 /* ===== испытание ===== */
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const bareH=h=>[...String(h).replace(/[！？。，、…!?.,;:；：\s]/g,"")];
@@ -575,9 +658,9 @@ $("chstage").onclick=e=>{
     else{S.err.add(wl.h);r.classList.add("wrong");setTimeout(()=>r.classList.remove("wrong"),500)}}
 };
 
-function showTab(t){tab=t;for(const b of $("nav").children)b.setAttribute("aria-selected",b.dataset.tab===t);for(const v of ["home","list","cards","ch","quiz","tones","les","hw","game"])$("v-"+v).hidden=v!==t;
+function showTab(t){tab=t;for(const b of $("nav").children)b.setAttribute("aria-selected",b.dataset.tab===t);for(const v of ["home","list","cards","ch","quiz","tones","wr","les","hw","game"])$("v-"+v).hidden=v!==t;if(t==="wr")wrMake();
   if(location.hash!=="#"+key+(t==="home"?"":"/"+t))history.replaceState(null,"","#"+key+(t==="home"?"":"/"+t))}
-function setTopic(t){topic=t;renderAll();buildDeck();quiz();tq();if(!S)chIntro()}
+function setTopic(t){topic=t;renderAll();buildDeck();quiz();tq();wrList();if(!S)chIntro()}
 
 /* ===== события ===== */
 const byH=h=>W.find(w=>w.h===h);
@@ -613,8 +696,8 @@ else fetch(API+"?k="+encodeURIComponent(key)).then(r=>r.json()).then(d=>{
   const before=known.size;for(const h of d.known||[])known.add(h);
   try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
   $("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;
-  renderAll();les();hw();game();buildDeck();quiz();tq();chIntro();
-  const sub=location.hash.split("/")[1];showTab(["list","cards","ch","quiz","tones","les","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
+  renderAll();les();hw();game();buildDeck();quiz();tq();chIntro();wrList();
+  const sub=location.hash.split("/")[1];showTab(["list","cards","ch","quiz","tones","wr","les","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
   if(known.size>(d.known||[]).length)saveKnown();
 }).catch(e=>fail(e==="nokey"?"Такой ссылки нет. Попросите у преподавателя актуальную ссылку.":"Не получилось загрузить кабинет. Проверьте интернет и обновите страницу."));
 window.addEventListener("hashchange",()=>{if(decodeURIComponent(location.hash.slice(1).split("/")[0])!==key)location.reload()});
