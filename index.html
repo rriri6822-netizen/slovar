@@ -133,6 +133,15 @@ label.ck input{width:20px;height:20px}
 .chip.zh{font-size:22px;min-width:52px}
 .chip.done{border-color:var(--ok)}
 #wrinfo{text-align:center}
+/* ===== тренировка, игры ===== */
+#trbar{justify-content:center;margin:-4px 0 18px}
+#trbar .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pen{color:var(--bad);font-weight:700;margin-left:8px}
+.phline{min-height:70px;width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;border-bottom:3px dashed var(--line);padding:8px 0}
+.ck{font:inherit;font-size:26px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 14px;min-height:56px;cursor:pointer}
+.phline .ck{border-color:var(--pink)}
+.phline.ok .ck{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.phline.bad .ck{border-color:var(--bad)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
 @media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
@@ -226,8 +235,7 @@ html.ny main,html.ny header{position:relative;z-index:1}
     <button role="tab" data-tab="list" aria-selected="false">Словарь</button>
     <button role="tab" data-tab="cards" aria-selected="false">Карточки</button>
     <button role="tab" data-tab="ch" aria-selected="false">Испытание</button>
-    <button role="tab" data-tab="quiz" aria-selected="false">Тест</button>
-    <button role="tab" data-tab="tones" aria-selected="false">Тоны</button>
+    <button role="tab" data-tab="tr" aria-selected="false">Тренировка</button>
     <button role="tab" data-tab="wr" aria-selected="false">Прописи</button>
     <button role="tab" data-tab="les" aria-selected="false">Уроки</button>
     <button role="tab" data-tab="hw" aria-selected="false">Домашка</button>
@@ -253,6 +261,14 @@ html.ny main,html.ny header{position:relative;z-index:1}
     <select id="qtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="face front qcard" id="qq"></div><div class="opts" id="opts"></div><div class="score" id="score"></div>
     <button class="btn" id="qnext" hidden>Следующий вопрос →</button></div></section>
+  <div class="chips" id="trbar" hidden><button class="chip" data-sub="quiz">Тест</button><button class="chip" data-sub="tones">Тоны</button><button class="chip" data-sub="pairs">⏱ Пары на время</button><button class="chip" data-sub="phr">🧩 Собери фразу</button></div>
+  <section id="v-pairs" hidden><div class="stage">
+    <div class="row"><select id="pgtopic" aria-label="Урок" style="flex:none"></select></div>
+    <div class="row" style="align-items:baseline;gap:18px"><div class="prog" id="pgtime" style="font-size:28px;font-variant-numeric:tabular-nums">0.0 с</div><div class="hint" id="pgbest"></div></div>
+    <div id="pgbox" style="width:min(100%,620px);display:grid;gap:14px;justify-items:center"></div></div></section>
+  <section id="v-phr" hidden><div class="stage">
+    <div class="row"><select id="phtopic" aria-label="Урок" style="flex:none"></select></div>
+    <div id="phbox" style="width:min(100%,620px);display:grid;gap:14px;justify-items:center"></div></div></section>
   <section id="v-ch" hidden><div class="stage" id="chstage"></div></section>
   <section id="v-tones" hidden><div class="stage">
     <div class="row"><select id="tmode" aria-label="Режим" style="flex:none"><option value="pick">Услышь и выбери</option><option value="set">Расставь тоны</option></select>
@@ -362,7 +378,7 @@ function renderAll(){
   $("chips").hidden=!T.length;
   $("chips").innerHTML=[["Все",""],...T.map(t=>[t,t])].map(([n,v])=>`<button class="chip" data-t="${esc(v)}" aria-pressed="${v===topic}">${esc(n)} · ${v?W.filter(w=>w.t===v).length:W.length}</button>`).join("");
   const opts=[["Все уроки",""],...T.map(t=>[t,t])].map(([n,v])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("");
-  for(const id of ["ctopic","qtopic","ttopic","wrtopic"]){$(id).innerHTML=opts;$(id).value=topic;$(id).hidden=!T.length}
+  for(const id of ["ctopic","qtopic","ttopic","wrtopic","pgtopic","phtopic"]){$(id).innerHTML=opts;$(id).value=topic;$(id).hidden=!T.length}
   list();card();
 }
 function home(){
@@ -633,12 +649,103 @@ $("chstage").onclick=e=>{
     else{S.err.add(wl.h);r.classList.add("wrong");setTimeout(()=>r.classList.remove("wrong"),500)}}
 };
 
-function showTab(t){tab=t;for(const b of $("nav").children)b.setAttribute("aria-selected",b.dataset.tab===t);for(const v of ["home","list","cards","ch","quiz","tones","wr","les","hw","game"])$("v-"+v).hidden=v!==t;if(t==="wr")wrMake();
+/* ===== игра: пары на время ===== */
+let PG=null;
+const pgKey=()=>"zh-pairs-best-"+key+"-"+(topic||"*");
+const fmtS=x=>x.toFixed(1).replace(".",",")+" с";
+function pgBest(){let b=null;try{b=parseFloat(localStorage.getItem(pgKey()))}catch(e){}return isNaN(b)?null:b}
+function pgNew(){
+  if(PG&&PG.iv)clearInterval(PG.iv);
+  const P=[...new Map(pool().map(w=>[w.r,w])).values()];const b=pgBest();
+  $("pgbest").textContent=b!=null?`Рекорд: ${fmtS(b)}`:"Рекорда пока нет";$("pgtime").textContent=fmtS(0);
+  if(P.length<3){PG=null;$("pgbox").innerHTML='<div class="msg">Для игры нужно хотя бы 3 слова</div>';return}
+  const ws=shuf(P).slice(0,6);PG={ws,left:ws.length,sel:null,t0:0,pen:0,err:0,iv:null};
+  $("pgbox").innerHTML=`<div class="hint">Соедини иероглиф с переводом как можно быстрее. Ошибка: +3 секунды.</div>
+    <div class="pairs"><div>${shuf([...ws]).map(w=>`<button class="opt zh" data-g="${esc(w.h)}" data-s="L">${esc(w.h)}</button>`).join("")}</div>
+    <div>${shuf([...ws]).map(w=>`<button class="opt" data-g="${esc(w.h)}" data-s="R">${esc(w.r)}</button>`).join("")}</div></div>`;
+}
+const pgNow=()=>PG.t0?(Date.now()-PG.t0)/1000+PG.pen:PG.pen;
+function pgTick(){if(PG)$("pgtime").innerHTML=fmtS(pgNow())+(PG.pen?`<span class="pen">+${PG.pen} с</span>`:"")}
+function pgEnd(){
+  clearInterval(PG.iv);const t=PG.t0?(Date.now()-PG.t0)/1000+PG.pen:PG.pen,old=pgBest(),rec=old==null||t<old;
+  if(rec)try{localStorage.setItem(pgKey(),String(t))}catch(e){}
+  $("pgtime").textContent=fmtS(t);$("pgbest").textContent=`Рекорд: ${fmtS(rec?t:old)}`;
+  $("pgbox").innerHTML=`<div class="tile" style="text-align:center;width:min(100%,420px)"><div class="lab">${rec?"Новый рекорд! 🏆":"Раунд пройден"}</div><div class="num">${fmtS(t)}</div>
+    <div class="hint">Ошибок: ${PG.err}${PG.pen?` (штраф ${PG.pen} с)`:""}${!rec?` · рекорд ${fmtS(old)}`:""}</div><button class="btn" id="pgagain">Ещё раунд →</button></div>`;
+  PG=null;
+}
+$("pgbox").onclick=e=>{
+  if(e.target.closest("#pgagain")){pgNew();return}
+  const b=e.target.closest("[data-g]");if(!b||!PG||b.disabled)return;
+  if(!PG.t0){PG.t0=Date.now();PG.iv=setInterval(pgTick,100)}
+  const sel=PG.sel;
+  if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove("sel");if(sel===b){PG.sel=null;return}b.classList.add("sel");PG.sel=b;if(b.dataset.s==="L")say(byH(b.dataset.g));return}
+  if(byH(sel.dataset.g).r===byH(b.dataset.g).r){for(const x of [sel,b]){x.classList.remove("sel");x.classList.add("done");x.disabled=true}PG.sel=null;PG.left--;if(!PG.left)pgEnd()}
+  else{PG.err++;PG.pen+=3;pgTick();sel.classList.remove("sel");PG.sel=null;b.classList.add("wrong");setTimeout(()=>b.classList.remove("wrong"),500)}
+};
+$("pgtopic").onchange=e=>setTopic(e.target.value);
+
+/* ===== игра: собери фразу ===== */
+let PH=null,phR=0,phN=0,phLast="";
+const onlyZh=s=>String(s||"").replace(/[^㐀-鿿]/g,"");
+function phrases(){
+  const out=new Map();
+  for(const w of pool()){
+    if(w.e)for(const s of String(w.e).split(/(?<=[。！？!?])/)){const z=onlyZh(s);if(z.length>=3)out.set(z,{z,show:s.replace(/[^㐀-鿿，。！？、]/g,"").trim(),ru:"",w})}
+    const z=onlyZh(w.h);if(z.length>=3&&!out.has(z))out.set(z,{z,show:w.h,ru:w.r,py:w.p,w});
+  }
+  return [...out.values()];
+}
+function chunk(z){
+  const V=[...new Set(W.map(w=>onlyZh(w.h)).filter(v=>v.length>=2&&v.length<z.length))].sort((a,b)=>b.length-a.length),out=[];
+  for(let i=0;i<z.length;){const m=V.find(v=>z.startsWith(v,i));if(m){out.push(m);i+=m.length}else{out.push(z[i]);i++}}
+  return out;
+}
+function phNew(){
+  const L=phrases().filter(x=>chunk(x.z).length>=2);
+  if(!L.length){PH=null;$("phbox").innerHTML='<div class="msg">В этом уроке пока нет фраз. Они появятся, когда к словам добавятся примеры предложений.</div>';return}
+  let it;do{it=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&it.z===phLast);phLast=it.z;
+  const parts=chunk(it.z);let order;do{order=shuf(parts.map((c,i)=>i))}while(parts.length>1&&order.every((v,i)=>v===i));
+  PH={it,parts,order,placed:[],done:false};phDraw();phSay();
+}
+const phSay=()=>{if(PH)say({h:onlyZh(PH.it.w.h)===PH.it.z?PH.it.w.h:PH.it.show})};
+function phDraw(state){
+  const {it,parts,order,placed}=PH;
+  $("phbox").innerHTML=`<div class="face front qcard" style="display:grid;place-content:center;gap:8px;text-align:center"><div class="stagel">Послушай и собери фразу</div>
+      ${it.ru?`<div class="big ru">${esc(it.ru)}</div>`:""}<button class="btn alt" id="phsay">🔊 Послушать</button></div>
+    <div class="phline${state?" "+state:""}">${placed.map((i,k)=>`<button class="ck zh" data-back="${k}">${esc(parts[i])}</button>`).join("")||'<span class="hint">Нажимай на кусочки по порядку</span>'}</div>
+    <div class="tiles">${order.filter(i=>!placed.includes(i)).map(i=>`<button class="ck zh" data-put="${i}">${esc(parts[i])}</button>`).join("")}</div>
+    <div id="phres" class="hint" style="text-align:center"></div>
+    <div class="row"><button class="btn" id="phnext"${PH.done?"":" hidden"}>Дальше →</button></div>
+    <div class="score">${phN?`Правильно ${phR} из ${phN}`:""}</div>`;
+}
+$("phbox").onclick=e=>{
+  if(!PH)return;
+  if(e.target.closest("#phsay")){phSay();return}
+  if(e.target.closest("#phnext")){phNew();return}
+  if(PH.done)return;
+  const p=e.target.closest("[data-put]");if(p)PH.placed.push(+p.dataset.put);
+  const b=e.target.closest("[data-back]");if(b)PH.placed.splice(+b.dataset.back,1);
+  if(!p&&!b)return;
+  if(PH.placed.length<PH.parts.length){phDraw();return}
+  const got=PH.placed.map(i=>PH.parts[i]).join(""),ok=got===PH.it.z;
+  PH.done=true;phN++;if(ok)phR++;phDraw(ok?"ok":"bad");
+  $("phres").innerHTML=(ok?"Верно! ✓ ":"Правильно так: ")+`<span class="zh" style="font-size:22px"><b>${esc(PH.it.show)}</b></span>${PH.it.py?` · ${esc(PH.it.py)}`:""}`;
+  phSay();
+};
+$("phtopic").onchange=e=>setTopic(e.target.value);
+
+const TRS=["quiz","tones","pairs","phr"];let trLast="quiz";
+function showTab(t){if(t==="tr")t=trLast;if(TRS.includes(t))trLast=t;tab=t;
+  for(const b of $("nav").children)b.setAttribute("aria-selected",b.dataset.tab===t||(b.dataset.tab==="tr"&&TRS.includes(t)));
+  for(const v of ["home","list","cards","ch","quiz","tones","pairs","phr","wr","les","hw","game"])$("v-"+v).hidden=v!==t;if(t==="wr")wrMake();
+  $("trbar").hidden=!TRS.includes(t);for(const b of $("trbar").children)b.setAttribute("aria-pressed",b.dataset.sub===t);
   if(location.hash!=="#"+key+(t==="home"?"":"/"+t))history.replaceState(null,"","#"+key+(t==="home"?"":"/"+t))}
-function setTopic(t){topic=t;renderAll();buildDeck();quiz();tq();wrList();if(!S)chIntro()}
+function setTopic(t){topic=t;renderAll();buildDeck();quiz();tq();wrList();pgNew();phNew();if(!S)chIntro()}
 
 /* ===== события ===== */
 const byH=h=>W.find(w=>w.h===h);
+$("trbar").onclick=e=>{const b=e.target.closest("[data-sub]");if(b)showTab(b.dataset.sub)};
 $("nav").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab)};
 $("homeTiles").onclick=e=>{const b=e.target.closest("[data-go]");if(b)showTab(b.dataset.go)};
 $("chips").onclick=e=>{const b=e.target.closest("[data-t]");if(b)setTopic(b.dataset.t)};
@@ -671,8 +778,8 @@ else fetch(API+"?k="+encodeURIComponent(key)).then(r=>r.json()).then(d=>{
   const before=known.size;for(const h of d.known||[])known.add(h);
   try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
   $("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;
-  renderAll();les();hw();game();buildDeck();quiz();tq();chIntro();wrList();
-  const sub=location.hash.split("/")[1];showTab(["list","cards","ch","quiz","tones","wr","les","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
+  renderAll();les();hw();game();buildDeck();quiz();tq();chIntro();wrList();pgNew();phNew();
+  const sub=location.hash.split("/")[1];showTab(["list","cards","ch","tr","quiz","tones","pairs","phr","wr","les","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
   if(known.size>(d.known||[]).length)saveKnown();
 }).catch(e=>fail(e==="nokey"?"Такой ссылки нет. Попросите у преподавателя актуальную ссылку.":"Не получилось загрузить кабинет. Проверьте интернет и обновите страницу."));
 window.addEventListener("hashchange",()=>{if(decodeURIComponent(location.hash.slice(1).split("/")[0])!==key)location.reload()});
