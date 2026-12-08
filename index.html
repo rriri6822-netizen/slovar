@@ -347,7 +347,7 @@ function saveKnown(){
   try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
   clearTimeout(sendT);sendT=setTimeout(()=>{
     const mine=W.filter(w=>known.has(w.h)).map(w=>w.h);
-    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({key,known:mine,total:W.length,stats})}).catch(()=>{});
+    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({key,known:mine,total:W.length,stats,hwp:hwProgress()})}).catch(()=>{});
   },1500);
 }
 function toggleKnown(h,force){const on=force??!known.has(h);on?known.add(h):known.delete(h);saveKnown();renderAll()}
@@ -383,11 +383,11 @@ function renderAll(){
 }
 function home(){
   const k=W.filter(w=>known.has(w.h)).length,pct=W.length?Math.round(k/W.length*100):0;
-  const open=HW.filter(h=>!/провер|сдан|готов/i.test(h.status));
+  const open=HW.filter(h=>!/провер|сдан|готов/i.test(h.status)&&!hwState(h).done);
   const nextHw=open[0]||HW[0];
   $("homeTiles").innerHTML=`
     <div class="tile"><div class="lab">Выучено слов</div><div class="num">${k} <span style="font-size:20px;color:var(--mute)">из ${W.length}</span></div><div class="meter"><i style="width:${pct}%"></i></div><div class="hint">Слово становится выученным после ${NEED} испытаний подряд без ошибок</div><div class="row" style="justify-content:start"><button class="btn" data-go="ch">Пройти испытание →</button><button class="btn alt" data-go="cards">Карточки</button></div></div>
-    <div class="tile"><div class="lab">Домашка</div>${nextHw?`<div><b>${esc(nextHw.lesson)}</b> · <span class="badge ${badgeCls(nextHw.status)}">${esc(nextHw.status||"Задано")}</span></div><div>${esc(nextHw.task)}</div>${nextHw.due?`<div class="hint">Срок: ${esc(nextHw.due)}</div>`:""}`:`<div class="hint">Пока ничего не задано</div>`}<button class="btn alt" data-go="hw">Все задания →</button></div>
+    <div class="tile"><div class="lab">Домашка</div>${nextHw?`<div><b>${esc(nextHw.lesson)}</b> · <span class="badge ${badgeCls(nextHw.status)}">${esc(nextHw.status||"Задано")}</span></div><div>${esc(nextHw.task)}</div>${hwButtons(nextHw)}${nextHw.due?`<div class="hint">Срок: ${esc(nextHw.due)}</div>`:""}`:`<div class="hint">Пока ничего не задано</div>`}<button class="btn alt" data-go="hw">Все задания →</button></div>
     ${ST.islands>0?`<div class="tile"><div class="lab">Игра</div><div><span class="zh" style="font-size:24px;font-weight:700">宝藏之旅</span></div><div>Открыто островов: <b>${Math.min(ST.islands,5)} из 5</b></div><button class="btn alt" data-go="game">Играть →</button></div>`:""}
     <div class="tile"><div class="lab">Следующий урок</div>${NEXT?`<div style="font-size:20px;font-weight:700">${esc(fmtNext(NEXT))}</div><div class="hint">Время — по часам вашего устройства</div>`:`<div class="hint">Пока не назначен</div>`}
       ${ST.left!=null?`<div>Оплачено ещё: <b>${ST.left} ${lessonsWord(ST.left)}</b></div>`:""}${LES.length?`<button class="btn alt" data-go="les">История уроков →</button>`:""}</div>
@@ -408,11 +408,38 @@ function les(){
     ${l.fix?`<div class="fix"><div class="lab">Что подтянуть</div>${esc(l.fix)}</div>`:""}</div>`).join("")
     :'<div class="msg">Здесь появятся ваши уроки.</div>';
 }
+/* ===== домашка по режимам ===== */
+const MODES=[["ch",/испыт/i,"Испытание",1],["wr",/пропис|черт/i,"Прописи",3],["tones",/(^|[^а-яё])тон(ы|ам|а|ов)?([^а-яё]|$)/i,"Тоны",10],
+  ["pairs",/(^|[^а-яё])пар(ы|а|у)?([^а-яё]|$)/i,"Пары на время",1],["phr",/фраз|предложени/i,"Собери фразу",5],["cards",/карточ/i,"Карточки",10],["quiz",/(^|[^а-яё])тест/i,"Тест",10]];
+const LSA="zh-act-"+key,LSF="zh-hwseen-"+key;let ACTS=[],SEEN={};
+try{ACTS=JSON.parse(localStorage.getItem(LSA)||"[]")||[]}catch(e){}
+try{SEEN=JSON.parse(localStorage.getItem(LSF)||"{}")||{}}catch(e){}
+function logAct(m){ACTS.push({m,t:topic,ts:Date.now()});if(ACTS.length>800)ACTS=ACTS.slice(-800);try{localStorage.setItem(LSA,JSON.stringify(ACTS))}catch(e){}
+  if(HW.some(h=>hwModes(h).length)){hw();home();saveKnown()}}
+const hwKey=h=>(h.lesson||"")+"|"+(h.task||"");
+function hwTopic(h){const T=topics(),L=String(h.lesson||"");if(T.includes(L))return L;const n=(L.match(/\d+/)||[])[0];return n?T.find(t=>(t.match(/\d+/)||[])[0]===n)??null:null}
+function hwModes(h){const txt=String(h.task||"")+" "+String(h.mode||"");return MODES.filter(([,re])=>re.test(txt))}
+function hwState(h){
+  const t=hwTopic(h),since=SEEN[hwKey(h)]||0;
+  const ms=hwModes(h).map(([m,,label,need])=>{const n=ACTS.filter(a=>a.m===m&&a.ts>=since&&(t==null||a.t===t)).length;return {m,label,need,n:Math.min(n,need),ok:n>=need}});
+  return {t,ms,done:ms.length>0&&ms.every(x=>x.ok)};
+}
+function hwProgress(){return HW.filter(h=>hwModes(h).length).map(h=>{const s=hwState(h);return {lesson:h.lesson,task:h.task,done:s.done,modes:s.ms.map(x=>`${x.label} ${x.n}/${x.need}`).join(", ")}})}
+function hwButtons(h){
+  const s=hwState(h);if(!s.ms.length)return "";
+  return `<div class="row" style="justify-content:start;grid-column:1/-1">${s.ms.map(x=>`<button class="btn ${x.ok?"ok":"alt"}" data-hwgo="${x.m}" data-hwt="${esc(s.t??"")}">${esc(x.label)} ${x.ok?"✓":x.need>1?`${x.n}/${x.need}`:"→"}</button>`).join("")}</div>
+    ${s.done?`<div class="hint" style="grid-column:1/-1">Всё сделано на сайте ✓</div>`:s.t==null?`<div class="hint" style="grid-column:1/-1">Слова урока «${esc(h.lesson)}» не нашлись — тренируй по всем урокам</div>`:""}`;
+}
 function hw(){
-  $("hwList").innerHTML=HW.length?HW.map(h=>`<div class="hwi"><div class="les">${esc(h.lesson)}</div><span class="badge ${badgeCls(h.status)}">${esc(h.status||"Задано")}</span>
-    <div class="txt">${esc(h.task)}</div>${h.due?`<div class="hint">Срок: ${esc(h.due)}</div>`:""}</div>`).join("")
+  let ch=false;const now=Date.now();for(const h of HW)if(hwModes(h).length&&!SEEN[hwKey(h)]){SEEN[hwKey(h)]=now;ch=true}
+  if(ch)try{localStorage.setItem(LSF,JSON.stringify(SEEN))}catch(e){}
+  $("hwList").innerHTML=HW.length?HW.map(h=>{const st=hwState(h),label=st.done&&!/провер|сдан|готов/i.test(h.status||"")?"Сделано на сайте":h.status||"Задано";
+    return `<div class="hwi"><div class="les">${esc(h.lesson)}</div><span class="badge ${st.done?"ok":badgeCls(h.status)}">${esc(label)}</span>
+    <div class="txt">${esc(h.task)}</div>${h.due?`<div class="hint">Срок: ${esc(h.due)}</div>`:""}${hwButtons(h)}</div>`}).join("")
     :'<div class="msg">Домашних заданий пока нет.</div>';
 }
+function hwGo(m,t){if(t!==""&&t!==topic)setTopic(t);else if(t===""&&topic)setTopic("");if(m==="ch"&&!S)chIntro();showTab(m)}
+$("hwList").onclick=e=>{const b=e.target.closest("[data-hwgo]");if(b)hwGo(b.dataset.hwgo,b.dataset.hwt)};
 function game(){
   const n=Math.max(0,Math.min(5,ST.islands));
   $("gameInfo").textContent=n>=5?"Все острова открыты. Плыви от острова к острову и собери 5 печатей!":`Открыто островов: ${n} из 5. Новые острова откроются после следующих уроков.`;
@@ -441,7 +468,7 @@ function card(){
   $("fb").innerHTML=zhFirst?`${py}<div class="ruw">${esc(w.r)}</div>${ex}`:`<div class="big zh" style="font-size:clamp(48px,11vw,80px)">${esc(w.h)}</div>${py}${ex}`;
   $("cprog").textContent=`${ci+1} из ${deck.length}${known.has(w.h)?" · выучено ✓":""}`;
 }
-const go=d=>{if(!deck.length)return;ci=(ci+d+deck.length)%deck.length;card()};
+const go=d=>{if(!deck.length)return;ci=(ci+d+deck.length)%deck.length;card();if(d>0)logAct("cards")};
 function quiz(){
   const P=pool(),m=$("qmode").value;$("qnext").hidden=true;$("opts").dataset.done="0";
   if(P.length<4){quizWord=null;$("qq").innerHTML="<div>Для теста нужно хотя бы 4 слова</div>";$("opts").innerHTML="";return}
@@ -500,6 +527,7 @@ function tDraw(res){
 }
 let tRes=[];
 function tFinish(ok){
+  logAct("tones");
   tDone=true;tTotal++;if(ok)tRight++;
   $("tscore").innerHTML=`${ok?"Верно! ✓":"Правильно так:"} <b>${esc(tW.p)}</b> · тоны ${tT.join("–")}<br>Правильно ${tRight} из ${tTotal}`;
   const note=sandhiNote(tW,tT);if(note)$("tans").insertAdjacentHTML("beforeend",note);
@@ -551,7 +579,7 @@ function wrQuiz(outline){
   wr.cancelQuiz();wr.hideCharacter();outline?wr.showOutline():wr.hideOutline();
   const c=wrC;
   wr.quiz({showHintAfterMisses:outline?2:3,highlightOnComplete:true,onComplete:s=>{
-    if(c!==wrC)return;const m=s.totalMistakes;wrDone.add(c);
+    if(c!==wrC)return;const m=s.totalMistakes;wrDone.add(c);logAct("wr");
     $("wrres").innerHTML=`<div class="tnote">${m?`Готово! Ошибок в чертах: <b>${m}</b>. Попробуй ещё раз — станет легче.`:`Идеально, без ошибок! ✓${outline?" Теперь попробуй <b>по памяти</b> 🧠":""}`}</div>`;
     $("wrnext").hidden=false;const b=$("wrchars").querySelector(`[data-wc="${CSS.escape(c)}"]`);if(b)b.classList.add("done");
     say(byH(c)||{h:c});
@@ -617,6 +645,7 @@ function chDone(ok){
 }
 function chNext(){clearTimeout(S.tm);S.i++;if(S.i>=S.steps.length)chFinish();else chStep()}
 function chFinish(){
+  logAct("ch");
   const fresh=[];
   for(const w of S.words){const st=stats[w.h]||{c:0,n:0};st.n++;st.c=S.err.has(w.h)?0:st.c+1;stats[w.h]=st;
     if(st.c>=NEED&&!known.has(w.h)){known.add(w.h);fresh.push(w.h)}}
@@ -667,6 +696,7 @@ function pgNew(){
 const pgNow=()=>PG.t0?(Date.now()-PG.t0)/1000+PG.pen:PG.pen;
 function pgTick(){if(PG)$("pgtime").innerHTML=fmtS(pgNow())+(PG.pen?`<span class="pen">+${PG.pen} с</span>`:"")}
 function pgEnd(){
+  logAct("pairs");
   clearInterval(PG.iv);const t=PG.t0?(Date.now()-PG.t0)/1000+PG.pen:PG.pen,old=pgBest(),rec=old==null||t<old;
   if(rec)try{localStorage.setItem(pgKey(),String(t))}catch(e){}
   $("pgtime").textContent=fmtS(t);$("pgbest").textContent=`Рекорд: ${fmtS(rec?t:old)}`;
@@ -729,7 +759,7 @@ $("phbox").onclick=e=>{
   if(!p&&!b)return;
   if(PH.placed.length<PH.parts.length){phDraw();return}
   const got=PH.placed.map(i=>PH.parts[i]).join(""),ok=got===PH.it.z;
-  PH.done=true;phN++;if(ok)phR++;phDraw(ok?"ok":"bad");
+  PH.done=true;phN++;if(ok)phR++;logAct("phr");phDraw(ok?"ok":"bad");
   $("phres").innerHTML=(ok?"Верно! ✓ ":"Правильно так: ")+`<span class="zh" style="font-size:22px"><b>${esc(PH.it.show)}</b></span>${PH.it.py?` · ${esc(PH.it.py)}`:""}`;
   phSay();
 };
@@ -747,7 +777,7 @@ function setTopic(t){topic=t;renderAll();buildDeck();quiz();tq();wrList();pgNew(
 const byH=h=>W.find(w=>w.h===h);
 $("trbar").onclick=e=>{const b=e.target.closest("[data-sub]");if(b)showTab(b.dataset.sub)};
 $("nav").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab)};
-$("homeTiles").onclick=e=>{const b=e.target.closest("[data-go]");if(b)showTab(b.dataset.go)};
+$("homeTiles").onclick=e=>{const g=e.target.closest("[data-hwgo]");if(g){hwGo(g.dataset.hwgo,g.dataset.hwt);return}const b=e.target.closest("[data-go]");if(b)showTab(b.dataset.go)};
 $("chips").onclick=e=>{const b=e.target.closest("[data-t]");if(b)setTopic(b.dataset.t)};
 $("ctopic").onchange=e=>setTopic(e.target.value);$("qtopic").onchange=e=>setTopic(e.target.value);
 $("q").oninput=list;
@@ -756,7 +786,7 @@ $("flip").onclick=()=>$("flip").classList.toggle("back");
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("say").onclick=()=>say(deck[ci]);
 $("shuf").onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}ci=0;card()};
 $("side").onchange=card;$("onlyNew").onchange=buildDeck;
-$("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||$("opts").dataset.done==="1")return;$("opts").dataset.done="1";total++;
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||$("opts").dataset.done==="1")return;$("opts").dataset.done="1";total++;logAct("quiz");
   if(b.dataset.ok==="true"){right++;b.classList.add("right")}else{b.classList.add("wrong");$("opts").querySelector('[data-ok="true"]').classList.add("right")}
   say(quizWord);$("score").textContent=`Правильно ${right} из ${total}`;$("qnext").hidden=false};
 $("qnext").onclick=quiz;$("qmode").onchange=quiz;
@@ -778,7 +808,7 @@ else fetch(API+"?k="+encodeURIComponent(key)).then(r=>r.json()).then(d=>{
   const before=known.size;for(const h of d.known||[])known.add(h);
   try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
   $("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;
-  renderAll();les();hw();game();buildDeck();quiz();tq();chIntro();wrList();pgNew();phNew();
+  hw();renderAll();les();game();buildDeck();quiz();tq();chIntro();wrList();pgNew();phNew();
   const sub=location.hash.split("/")[1];showTab(["list","cards","ch","tr","quiz","tones","pairs","phr","wr","les","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
   if(known.size>(d.known||[]).length)saveKnown();
 }).catch(e=>fail(e==="nokey"?"Такой ссылки нет. Попросите у преподавателя актуальную ссылку.":"Не получилось загрузить кабинет. Проверьте интернет и обновите страницу."));
