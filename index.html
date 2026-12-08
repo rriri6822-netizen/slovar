@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 .zh{font-family:"Noto Serif SC","Noto Sans SC","PingFang SC","Microsoft YaHei",serif}
-.appbar{position:relative;z-index:2}
+.appbar{position:relative;z-index:5}
 .abin{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:52px;height:52px;border-radius:16px;background:var(--soft);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex:none}
@@ -155,6 +155,8 @@ label.ck input{width:20px;height:20px}
 .hm{display:grid;gap:14px}
 .greet{position:relative}
 .gtx{margin-right:132px;min-height:112px}
+.gtx h1{overflow-wrap:anywhere;hyphens:auto}
+button,a{-webkit-tap-highlight-color:transparent}
 .greet .pair{position:absolute;right:-6px;top:-4px;width:128px;height:auto}
 .gtx p{margin:6px 0 0;color:var(--mute)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -253,7 +255,7 @@ html.ny .game{background:#14703f}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0;display:none}
 html.ny #snow{display:block;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 120px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 150px,#fff,transparent),radial-gradient(2.5px 2.5px at 280px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 340px 200px,#fff,transparent);background-size:360px 240px;opacity:.45;animation:snow 18s linear infinite}
 @keyframes snow{to{background-position:60px 480px}}
-html.ny main,html.ny .appbar{position:relative;z-index:1}
+html.ny main{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){html.ny #snow{animation:none}}
 </style>
 </head>
@@ -435,12 +437,12 @@ function home(){
   $("homeTiles").innerHTML=`
     <div class="greet"><img class="pair" src="img/pair.webp" alt="Лав и Долли" width="128" height="115">
       <div class="gtx"><h1>你好, ${esc(ST.name)}!</h1>
-      <p>${left?`Сегодня по плану 5 минут тренировки`:`Все слова выучены — Лав и Долли гордятся тобой!`}</p></div>
+      <p>${!W.length?`Словарь пока пуст — слова появятся после первого урока`:left?`Сегодня по плану 5 минут тренировки`:`Все слова выучены — Лав и Долли гордятся тобой!`}</p></div>
       <div class="pills">${st?`<span class="pill" style="color:var(--acc)">${ICO.fire}<span style="color:var(--ink)">${st} ${daysWord(st)} подряд</span></span>`:""}
         ${NEXT?`<span class="pill">${ICO.cal}Урок: ${esc(fmtNextShort(NEXT))}</span>`:""}
         ${ST.left!=null?`<span class="pill">Оплачено: ${ST.left} ${lessonsWord(ST.left)}</span>`:""}</div></div>
-    <div class="hero"><div class="ht"><div><h2>${left?"Пора потренироваться":"Повторим выученное?"}</h2><p>${left?`${left} ${wordsWord(left)} ещё не выучено`:`Все ${W.length} ${wordsWord(W.length)} выучены`}${topic?" · "+esc(topic):""}</p></div><div class="tilech zh">${esc(tileCh)}</div></div>
-      <div class="hb"><button class="go" data-go="quiz">${ICO.play}Начать · 5 мин</button><button class="go2" data-go="tones">Тоны</button></div></div>
+    ${W.length?`<div class="hero"><div class="ht"><div><h2>${left?"Пора потренироваться":"Повторим выученное?"}</h2><p>${left?`${left} ${wordsWord(left)} ещё не выучено`:`Все ${W.length} ${wordsWord(W.length)} выучены`}${topic?" · "+esc(topic):""}</p></div><div class="tilech zh">${esc(tileCh)}</div></div>
+      <div class="hb"><button class="go" data-go="quiz">${ICO.play}Начать · 5 мин</button><button class="go2" data-go="tones">Тоны</button></div></div>`:""}
     ${nextHw?`<div class="hcard"><div class="row2"><span class="lab">Домашка</span>${nextHw.due?`<span class="badge due">${esc(nextHw.due)}</span>`:`<span class="badge ${badgeCls(nextHw.status)}">${esc(nextHw.status||"Задано")}</span>`}</div>
       <div class="hwrow"><div class="ic48 zh">课</div><div><b>${esc(nextHw.lesson)}</b><div class="hint" style="font-size:14px">${esc(nextHw.task)}</div></div></div>
       ${hwButtons(nextHw)}<button class="btn alt" data-go="les" style="justify-self:start">Все задания →</button></div>`:""}
