@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Кабинет · китайский</title>
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -12,15 +14,16 @@
 --bg:light-dark(#fff5f8,#1c0918);--pink:#ff5fa8;--soft:light-dark(#ffe1ec,#3a1433);
 --card:light-dark(#ffffff,#2a1026);--ink:light-dark(#2b0d25,#ffe9f4);--mute:light-dark(#8a5a7c,#c79bb9);
 --line:light-dark(#f6c3dc,#4d1d45);--sun:#ffe58a;--ok:light-dark(#0f7a55,#5fe0a8);--bad:light-dark(#c8264f,#ff7f9c);--r:22px;
---hero:#2b0d25;--heroink:#ffe9f4;--heromute:#e7b8d2;--acc:light-dark(#c2185b,#ff8fc4);--game:#0b7fa0;--bar:light-dark(#ffffff,#2a1026)}
+--hero:#2b0d25;--heroink:#ffe9f4;--heromute:#e7b8d2;--acc:light-dark(#c2185b,#ff8fc4);--game:#0b7fa0;--bar:light-dark(#ffffff,#2a1026);--logo:#fc2a87;
+--pawm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='5' cy='10' rx='2.3' ry='2.9' transform='rotate(-20 5 10)'/%3E%3Cellipse cx='9.3' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='14.7' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='19' cy='10' rx='2.3' ry='2.9' transform='rotate(20 19 10)'/%3E%3Cpath d='M12 11.5c-3.4 0-6.3 3.6-6.3 6.3 0 1.9 1.5 2.8 3.2 2.3 1.2-.3 2-.7 3.1-.7s1.9.4 3.1.7c1.7.5 3.2-.4 3.2-2.3 0-2.7-2.9-6.3-6.3-6.3z'/%3E%3C/svg%3E");--trailm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 48'%3E%3Cg transform='translate(0 26) rotate(60 12 12) scale(.8)'%3E%3Cellipse cx='5' cy='10' rx='2.3' ry='2.9' transform='rotate(-20 5 10)'/%3E%3Cellipse cx='9.3' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='14.7' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='19' cy='10' rx='2.3' ry='2.9' transform='rotate(20 19 10)'/%3E%3Cpath d='M12 11.5c-3.4 0-6.3 3.6-6.3 6.3 0 1.9 1.5 2.8 3.2 2.3 1.2-.3 2-.7 3.1-.7s1.9.4 3.1.7c1.7.5 3.2-.4 3.2-2.3 0-2.7-2.9-6.3-6.3-6.3z'/%3E%3C/g%3E%3Cg transform='translate(26 14) rotate(60 12 12) scale(.8)'%3E%3Cellipse cx='5' cy='10' rx='2.3' ry='2.9' transform='rotate(-20 5 10)'/%3E%3Cellipse cx='9.3' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='14.7' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='19' cy='10' rx='2.3' ry='2.9' transform='rotate(20 19 10)'/%3E%3Cpath d='M12 11.5c-3.4 0-6.3 3.6-6.3 6.3 0 1.9 1.5 2.8 3.2 2.3 1.2-.3 2-.7 3.1-.7s1.9.4 3.1.7c1.7.5 3.2-.4 3.2-2.3 0-2.7-2.9-6.3-6.3-6.3z'/%3E%3C/g%3E%3Cg transform='translate(52 22) rotate(60 12 12) scale(.8)'%3E%3Cellipse cx='5' cy='10' rx='2.3' ry='2.9' transform='rotate(-20 5 10)'/%3E%3Cellipse cx='9.3' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='14.7' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='19' cy='10' rx='2.3' ry='2.9' transform='rotate(20 19 10)'/%3E%3Cpath d='M12 11.5c-3.4 0-6.3 3.6-6.3 6.3 0 1.9 1.5 2.8 3.2 2.3 1.2-.3 2-.7 3.1-.7s1.9.4 3.1.7c1.7.5 3.2-.4 3.2-2.3 0-2.7-2.9-6.3-6.3-6.3z'/%3E%3C/g%3E%3Cg transform='translate(76 6) rotate(60 12 12) scale(.8)'%3E%3Cellipse cx='5' cy='10' rx='2.3' ry='2.9' transform='rotate(-20 5 10)'/%3E%3Cellipse cx='9.3' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='14.7' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='19' cy='10' rx='2.3' ry='2.9' transform='rotate(20 19 10)'/%3E%3Cpath d='M12 11.5c-3.4 0-6.3 3.6-6.3 6.3 0 1.9 1.5 2.8 3.2 2.3 1.2-.3 2-.7 3.1-.7s1.9.4 3.1.7c1.7.5 3.2-.4 3.2-2.3 0-2.7-2.9-6.3-6.3-6.3z'/%3E%3C/g%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 .zh{font-family:"Noto Serif SC","Noto Sans SC","PingFang SC","Microsoft YaHei",serif}
 .appbar{position:relative;z-index:5}
 .abin{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:52px;height:52px;border-radius:16px;background:var(--soft);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex:none}
-.logo img{width:50px;height:auto;display:block;margin-bottom:3px}
+.logo{width:54px;height:54px;border-radius:17px;background:var(--logo);display:flex;align-items:flex-end;justify-content:center;flex:none;position:relative}
+.logo img{width:66px;height:auto;display:block;margin-bottom:2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
 .bname{display:flex;flex-direction:column;line-height:1.2}
 .bname b{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.01em}
 .bname .zh{font-size:13px;color:var(--mute)}
@@ -189,6 +192,16 @@ button,a{-webkit-tap-highlight-color:transparent}
 .wod .wch.l3{font-size:30px}
 .wod .wp{font-weight:800;font-size:19px;color:var(--acc)}
 .btn svg{width:18px;height:18px;flex:none}
+.paw{display:inline-block;width:14px;height:14px;background:currentColor;-webkit-mask:var(--pawm) center/contain no-repeat;mask:var(--pawm) center/contain no-repeat;flex:none}
+.paws{display:inline-flex;gap:3px;align-items:center}
+.meter i,.seg i:first-child{position:relative}
+.meter i::after,.seg i:first-child::after{content:"";position:absolute;right:2px;top:50%;width:9px;height:9px;transform:translateY(-50%) rotate(90deg);background:#fff;opacity:.9;-webkit-mask:var(--pawm) center/contain no-repeat;mask:var(--pawm) center/contain no-repeat}
+.hero{position:relative;overflow:hidden}
+.trail{display:block;width:96px;height:48px;margin:0 auto 10px;background:var(--acc);opacity:.35;-webkit-mask:var(--trailm) center/contain no-repeat;mask:var(--trailm) center/contain no-repeat}
+.buddy{display:flex;align-items:center;gap:10px;background:var(--soft);color:var(--ink);border-radius:16px;padding:8px 14px 8px 8px;font-weight:600;font-size:14px;line-height:1.35;text-align:left;margin-top:8px}
+.buddy img{width:46px;height:auto;flex:none}
+.buddy.big{font-size:15px;padding:12px 16px 12px 10px}.buddy.big img{width:64px}
+#toast{display:flex;align-items:center;gap:10px}#toast[hidden]{display:none}#toast img{width:40px;height:auto}
 .lh2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .hcard .hint,.gamec .hint{margin:0}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
@@ -196,7 +209,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
 @media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
 /* ===== тема «тёмный»: графит, белый, оранжевый акцент ===== */
-html.min{--bg:#0f1011;--pink:#ff6a1a;--soft:#1d1f21;--card:#161819;--ink:#ecebe8;--mute:#8b8f93;--line:#2a2d30;--sun:#ff6a1a;--ok:#9fd356;--bad:#ff5a4f;--r:4px;--hero:#161819;--heroink:#ecebe8;--heromute:#8b8f93;--acc:#ff6a1a;--game:#161819;--bar:#0f1011;color-scheme:dark}
+html.min{--bg:#0f1011;--pink:#ff6a1a;--soft:#1d1f21;--card:#161819;--ink:#ecebe8;--mute:#8b8f93;--line:#2a2d30;--sun:#ff6a1a;--ok:#9fd356;--bad:#ff5a4f;--r:4px;--hero:#161819;--heroink:#ecebe8;--heromute:#8b8f93;--acc:#ff6a1a;--game:#161819;--bar:#0f1011;--logo:#ff6a1a;color-scheme:dark}
 html.min body{font-family:"IBM Plex Sans",system-ui,sans-serif}
 html.min h1{font-weight:600;letter-spacing:-.02em}
 html.min .count{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mute)}
@@ -235,18 +248,18 @@ html.min .game .btn{background:var(--pink);color:#0f1011}
 .lesi .fix{background:color-mix(in srgb,var(--sun) 22%,var(--card));border-radius:12px;padding:10px 12px}
 .tile.warn{border-color:var(--sun)}
 /* ===== тема «светлая спокойная» ===== */
-html.light{color-scheme:light;--hero:#1f2421;--heroink:#fff;--heromute:#c9d3cd;--acc:#4f7a68;--game:#4f7a68;--bar:#fff;--bg:#f6f6f3;--pink:#4f7a68;--soft:#e7ece8;--card:#fff;--ink:#1f2421;--mute:#6b736e;--line:#dde2de;--sun:#e8b44a;--ok:#3f8f6b;--bad:#c4473a;--r:14px;--hbg:#fff;--hink:#1f2421;--tab:#eef1ee}
+html.light{color-scheme:light;--hero:#1f2421;--heroink:#fff;--heromute:#c9d3cd;--acc:#4f7a68;--game:#4f7a68;--bar:#fff;--logo:#4f7a68;--bg:#f6f6f3;--pink:#4f7a68;--soft:#e7ece8;--card:#fff;--ink:#1f2421;--mute:#6b736e;--line:#dde2de;--sun:#e8b44a;--ok:#3f8f6b;--bad:#c4473a;--r:14px;--hbg:#fff;--hink:#1f2421;--tab:#eef1ee}
 html.light .backf{background:#4f7a68;color:#fff}
 html.light .game{background:#4f7a68}
 /* ===== тема «китайская» ===== */
-html.cn{color-scheme:light;--hero:#c8102e;--heroink:#ffe9b0;--heromute:#ffd76a;--acc:#c8102e;--game:#a50d25;--bar:#fffdf8;--bg:#fff6e8;--pink:#c8102e;--soft:#fbe3c4;--card:#fffdf8;--ink:#3b0d0d;--mute:#8a5a3c;--line:#f0cf9a;--sun:#d4a017;--ok:#2f7d4f;--bad:#c8102e;--r:10px;--hbg:#c8102e;--hink:#ffe9b0;--tab:#a50d25}
+html.cn{color-scheme:light;--hero:#c8102e;--heroink:#ffe9b0;--heromute:#ffd76a;--acc:#c8102e;--game:#a50d25;--bar:#fffdf8;--logo:#c8102e;--bg:#fff6e8;--pink:#c8102e;--soft:#fbe3c4;--card:#fffdf8;--ink:#3b0d0d;--mute:#8a5a3c;--line:#f0cf9a;--sun:#d4a017;--ok:#2f7d4f;--bad:#c8102e;--r:10px;--hbg:#c8102e;--hink:#ffe9b0;--tab:#a50d25}
 html.cn .front{border-color:#d4a017}
 html.cn .backf{background:#c8102e;color:#ffe9b0}
 html.cn .w .p{color:#c8102e}
 html.cn .game{background:#a50d25}
 html.cn .game .btn{background:#d4a017;color:#3b0d0d}
 /* ===== тема «новогодняя» ===== */
-html.ny{color-scheme:dark;--hero:#14703f;--heroink:#fff;--heromute:#cfe9d8;--acc:#ffd166;--game:#173452;--bar:#0c1a2b;--bg:#0c1a2b;--pink:#e63946;--soft:#173452;--card:#122840;--ink:#f3f7fc;--mute:#9db4cc;--line:#244a6e;--sun:#ffd166;--ok:#3cc48a;--bad:#ff6b6b;--r:18px;--hbg:#0f5132;--hink:#fff;--tab:#0b3d26}
+html.ny{color-scheme:dark;--hero:#14703f;--heroink:#fff;--heromute:#cfe9d8;--acc:#ffd166;--game:#173452;--bar:#0c1a2b;--logo:#14703f;--bg:#0c1a2b;--pink:#e63946;--soft:#173452;--card:#122840;--ink:#f3f7fc;--mute:#9db4cc;--line:#244a6e;--sun:#ffd166;--ok:#3cc48a;--bad:#ff6b6b;--r:18px;--hbg:#0f5132;--hink:#fff;--tab:#0b3d26}
 html.ny .front{border-color:#e63946}
 html.ny .backf{background:#e63946;color:#fff}
 html.ny .w .p{color:#ffd166}
@@ -262,7 +275,7 @@ html.ny main{position:relative;z-index:1}
 <body>
 <div id="snow" aria-hidden="true"></div>
 <header class="appbar"><div class="abin">
-  <div class="brand"><span class="logo"><img src="img/heads.webp" alt="" width="50" height="23"></span><span class="bname"><b>Nihao Mickey</b><span class="zh">你好，米奇</span></span></div>
+  <div class="brand"><span class="logo"><img src="img/logo.webp" alt="Лав и Долли" width="66" height="44"></span><span class="bname"><b>Nihao Mickey</b><span class="zh">你好，米奇</span></span></div>
   <div class="topr"><div class="themes" id="themes" hidden><button class="themebtn" id="themeBtn" aria-haspopup="true" aria-expanded="false">Тема</button><div class="themelist" id="themeList" role="menu" hidden></div></div><span class="ava" id="ava" aria-hidden="true"></span></div>
 </div></header>
 <nav role="tablist" id="nav" aria-label="Разделы" hidden>
@@ -276,7 +289,7 @@ html.ny main{position:relative;z-index:1}
   <div class="msg" id="msg">Загружаю кабинет…</div>
   <div id="app" hidden>
   <div class="chips" id="trbar" hidden><button class="chip" data-sub="cards">Карточки</button><button class="chip" data-sub="quiz">Тест</button><button class="chip" data-sub="tones">Тоны</button><button class="chip" data-sub="pairs">⏱ Пары на время</button><button class="chip" data-sub="phr">🧩 Собери фразу</button></div>
-  <section id="v-home"><div class="hm" id="homeTiles"></div><div class="hcard" style="margin-top:14px"><div class="lab">Прогресс по урокам</div><div id="lessons"></div></div></section>
+  <section id="v-home"><div class="hm" id="homeTiles"></div><div class="hcard" style="margin-top:14px"><div class="row2"><span class="lab">Прогресс по урокам</span><i class="trail" style="margin:0;width:72px;height:36px"></i></div><div id="lessons"></div></div></section>
   <section id="v-list" hidden><div class="lh2"><h2>Словарь</h2><span class="count" id="count"></span></div><div class="chips" id="chips"></div><div class="bar"><input type="search" id="q" placeholder="Поиск: иероглиф, пиньинь или перевод" aria-label="Поиск"></div><div class="grid" id="grid"></div></section>
   <section id="v-cards" hidden><div class="stage">
     <div class="row"><select id="side" aria-label="Что показывать сначала" style="flex:none"><option value="zh">Сначала иероглиф</option><option value="ru">Сначала перевод</option></select>
@@ -342,7 +355,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const plain=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-zа-яё0-9一-鿿]/g,"");
 const speakIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 const tickIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
-function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3000)}
+const buddy=(who,t,cls)=>`<div class="buddy${cls?" "+cls:""}"><img src="img/${who}.webp" alt="${who==="love"?"Лав":"Долли"}" width="46" height="38"><span>${t}</span></div>`;
+function toast(m,who){const t=$("toast");t.innerHTML=(who?`<img src="img/${who}.webp" alt="">`:"")+`<span>${esc(m)}</span>`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3000)}
 function fail(m){$("msg").textContent=m;$("msg").hidden=false;$("app").hidden=true;$("nav").hidden=true}
 
 const key=decodeURIComponent(location.hash.slice(1).split("/")[0]);
@@ -353,7 +367,7 @@ try{known=new Set(JSON.parse(localStorage.getItem(LS)||"[]"))}catch(e){}
 const NEED=3,LSS="zh-stats-"+key;let stats={};
 try{stats=JSON.parse(localStorage.getItem(LSS)||"{}")||{}}catch(e){}
 const dots=h=>{const n=Math.min(NEED,(stats[h]||{}).c||0),k=known.has(h);
-  return `<span class="dots" title="${k?"Выучено":`Правильно подряд: ${n} из ${NEED}`}">${Array.from({length:NEED},(_,i)=>`<i class="${k||i<n?"on":""}"></i>`).join("")}</span>`};
+  return `<span class="paws" title="${k?"Выучено":`Правильно подряд: ${n} из ${NEED}`}">${Array.from({length:NEED},(_,i)=>`<i class="paw" style="color:${k?"var(--ok)":i<n?"var(--acc)":"var(--line)"}"></i>`).join("")}</span>`};
 
 /* ===== озвучка ===== */
 let cur=null;
@@ -418,6 +432,7 @@ function streak(){
 }
 const daysWord=n=>{const a=n%100,b=n%10;return a>10&&a<20?"дней":b===1?"день":b>=2&&b<=4?"дня":"дней"};
 const wordsWord=n=>{const a=n%100,b=n%10;return a>10&&a<20?"слов":b===1?"слово":b>=2&&b<=4?"слова":"слов"};
+const PAWG=`<ellipse cx="5" cy="10" rx="2.3" ry="2.9" transform="rotate(-20 5 10)"/><ellipse cx="9.3" cy="5.6" rx="2.3" ry="3"/><ellipse cx="14.7" cy="5.6" rx="2.3" ry="3"/><ellipse cx="19" cy="10" rx="2.3" ry="2.9" transform="rotate(20 19 10)"/><path d="M12 11.5c-3.4 0-6.3 3.6-6.3 6.3 0 1.9 1.5 2.8 3.2 2.3 1.2-.3 2-.7 3.1-.7s1.9.4 3.1.7c1.7.5 3.2-.4 3.2-2.3 0-2.7-2.9-6.3-6.3-6.3z"/>`;
 const ICO={fire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 2 3 4"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
   play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'};
@@ -433,6 +448,8 @@ function home(){
   const tileCh=[...String(tch).replace(/[^㐀-鿿]/g,"")][0]||"好";
   const n=Math.max(0,Math.min(5,ST.islands));
   const P=[[28,76],[96,60],[160,54],[228,44],[292,34]];
+  let pawsPath="";for(let i=0;i<P.length-1;i++){const [x1,y1]=P[i],[x2,y2]=P[i+1],a=Math.atan2(y2-y1,x2-x1)*180/Math.PI+90;
+    for(const t of [.5]){const x=x1+(x2-x1)*t,y=y1-16+(y2-y1)*t;pawsPath+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)}) scale(.62) translate(-12 -12)" fill="#fff" opacity="${i<n-1?.95:.45}">${PAWG}</g>`}}
   const isles=P.map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="9" fill="#FFE2A1"${i<n?"":' opacity=".55"'}/><ellipse cx="${x}" cy="${y-4}" rx="15" ry="6" fill="${i<n?"#5FCB7A":"#9DB6BE"}"/>`).join("");
   $("homeTiles").innerHTML=`
     <div class="greet"><img class="pair" src="img/pair.webp" alt="Лав и Долли" width="128" height="115">
@@ -441,20 +458,22 @@ function home(){
       <div class="pills">${st?`<span class="pill" style="color:var(--acc)">${ICO.fire}<span style="color:var(--ink)">${st} ${daysWord(st)} подряд</span></span>`:""}
         ${NEXT?`<span class="pill">${ICO.cal}Урок: ${esc(fmtNextShort(NEXT))}</span>`:""}
         ${ST.left!=null?`<span class="pill">Оплачено: ${ST.left} ${lessonsWord(ST.left)}</span>`:""}</div></div>
-    ${W.length?`<div class="hero"><div class="ht"><div><h2>${left?"Пора потренироваться":"Повторим выученное?"}</h2><p>${left?`${left} ${wordsWord(left)} ещё не выучено`:`Все ${W.length} ${wordsWord(W.length)} выучены`}${topic?" · "+esc(topic):""}</p></div><div class="tilech zh">${esc(tileCh)}</div></div>
+    ${!W.length?`<div class="hcard">${buddy("dolly","Словарь пока пуст — слова появятся после первого урока","big")}</div>`:!left?`<div class="hcard">${buddy("love",`Все ${W.length} ${wordsWord(W.length)} выучены! Лав тобой гордится. Можно повторить в тренировке`,"big")}</div>`:""}
+    ${W.length&&left?`<div class="hero"><div class="ht"><div><h2>Пора потренироваться</h2><p>${left?`${left} ${wordsWord(left)} ещё не выучено`:`Все ${W.length} ${wordsWord(W.length)} выучены`}${topic?" · "+esc(topic):""}</p></div><div class="tilech zh">${esc(tileCh)}</div></div>
       <div class="hb"><button class="go" data-go="quiz">${ICO.play}Начать · 5 мин</button><button class="go2" data-go="tones">Тоны</button></div></div>`:""}
+    ${!nextHw&&HW.length?`<div class="hcard"><span class="lab">Домашка</span>${buddy("love","Вся домашка сделана! Молодец")}</div>`:""}
     ${nextHw?`<div class="hcard"><div class="row2"><span class="lab">Домашка</span>${nextHw.due?`<span class="badge due">${esc(nextHw.due)}</span>`:`<span class="badge ${badgeCls(nextHw.status)}">${esc(nextHw.status||"Задано")}</span>`}</div>
       <div class="hwrow"><div class="ic48 zh">课</div><div><b>${esc(nextHw.lesson)}</b><div class="hint" style="font-size:14px">${esc(nextHw.task)}</div></div></div>
       ${hwButtons(nextHw)}<button class="btn alt" data-go="les" style="justify-self:start">Все задания →</button></div>`:""}
-    ${n>0?`<div class="hcard gamec"><div class="row2"><div><div class="lab">Игра</div><div class="gt zh">宝藏之旅</div><div style="font-size:14px">Путешествие за сокровищем</div></div><img src="img/heads.webp" alt="" width="96" height="44"></div>
-      <svg viewBox="0 0 320 96" style="width:100%;height:auto;display:block" role="img" aria-label="Открыто ${n} из 5 островов"><path d="M28 70 C70 30 100 80 140 52 S220 20 250 58 S290 40 300 30" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" fill="none" opacity=".8"/>${isles}<rect x="284" y="6" width="16" height="12" rx="2" fill="#B5651D"/><rect x="284" y="6" width="16" height="4" fill="#8A4A12"/><rect x="290" y="10" width="4" height="4" fill="#FFE58A"/></svg>
+    ${n>0?`<div class="hcard gamec"><div class="row2"><div><div class="lab">Игра</div><div class="gt zh">宝藏之旅</div><div style="font-size:14px">Путешествие за сокровищем</div></div><img src="img/love.webp" alt="Лав" width="64" height="53"></div>
+      <svg viewBox="0 0 320 96" style="width:100%;height:auto;display:block" role="img" aria-label="Открыто ${n} из 5 островов">${pawsPath}${isles}<rect x="284" y="6" width="16" height="12" rx="2" fill="#B5651D"/><rect x="284" y="6" width="16" height="4" fill="#8A4A12"/><rect x="290" y="10" width="4" height="4" fill="#FFE58A"/></svg>
       <div class="row2"><b style="font-size:14px">Открыто островов: ${n} из 5</b><button class="gplay" data-go="game">Играть →</button></div></div>`:""}
     <button class="hcard" data-go="list" style="text-align:left;font:inherit;color:inherit;cursor:pointer">
       <div class="row2"><span class="lab">Мой словарь</span><span aria-hidden="true" style="color:var(--mute)">→</span></div>
       <div style="display:flex;align-items:baseline;gap:8px"><span class="big2">${k}</span><span style="color:var(--mute)">выучено из ${W.length} ${wordsWord(W.length)}</span></div>
       <div class="seg"><i style="width:${pct}%;background:var(--ok)"></i><i style="width:${W.length?learning/W.length*100:0}%;background:var(--pink)"></i></div>
       <div class="legend"><span><b style="background:var(--ok)"></b>Выучено ${k}</span><span><b style="background:var(--pink)"></b>Учу ${learning}</span><span><b style="background:var(--soft);border:1px solid var(--line)"></b>Новые ${fresh}</span></div>
-      <div class="hint" style="font-size:13px">Слово выучено, когда ответишь на него правильно ${NEED} раза подряд в тренировке</div></button>
+      ${buddy("dolly",`Ответь на слово правильно ${NEED} раза подряд — и все три лапки закрасятся`)}</button>
     ${wod?`<div class="hcard"><div class="wod"><div class="wch zh${[...wod.h].length>2?" l3":""}">${esc(wod.h)}</div><div style="display:grid;gap:4px"><span class="lab">Слово дня</span><span class="wp">${esc(wod.p)}</span><span>${esc(wod.r)}</span>
       <button class="btn alt" data-say="${esc(wod.h)}" style="justify-self:start;min-height:44px">${speakIcon}<span>Слушать</span></button></div></div></div>`:""}
     ${ST.weak?`<div class="hcard" style="border-color:var(--sun)"><span class="lab">Что подтянуть</span><div>${esc(ST.weak)}</div></div>`:""}
@@ -502,7 +521,7 @@ function hw(){
   $("hwList").innerHTML=HW.length?HW.map(h=>{const st=hwState(h),label=st.done&&!/провер|сдан|готов/i.test(h.status||"")?"Сделано на сайте":h.status||"Задано";
     return `<div class="hwi"><div class="les">${esc(h.lesson)}</div><span class="badge ${st.done?"ok":badgeCls(h.status)}">${esc(label)}</span>
     <div class="txt">${esc(h.task)}</div>${h.due?`<div class="hint">Срок: ${esc(h.due)}</div>`:""}${hwButtons(h)}</div>`}).join("")
-    :'<div class="msg">Домашних заданий пока нет.</div>';
+    :`<div class="msg"><i class="trail"></i>${buddy("dolly","Домашки пока нет — отдыхай!")}</div>`;
 }
 function hwGo(m,t){if(t!==""&&t!==topic)setTopic(t);else if(t===""&&topic)setTopic("");showTab(m)}
 $("hwList").onclick=e=>{const b=e.target.closest("[data-hwgo]");if(b)hwGo(b.dataset.hwgo,b.dataset.hwt)};
@@ -595,7 +614,7 @@ let tRes=[];
 function tFinish(ok){
   logAct("tones");mark(tW&&tW.h,ok);
   tDone=true;tTotal++;if(ok)tRight++;
-  $("tscore").innerHTML=`${ok?"Верно! ✓":"Правильно так:"} <b>${esc(tW.p)}</b> · тоны ${tT.join("–")}<br>Правильно ${tRight} из ${tTotal}`;
+  $("tscore").innerHTML=`${ok?"Верно! ✓":"Правильно так:"} <b>${esc(tW.p)}</b> · тоны ${tT.join("–")}<br>Правильно ${tRight} из ${tTotal}`+(ok?"":buddy("dolly","Ничего! Нажми «Медленно» и послушай тоны ещё раз"));
   const note=sandhiNote(tW,tT);if(note)$("tans").insertAdjacentHTML("beforeend",note);
   $("tnext").hidden=false;say(tW);
 }
@@ -646,7 +665,7 @@ function wrQuiz(outline){
   const c=wrC;
   wr.quiz({showHintAfterMisses:outline?2:3,highlightOnComplete:true,onComplete:s=>{
     if(c!==wrC)return;const m=s.totalMistakes;wrDone.add(c);logAct("wr");
-    $("wrres").innerHTML=`<div class="tnote">${m?`Готово! Ошибок в чертах: <b>${m}</b>. Попробуй ещё раз — станет легче.`:`Идеально, без ошибок! ✓${outline?" Теперь попробуй <b>по памяти</b> 🧠":""}`}</div>`;
+    $("wrres").innerHTML=m?buddy("dolly",`Готово! Ошибок в чертах: <b>${m}</b>. Попробуй ещё раз — станет легче`):buddy("love",`Идеально, без ошибок!${outline?" Теперь попробуй <b>по памяти</b>":""}`);
     $("wrnext").hidden=false;const b=$("wrchars").querySelector(`[data-wc="${CSS.escape(c)}"]`);if(b)b.classList.add("done");
     say(byH(c)||{h:c});
   }});
@@ -664,7 +683,7 @@ const bareH=h=>[...String(h).replace(/[！？。，、…!?.,;:；：\s]/g,"")];
 function mark(h,ok){
   if(!h)return;const st=stats[h]||{c:0,n:0};st.n++;st.c=ok?st.c+1:0;stats[h]=st;
   try{localStorage.setItem(LSS,JSON.stringify(stats))}catch(e){}
-  if(ok&&st.c>=NEED&&!known.has(h)){known.add(h);toast(`«${h}» — выучено! ✓`);saveKnown();renderAll()}
+  if(ok&&st.c>=NEED&&!known.has(h)){known.add(h);toast(`«${h}» — выучено! Лав тобой гордится`,"love");saveKnown();renderAll()}
   else{clearTimeout(mark._t);mark._t=setTimeout(()=>{saveKnown();renderAll()},800)}
 }
 
@@ -691,7 +710,7 @@ function pgEnd(){
   if(rec)try{localStorage.setItem(pgKey(),String(t))}catch(e){}
   $("pgtime").textContent=fmtS(t);$("pgbest").textContent=`Рекорд: ${fmtS(rec?t:old)}`;
   $("pgbox").innerHTML=`<div class="tile" style="text-align:center;width:min(100%,420px)"><div class="lab">${rec?"Новый рекорд! 🏆":"Раунд пройден"}</div><div class="num">${fmtS(t)}</div>
-    <div class="hint">Ошибок: ${PG.err}${PG.pen?` (штраф ${PG.pen} с)`:""}${!rec?` · рекорд ${fmtS(old)}`:""}</div><button class="btn" id="pgagain">Ещё раунд →</button></div>`;
+    <div class="hint">Ошибок: ${PG.err}${PG.pen?` (штраф ${PG.pen} с)`:""}${!rec?` · рекорд ${fmtS(old)}`:""}</div>${rec?buddy("love","Новый рекорд! Лав в восторге"):!PG.err?buddy("love","Без единой ошибки!"):buddy("dolly","Ещё раунд — и будет быстрее!")}<button class="btn" id="pgagain">Ещё раунд →</button></div>`;
   PG=null;
 }
 $("pgbox").onclick=e=>{
@@ -750,7 +769,7 @@ $("phbox").onclick=e=>{
   if(PH.placed.length<PH.parts.length){phDraw();return}
   const got=PH.placed.map(i=>PH.parts[i]).join(""),ok=got===PH.it.z;
   PH.done=true;phN++;if(ok)phR++;logAct("phr");phDraw(ok?"ok":"bad");
-  $("phres").innerHTML=(ok?"Верно! ✓ ":"Правильно так: ")+`<span class="zh" style="font-size:22px"><b>${esc(PH.it.show)}</b></span>${PH.it.py?` · ${esc(PH.it.py)}`:""}`;
+  $("phres").innerHTML=(ok?"Верно! ✓ ":"Правильно так: ")+`<span class="zh" style="font-size:22px"><b>${esc(PH.it.show)}</b></span>${PH.it.py?` · ${esc(PH.it.py)}`:""}`+(ok?"":buddy("dolly","Почти! Сравни порядок слов и попробуй следующую"));
   phSay();
 };
 $("phtopic").onchange=e=>setTopic(e.target.value);
@@ -779,8 +798,11 @@ $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("say").onclick=()=>sa
 $("shuf").onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}ci=0;card()};
 $("side").onchange=card;$("onlyNew").onchange=buildDeck;
 $("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||$("opts").dataset.done==="1")return;$("opts").dataset.done="1";total++;logAct("quiz");mark(quizWord&&quizWord.h,b.dataset.ok==="true");
-  if(b.dataset.ok==="true"){right++;b.classList.add("right")}else{b.classList.add("wrong");$("opts").querySelector('[data-ok="true"]').classList.add("right")}
-  say(quizWord);$("score").textContent=`Правильно ${right} из ${total}`;$("qnext").hidden=false};
+  let fb="";
+  if(b.dataset.ok==="true"){right++;qStreak++;b.classList.add("right");if(qStreak%5===0)fb=buddy("love",`${qStreak} правильных подряд! Так держать`)}
+  else{qStreak=0;b.classList.add("wrong");$("opts").querySelector('[data-ok="true"]').classList.add("right");fb=buddy("dolly","Ничего! Правильный ответ подсвечен зелёным — запомни его")}
+  say(quizWord);$("score").innerHTML=`Правильно ${right} из ${total}`+fb;$("qnext").hidden=false};
+let qStreak=0;
 $("qnext").onclick=quiz;$("qmode").onchange=quiz;
 document.addEventListener("keydown",e=>{if(tab!=="cards"||e.target.matches("input,select"))return;
   if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key===" "){e.preventDefault();$("flip").classList.toggle("back")}});
