@@ -92,6 +92,17 @@ label.ck input{width:20px;height:20px}
 .game svg{width:100%;height:auto}
 .game .btn{background:#ff4b2b;color:#fff}
 @media(max-width:700px){.game{grid-template-columns:1fr}}
+/* ===== тоны ===== */
+.pyline{font-size:clamp(28px,6vw,44px);font-weight:700;letter-spacing:.02em}
+.tv{border-bottom:4px solid transparent;padding:0 2px;border-radius:4px}
+.tv.cur{border-color:var(--pink);background:var(--soft)}
+.tv.ok{color:var(--ok)}.tv.bad{color:var(--bad)}
+.tbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,520px)}
+.tbtns button{font:inherit;font-size:28px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;min-height:80px;cursor:pointer;display:grid;align-content:center;gap:6px;padding:14px 4px 8px;line-height:1.3}
+.tbtns button small{font-size:13px;font-weight:500;color:var(--mute)}
+.tbtns button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.opt.py{font-size:22px;text-align:center}
+.tnote{background:color-mix(in srgb,var(--sun) 22%,var(--card));border-radius:12px;padding:10px 14px;max-width:520px;font-size:15px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
 @media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
@@ -185,6 +196,7 @@ html.ny main,html.ny header{position:relative;z-index:1}
     <button role="tab" data-tab="list" aria-selected="false">Словарь</button>
     <button role="tab" data-tab="cards" aria-selected="false">Карточки</button>
     <button role="tab" data-tab="quiz" aria-selected="false">Тест</button>
+    <button role="tab" data-tab="tones" aria-selected="false">Тоны</button>
     <button role="tab" data-tab="les" aria-selected="false">Уроки</button>
     <button role="tab" data-tab="hw" aria-selected="false">Домашка</button>
     <button role="tab" data-tab="game" aria-selected="false" id="gameTab">Игра</button>
@@ -209,6 +221,14 @@ html.ny main,html.ny header{position:relative;z-index:1}
     <select id="qtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="face front qcard" id="qq"></div><div class="opts" id="opts"></div><div class="score" id="score"></div>
     <button class="btn" id="qnext" hidden>Следующий вопрос →</button></div></section>
+  <section id="v-tones" hidden><div class="stage">
+    <div class="row"><select id="tmode" aria-label="Режим" style="flex:none"><option value="pick">Услышь и выбери</option><option value="set">Расставь тоны</option></select>
+    <select id="ttopic" aria-label="Урок" style="flex:none"></select></div>
+    <div class="face front qcard" id="tq"></div>
+    <div id="tans" style="display:contents"></div>
+    <div class="score" id="tscore"></div>
+    <div class="row"><button class="btn alt" id="tsay">🔊 Ещё раз</button><button class="btn alt" id="tslow">🐢 Медленно</button><button class="btn" id="tnext" hidden>Дальше →</button></div>
+    <div class="hint" id="thint"></div></div></section>
   <section id="v-les" hidden><h2>Мои уроки</h2><div class="les" id="lesList"></div></section>
   <section id="v-hw" hidden><h2>Домашние задания</h2><div class="hw" id="hwList"></div></section>
   <section id="v-game" hidden><div class="game">
@@ -246,14 +266,14 @@ try{known=new Set(JSON.parse(localStorage.getItem(LS)||"[]"))}catch(e){}
 /* ===== озвучка ===== */
 let cur=null;
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
-function say(w){
+function say(w,slow){
   if(!w)return;const text=String(w.h).replace(/…/g,"").trim();
   try{if(cur)cur.pause();speechSynthesis.cancel()}catch(e){}
-  if(AUD[w.h]){cur=new Audio(AUD[w.h]);cur.play().catch(()=>tts(text));return}
-  tts(text);
+  if(AUD[w.h]){cur=new Audio(AUD[w.h]);if(slow){cur.preservesPitch=true;cur.playbackRate=.6}cur.play().catch(()=>tts(text,slow));return}
+  tts(text,slow);
 }
-function tts(text){
-  try{if(!("speechSynthesis" in window))throw 0;const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=.8;
+function tts(text,slow){
+  try{if(!("speechSynthesis" in window))throw 0;const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=slow?.5:.8;
     const v=speechSynthesis.getVoices().find(v=>/^zh([-_](CN|Hans))?/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
   catch(e){toast("Для этого слова пока нет озвучки")}
 }
@@ -295,7 +315,7 @@ function renderAll(){
   $("chips").hidden=!T.length;
   $("chips").innerHTML=[["Все",""],...T.map(t=>[t,t])].map(([n,v])=>`<button class="chip" data-t="${esc(v)}" aria-pressed="${v===topic}">${esc(n)} · ${v?W.filter(w=>w.t===v).length:W.length}</button>`).join("");
   const opts=[["Все уроки",""],...T.map(t=>[t,t])].map(([n,v])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("");
-  for(const id of ["ctopic","qtopic"]){$(id).innerHTML=opts;$(id).value=topic;$(id).hidden=!T.length}
+  for(const id of ["ctopic","qtopic","ttopic"]){$(id).innerHTML=opts;$(id).value=topic;$(id).hidden=!T.length}
   list();card();
 }
 function home(){
@@ -368,9 +388,78 @@ function quiz(){
   $("qq").innerHTML=m==="ru"?`<div class="big ru">${esc(a.r)}</div>`:`<div class="big zh">${esc(a.h)}</div>`;
   $("opts").innerHTML=opts.map(w=>`<button class="opt${m==="ru"?" zh":""}" data-ok="${w===a}">${esc(show(w))}</button>`).join("");
 }
-function showTab(t){tab=t;for(const b of $("nav").children)b.setAttribute("aria-selected",b.dataset.tab===t);for(const v of ["home","list","cards","quiz","les","hw","game"])$("v-"+v).hidden=v!==t;
+/* ===== тоны ===== */
+const TM={"̄":1,"́":2,"̌":3,"̀":4},TMK=["","̄","́","̌","̀"],TSIGN=["","ˉ","ˊ","ˇ","ˋ"];
+const tonesOf=p=>[...String(p||"").normalize("NFD")].filter(c=>TM[c]).map(c=>TM[c]);
+const withTones=(p,T)=>{let i=0;return [...String(p).normalize("NFD")].map(c=>TM[c]?TMK[T[i++]]||"":c).join("").normalize("NFC")};
+/* пиньинь по слогам: тон-слоги как {base,i}, остальное — текст */
+function pySlots(p){const out=[];let i=0;for(const c of String(p).normalize("NFD")){
+  if(TM[c]){let base=out.pop();if(base==="̈"){base=out.pop()+base}out.push({base,i:i++})}else out.push(c)}return out}
+function tonePool(){return pool().filter(w=>tonesOf(w.p).length)}
+function sandhiNote(w,T){
+  const notes=[];
+  for(let i=0;i<T.length-1;i++)if(T[i]===3&&T[i+1]===3){const S=[...T];for(let j=0;j<S.length-1;j++)if(S[j]===3&&S[j+1]===3)S[j]=2;
+    notes.push(`Два 3-х тона подряд: первый звучит как 2-й — <b>${esc(withTones(w.p,S))}</b>. Пишется всё равно 3-й.`);break}
+  const p=String(w.p).normalize("NFC");
+  if(/不/.test(w.h)&&p.includes("bù")&&tonesOf(p.split("bù")[1]||"")[0]===4)notes.push("不 перед 4-м тоном читается <b>bú</b>.");
+  return notes.map(n=>`<div class="tnote">${n}</div>`).join("");
+}
+let tW=null,tT=[],tK=0,tErr=0,tDone=false,tRight=0,tTotal=0,tLast=null;
+function tq(autoplay){
+  const P=tonePool();tDone=false;tK=0;tErr=0;tRes=[];$("tnext").hidden=true;$("tscore").textContent=tTotal?`Правильно ${tRight} из ${tTotal}`:"";
+  if(!P.length){tW=null;$("tq").innerHTML="<div>В этом уроке нет слов с тонами</div>";$("tans").innerHTML="";$("thint").textContent="";return}
+  let a;do{a=P[Math.floor(Math.random()*P.length)]}while(P.length>1&&a===tLast);tLast=a;tW=a;tT=tonesOf(a.p);
+  const mode=$("tmode").value;
+  if(mode==="pick"){
+    $("tq").innerHTML=`<div class="big zh">${esc(a.h)}</div><div class="ruw">${esc(a.r)}</div>`;
+    const seen=new Set([tT.join()]),opts=[tT];
+    for(let n=0;n<80&&opts.length<4;n++){const V=[...tT],j=Math.floor(Math.random()*V.length);
+      V[j]=1+(V[j]+Math.floor(Math.random()*3))%4;if(V.length>1&&Math.random()<.35){const k=Math.floor(Math.random()*V.length);V[k]=1+Math.floor(Math.random()*4)}
+      if(!seen.has(V.join())){seen.add(V.join());opts.push(V)}}
+    opts.sort(()=>Math.random()-.5);
+    $("tans").innerHTML=`<div class="opts">${opts.map(V=>`<button class="opt py" data-ok="${V.join()===tT.join()}">${esc(withTones(a.p,V))}</button>`).join("")}</div>`;
+    $("thint").textContent="Послушай слово и выбери, как оно пишется с тонами.";
+  }else{
+    tDraw();
+    $("tans").innerHTML=`<div class="tbtns">${[1,2,3,4].map(t=>`<button data-tone="${t}">${TSIGN[t]}<small>${t}-й тон</small></button>`).join("")}</div>`;
+    $("thint").textContent="Поставь тон на подсвеченный слог. Можно нажимать цифры 1–4 на клавиатуре.";
+  }
+  if(autoplay)say(a);
+}
+function tDraw(res){
+  const a=tW,html=pySlots(a.p).map(s=>{if(typeof s==="string")return esc(s);
+    const done=s.i<tK,t=done?tT[s.i]:0,cls=s.i===tK&&!tDone?" cur":res&&res[s.i]?" "+res[s.i]:"";
+    return `<span class="tv${cls}">${esc((s.base+(TMK[t]||"")).normalize("NFC"))}</span>`}).join("");
+  $("tq").innerHTML=`<div class="big zh" style="font-size:clamp(44px,10vw,72px)">${esc(a.h)}</div><div class="pyline">${html}</div><div class="hint">${esc(a.r)}</div>`;
+}
+let tRes=[];
+function tFinish(ok){
+  tDone=true;tTotal++;if(ok)tRight++;
+  $("tscore").innerHTML=`${ok?"Верно! ✓":"Правильно так:"} <b>${esc(tW.p)}</b> · тоны ${tT.join("–")}<br>Правильно ${tRight} из ${tTotal}`;
+  const note=sandhiNote(tW,tT);if(note)$("tans").insertAdjacentHTML("beforeend",note);
+  $("tnext").hidden=false;say(tW);
+}
+$("tans").onclick=e=>{
+  if(!tW||tDone)return;
+  const o=e.target.closest(".opt");
+  if(o){const ok=o.dataset.ok==="true";o.classList.add(ok?"right":"wrong");if(!ok)$("tans").querySelector('[data-ok="true"]').classList.add("right");tFinish(ok);return}
+  const b=e.target.closest("[data-tone]");if(b)tPress(+b.dataset.tone,b);
+};
+function tPress(t,b){
+  if(!tW||tDone||$("tmode").value!=="set")return;
+  if(t===tT[tK]){tRes[tK]="ok"}else{tErr++;tRes[tK]="bad";b=b||$("tans").querySelector(`[data-tone="${t}"]`);if(b){b.classList.add("wrong");setTimeout(()=>b.classList.remove("wrong"),500)}}
+  tK++;
+  if(tK>=tT.length){tDraw(tRes);tFinish(tErr===0);return}
+  tDraw(tRes);
+}
+$("tsay").onclick=()=>say(tW);$("tslow").onclick=()=>say(tW,true);
+$("tnext").onclick=()=>tq(true);$("tmode").onchange=()=>tq(true);$("ttopic").onchange=e=>setTopic(e.target.value);
+document.addEventListener("keydown",e=>{if(tab!=="tones"||e.target.matches("input,select"))return;
+  if(/^[1-4]$/.test(e.key))tPress(+e.key);else if(e.key==="Enter"&&!$("tnext").hidden)tq(true)});
+
+function showTab(t){tab=t;for(const b of $("nav").children)b.setAttribute("aria-selected",b.dataset.tab===t);for(const v of ["home","list","cards","quiz","tones","les","hw","game"])$("v-"+v).hidden=v!==t;
   if(location.hash!=="#"+key+(t==="home"?"":"/"+t))history.replaceState(null,"","#"+key+(t==="home"?"":"/"+t))}
-function setTopic(t){topic=t;renderAll();buildDeck();quiz()}
+function setTopic(t){topic=t;renderAll();buildDeck();quiz();tq()}
 
 /* ===== события ===== */
 const byH=h=>W.find(w=>w.h===h);
@@ -407,8 +496,8 @@ else fetch(API+"?k="+encodeURIComponent(key)).then(r=>r.json()).then(d=>{
   const before=known.size;for(const h of d.known||[])known.add(h);
   try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
   $("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;
-  renderAll();les();hw();game();buildDeck();quiz();
-  const sub=location.hash.split("/")[1];showTab(["list","cards","quiz","les","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
+  renderAll();les();hw();game();buildDeck();quiz();tq();
+  const sub=location.hash.split("/")[1];showTab(["list","cards","quiz","tones","les","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
   if(known.size>(d.known||[]).length)saveKnown();
 }).catch(e=>fail(e==="nokey"?"Такой ссылки нет. Попросите у преподавателя актуальную ссылку.":"Не получилось загрузить кабинет. Проверьте интернет и обновите страницу."));
 window.addEventListener("hashchange",()=>{if(decodeURIComponent(location.hash.slice(1).split("/")[0])!==key)location.reload()});
