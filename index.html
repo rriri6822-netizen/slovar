@@ -304,7 +304,7 @@ html.ny main{position:relative;z-index:1}
     <div class="row"><select id="qmode" aria-label="Тип вопроса" style="flex:none"><option value="zh">Иероглиф → перевод</option><option value="ru">Перевод → иероглиф</option><option value="py">Иероглиф → пиньинь</option></select>
     <select id="qtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="face front qcard" id="qq"></div><div class="opts" id="opts"></div><div class="score" id="score"></div>
-    <button class="btn" id="qnext" hidden>Следующий вопрос →</button></div></section>
+    <div id="qafter" hidden style="display:grid;gap:10px;justify-items:center"><div class="row"><button class="btn alt" id="qsay">🔊 Ещё раз</button><button class="btn alt" id="qslow">🐢 Медленно</button></div><button class="btn" id="qnext">Следующий вопрос →</button></div></div></section>
   <section id="v-pairs" hidden><div class="stage">
     <div class="row"><select id="pgtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="row" style="align-items:baseline;gap:18px"><div class="prog" id="pgtime" style="font-size:28px;font-variant-numeric:tabular-nums">0.0 с</div><div class="hint" id="pgbest"></div></div>
@@ -555,7 +555,7 @@ function card(){
 }
 const go=d=>{if(!deck.length)return;ci=(ci+d+deck.length)%deck.length;card();if(d>0)logAct("cards")};
 function quiz(){
-  const P=pool(),m=$("qmode").value;$("qnext").hidden=true;$("opts").dataset.done="0";
+  const P=pool(),m=$("qmode").value;$("qafter").hidden=true;$("opts").dataset.done="0";
   if(P.length<4){quizWord=null;$("qq").innerHTML="<div>Для теста нужно хотя бы 4 слова</div>";$("opts").innerHTML="";return}
   const a=P[Math.floor(Math.random()*P.length)];quizWord=a;
   const others=P.filter(w=>w!==a&&w.r!==a.r&&w.p!==a.p).sort(()=>Math.random()-.5).slice(0,3);
@@ -801,9 +801,9 @@ $("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||$("opts").dataset.
   let fb="";
   if(b.dataset.ok==="true"){right++;qStreak++;b.classList.add("right");if(qStreak%5===0)fb=buddy("love",`${qStreak} правильных подряд! Так держать`)}
   else{qStreak=0;b.classList.add("wrong");$("opts").querySelector('[data-ok="true"]').classList.add("right");fb=buddy("dolly","Ничего! Правильный ответ подсвечен зелёным — запомни его")}
-  say(quizWord);$("score").innerHTML=`Правильно ${right} из ${total}`+fb;$("qnext").hidden=false};
+  say(quizWord);$("score").innerHTML=`Правильно ${right} из ${total}`+fb;$("qafter").hidden=false};
 let qStreak=0;
-$("qnext").onclick=quiz;$("qmode").onchange=quiz;
+$("qnext").onclick=quiz;$("qsay").onclick=()=>say(quizWord);$("qslow").onclick=()=>say(quizWord,true);$("qmode").onchange=quiz;
 document.addEventListener("keydown",e=>{if(tab!=="cards"||e.target.matches("input,select"))return;
   if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key===" "){e.preventDefault();$("flip").classList.toggle("back")}});
 
