@@ -49,7 +49,7 @@ main{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 60px}
   </form>
   <div class="msg" id="msg" hidden>Загружаю…</div>
   <div class="grid" id="grid" hidden></div>
-  <p class="hint" id="foot" style="margin-top:24px" hidden>Учеников, домашку, острова и «Осталось уроков» меняйте в Google-таблице «Кабинеты учеников», историю — на листе «Уроки», слова — в таблице словаря каждого ученика. Следующий урок берётся из Google Календаря по имени ученика. Прогресс появляется, когда ученик отмечает слова как выученные.</p>
+  <p class="hint" id="foot" style="margin-top:24px" hidden>Учеников, домашку, острова и «Осталось уроков» меняйте в Google-таблице «Кабинеты учеников», историю — на листе «Уроки», слова — в таблице словаря каждого ученика. Следующий урок берётся из Google Календаря по имени ученика. Слово считается выученным, когда ученик 3 раза подряд отвечает на него правильно в тренировке.</p>
 </main>
 <div id="toast" hidden></div>
 <script>
@@ -68,7 +68,7 @@ function load(pass){
     if(d.error==="pass"){try{sessionStorage.removeItem("tp")}catch(e){}$("msg").hidden=true;$("login").hidden=false;$("loginMsg").textContent="Неверный пароль";return}
     if(!d.students)throw 0;
     try{sessionStorage.setItem("tp",pass)}catch(e){}
-    const S=d.students,n=S.length;
+    const S=[...d.students].sort((a,b)=>(a.left??99)-(b.left??99)),n=S.length;
     $("count").textContent=`${n} ${plural(n,"ученик","ученика","учеников")}`;
     $("grid").innerHTML=S.map(s=>{const url=base+"#"+s.key,pct=s.words?Math.round(s.known/s.words*100):0;
       return `<div class="st"><h2>${esc(s.name)}</h2>

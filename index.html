@@ -81,8 +81,8 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
 .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
 .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
 .score{font-size:15px;color:var(--mute)}
-label.ck{display:inline-flex;align-items:center;gap:8px}
-label.ck input{width:20px;height:20px}
+label.cbx{display:inline-flex;align-items:center;gap:8px}
+label.cbx input{width:20px;height:20px}
 /* главная */
 .home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .tile{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:10px;align-content:start}
@@ -158,7 +158,8 @@ label.ck input{width:20px;height:20px}
 .hm{display:grid;gap:14px}
 .greet{position:relative}
 .gtx{margin-right:132px;min-height:112px}
-.gtx h1{overflow-wrap:anywhere;hyphens:auto}
+.gtx h1{overflow-wrap:break-word}
+.nw{white-space:nowrap}
 button,a{-webkit-tap-highlight-color:transparent}
 .greet .pair{position:absolute;right:-6px;top:-4px;width:128px;height:auto}
 .gtx p{margin:6px 0 0;color:var(--mute)}
@@ -167,7 +168,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .pill svg{width:14px;height:14px;flex:none}
 .hero{border-radius:28px;background:var(--hero);color:var(--heroink);padding:22px 20px 20px;display:grid;gap:16px}
 .hero .ht{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.hero h2{margin:0;font-size:22px;line-height:1.2;color:inherit}
+.hero h2{margin:0;font-size:clamp(17px,5vw,22px);line-height:1.2;color:inherit}
+.hero .ht>div{min-width:0}
 .hero p{margin:6px 0 0;font-size:14px;color:var(--heromute)}
 .hero .tilech{flex:none;width:64px;height:64px;border-radius:16px;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-size:36px;font-weight:700;transform:rotate(6deg)}
 .hero .hb{display:flex;gap:10px}
@@ -206,6 +208,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hcard .hint,.gamec .hint{margin:0}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
+@media(max-width:400px){.logo{width:46px;height:46px;border-radius:15px}.logo img{width:56px}.bname b{font-size:15px}.abin{gap:8px}.topr{gap:8px;flex-wrap:nowrap}.hero .tilech{width:52px;height:52px;font-size:30px}.gtx{margin-right:112px}.greet .pair{width:110px}}
+.gamec .gplay{white-space:nowrap}
 @media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
 @media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
 /* ===== тема «тёмный»: графит, белый, оранжевый акцент ===== */
@@ -254,6 +258,7 @@ html.light .game{background:#4f7a68}
 /* ===== тема «китайская» ===== */
 html.cn{color-scheme:light;--hero:#c8102e;--heroink:#ffe9b0;--heromute:#ffd76a;--acc:#c8102e;--game:#a50d25;--bar:#fffdf8;--logo:#c8102e;--bg:#fff6e8;--pink:#c8102e;--soft:#fbe3c4;--card:#fffdf8;--ink:#3b0d0d;--mute:#8a5a3c;--line:#f0cf9a;--sun:#d4a017;--ok:#2f7d4f;--bad:#c8102e;--r:10px;--hbg:#c8102e;--hink:#ffe9b0;--tab:#a50d25}
 html.cn .front{border-color:#d4a017}
+html.cn .hero .go{background:#ffd76a;color:#3b0d0d}
 html.cn .backf{background:#c8102e;color:#ffe9b0}
 html.cn .w .p{color:#c8102e}
 html.cn .game{background:#a50d25}
@@ -294,7 +299,7 @@ html.ny main{position:relative;z-index:1}
   <section id="v-cards" hidden><div class="stage">
     <div class="row"><select id="side" aria-label="Что показывать сначала" style="flex:none"><option value="zh">Сначала иероглиф</option><option value="ru">Сначала перевод</option></select>
     <select id="ctopic" aria-label="Урок" style="flex:none"></select>
-    <label class="chip ck"><input type="checkbox" id="onlyNew"> Только невыученные</label></div>
+    <label class="chip cbx"><input type="checkbox" id="onlyNew"> Только невыученные</label></div>
     <button class="flip" id="flip" aria-label="Перевернуть карточку"><div class="in"><div class="face front" id="ff"></div><div class="face backf" id="fb"></div></div></button>
     <div class="hint">Нажмите на карточку, чтобы перевернуть</div>
     <div class="prog" id="cprog"></div>
@@ -303,7 +308,7 @@ html.ny main{position:relative;z-index:1}
   <section id="v-quiz" hidden><div class="stage">
     <div class="row"><select id="qmode" aria-label="Тип вопроса" style="flex:none"><option value="zh">Иероглиф → перевод</option><option value="ru">Перевод → иероглиф</option><option value="py">Иероглиф → пиньинь</option></select>
     <select id="qtopic" aria-label="Урок" style="flex:none"></select></div>
-    <div class="face front qcard" id="qq"></div><div class="opts" id="opts"></div><div class="score" id="score"></div>
+    <div class="face front qcard" id="qq"></div><div class="opts" id="opts"></div><div class="score" id="score" aria-live="polite"></div>
     <div id="qafter" hidden style="display:grid;gap:10px;justify-items:center"><div class="row"><button class="btn alt" id="qsay">🔊 Ещё раз</button><button class="btn alt" id="qslow">🐢 Медленно</button></div><button class="btn" id="qnext">Следующий вопрос →</button></div></div></section>
   <section id="v-pairs" hidden><div class="stage">
     <div class="row"><select id="pgtopic" aria-label="Урок" style="flex:none"></select></div>
@@ -338,17 +343,17 @@ html.ny main{position:relative;z-index:1}
     <g id="isles"></g></svg></div></section>
   </div>
 </main>
-<div id="toast" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script defer src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js" onload="window.dispatchEvent(new Event('hwready'))"></script>
 
-<script src="audio.js"></script>
+<script defer src="audio.js"></script>
 <script>
 {
 /* ===== НАСТРОЙКИ ===== */
 /* прослойка Google Apps Script «nihaomickey API»: отдаёт ученику только его данные */
 const API="https://script.google.com/macros/s/AKfycby0VlIFWX8RGrJPOwrkZnwaATEuvcn04RWazptkG_SaBefE92KgxRVFk3z3_PPSacgs/exec";
 const THEMES=[["pink","Розовая","#ff5fa8"],["min","Минимал тёмная","#0f1011"],["light","Светлая спокойная","#4f7a68"],["cn","Китайская","#c8102e"],["ny","Новогодняя","#14703f"]];
-const AUD=window.AUDIO_DATA||{};
+const AUD=new Proxy({},{get:(_,k)=>(window.AUDIO_DATA||{})[k]});
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -406,8 +411,9 @@ $("themeList").onclick=e=>{const b=e.target.closest("[data-theme]");if(b){pickTh
 document.addEventListener("click",e=>{if(!e.target.closest("#themes")){$("themeList").hidden=true;$("themeBtn").setAttribute("aria-expanded",false)}});
 
 /* ===== даты ===== */
+const firstName=n=>String(n||"").trim().split(/\s+/)[0]||"";
 const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");if(!m)return d||"";return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("ru-RU",{day:"numeric",month:"long"})};
-const fmtNextShort=iso=>{const d=new Date(iso);return d.toLocaleDateString("ru-RU",{weekday:"short"})+", "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};
+const fmtNextShort=iso=>{const d=new Date(iso);return d.toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};
 const fmtNext=iso=>{const d=new Date(iso);return d.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})+", "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};
 const lessonsWord=n=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?"уроков":b===1?"урок":b>=2&&b<=4?"урока":"уроков"};
 
@@ -453,8 +459,8 @@ function home(){
   const isles=P.map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="9" fill="#FFE2A1"${i<n?"":' opacity=".55"'}/><ellipse cx="${x}" cy="${y-4}" rx="15" ry="6" fill="${i<n?"#5FCB7A":"#9DB6BE"}"/>`).join("");
   $("homeTiles").innerHTML=`
     <div class="greet"><img class="pair" src="img/pair.webp" alt="Лав и Долли" width="128" height="115">
-      <div class="gtx"><h1>你好, ${esc(ST.name)}!</h1>
-      <p>${!W.length?`Словарь пока пуст — слова появятся после первого урока`:left?`Сегодня по плану 5 минут тренировки`:`Все слова выучены — Лав и Долли гордятся тобой!`}</p></div>
+      <div class="gtx"><h1><span class="nw">你好,</span> ${esc(firstName(ST.name))}!</h1>
+      <p>${!W.length?`Добро пожаловать в кабинет!`:left?`Сегодня по плану 5 минут тренировки`:`Все слова выучены — Лав и Долли гордятся тобой!`}</p></div>
       <div class="pills">${st?`<span class="pill" style="color:var(--acc)">${ICO.fire}<span style="color:var(--ink)">${st} ${daysWord(st)} подряд</span></span>`:""}
         ${NEXT?`<span class="pill">${ICO.cal}Урок: ${esc(fmtNextShort(NEXT))}</span>`:""}
         ${ST.left!=null?`<span class="pill">Оплачено: ${ST.left} ${lessonsWord(ST.left)}</span>`:""}</div></div>
@@ -468,17 +474,17 @@ function home(){
     ${n>0?`<div class="hcard gamec"><div class="row2"><div><div class="lab">Игра</div><div class="gt zh">宝藏之旅</div><div style="font-size:14px">Путешествие за сокровищем</div></div><img src="img/love.webp" alt="Лав" width="64" height="53"></div>
       <svg viewBox="0 0 320 96" style="width:100%;height:auto;display:block" role="img" aria-label="Открыто ${n} из 5 островов">${pawsPath}${isles}<rect x="284" y="6" width="16" height="12" rx="2" fill="#B5651D"/><rect x="284" y="6" width="16" height="4" fill="#8A4A12"/><rect x="290" y="10" width="4" height="4" fill="#FFE58A"/></svg>
       <div class="row2"><b style="font-size:14px">Открыто островов: ${n} из 5</b><button class="gplay" data-go="game">Играть →</button></div></div>`:""}
-    <button class="hcard" data-go="list" style="text-align:left;font:inherit;color:inherit;cursor:pointer">
+    ${W.length?`<button class="hcard" data-go="list" style="text-align:left;font:inherit;color:inherit;cursor:pointer">
       <div class="row2"><span class="lab">Мой словарь</span><span aria-hidden="true" style="color:var(--mute)">→</span></div>
       <div style="display:flex;align-items:baseline;gap:8px"><span class="big2">${k}</span><span style="color:var(--mute)">выучено из ${W.length} ${wordsWord(W.length)}</span></div>
       <div class="seg"><i style="width:${pct}%;background:var(--ok)"></i><i style="width:${W.length?learning/W.length*100:0}%;background:var(--pink)"></i></div>
       <div class="legend"><span><b style="background:var(--ok)"></b>Выучено ${k}</span><span><b style="background:var(--pink)"></b>Учу ${learning}</span><span><b style="background:var(--soft);border:1px solid var(--line)"></b>Новые ${fresh}</span></div>
-      ${buddy("dolly",`Ответь на слово правильно ${NEED} раза подряд — и все три лапки закрасятся`)}</button>
+      ${buddy("dolly",`Ответь на слово правильно ${NEED} раза подряд — и все три лапки закрасятся`)}</button>`:""}
     ${wod?`<div class="hcard"><div class="wod"><div class="wch zh${[...wod.h].length>2?" l3":""}">${esc(wod.h)}</div><div style="display:grid;gap:4px"><span class="lab">Слово дня</span><span class="wp">${esc(wod.p)}</span><span>${esc(wod.r)}</span>
       <button class="btn alt" data-say="${esc(wod.h)}" style="justify-self:start;min-height:44px">${speakIcon}<span>Слушать</span></button></div></div></div>`:""}
     ${ST.weak?`<div class="hcard" style="border-color:var(--sun)"><span class="lab">Что подтянуть</span><div>${esc(ST.weak)}</div></div>`:""}
     ${ST.note?`<div class="hcard"><span class="lab">От преподавателя</span><div>${esc(ST.note)}</div></div>`:""}`;
-  const T=topics();
+  const T=topics();$("lessons").closest(".hcard").hidden=!W.length;
   $("lessons").innerHTML=T.length?T.map(t=>{const all=W.filter(w=>w.t===t),kn=all.filter(w=>known.has(w.h)).length,p=all.length?Math.round(kn/all.length*100):0;
     return `<div class="lesrow"><b>${esc(t)}</b><div class="meter"><i style="width:${p}%"></i></div><span>${kn}/${all.length}</span></div>`}).join("")
     :`<div class="lesrow"><b>Все слова</b><div class="meter"><i style="width:${pct}%"></i></div><span>${k}/${W.length}</span></div>`;
@@ -506,12 +512,12 @@ function hwTopic(h){const T=topics(),L=String(h.lesson||"");if(T.includes(L))ret
 function hwModes(h){const txt=String(h.task||"")+" "+String(h.mode||"");return MODES.filter(([,re])=>re.test(txt))}
 function hwState(h){
   const t=hwTopic(h),since=SEEN[hwKey(h)]||0;
-  const ms=hwModes(h).map(([m,,label,need])=>{const n=ACTS.filter(a=>a.m===m&&a.ts>=since&&(t==null||a.t===t||!a.t)).length;return {m,label,need,n:Math.min(n,need),ok:n>=need}});
+  const ms=hwModes(h).map(([m,,label,need])=>{const n=ACTS.filter(a=>a.m===m&&a.ts>=since&&(t==null||a.t===t)).length;return {m,label,need,n:Math.min(n,need),ok:n>=need}});
   return {t,ms,done:ms.length>0&&ms.every(x=>x.ok)};
 }
 function hwProgress(){return HW.filter(h=>hwModes(h).length).map(h=>{const s=hwState(h);return {lesson:h.lesson,task:h.task,done:s.done,modes:s.ms.map(x=>`${x.label} ${x.n}/${x.need}`).join(", ")}})}
 function hwButtons(h){
-  const s=hwState(h);if(!s.ms.length)return "";
+  const s=hwState(h);if(!s.ms.length||/провер|сдан|готов/i.test(h.status||""))return "";
   return `<div class="row" style="justify-content:start;grid-column:1/-1">${s.ms.map(x=>`<button class="btn ${x.ok?"ok":"alt"}" data-hwgo="${x.m}" data-hwt="${esc(s.t??"")}">${esc(x.label)} ${x.ok?"✓":x.need>1?`${x.n}/${x.need}`:"→"}</button>`).join("")}</div>
     ${s.done?`<div class="hint" style="grid-column:1/-1">Всё сделано на сайте ✓</div>`:s.t==null?`<div class="hint" style="grid-column:1/-1">Слова урока «${esc(h.lesson)}» не нашлись — тренируй по всем урокам</div>`:""}`;
 }
@@ -553,11 +559,11 @@ function card(){
   $("fb").innerHTML=zhFirst?`${py}<div class="ruw">${esc(w.r)}</div>${ex}`:`<div class="big zh" style="font-size:clamp(48px,11vw,80px)">${esc(w.h)}</div>${py}${ex}`;
   $("cprog").textContent=`${ci+1} из ${deck.length}${known.has(w.h)?" · выучено ✓":""}`;
 }
-const go=d=>{if(!deck.length)return;ci=(ci+d+deck.length)%deck.length;card();if(d>0)logAct("cards")};
+const go=d=>{if(!deck.length)return;const seen=$("flip").classList.contains("back");ci=(ci+d+deck.length)%deck.length;card();if(d>0&&seen)logAct("cards")};
 function quiz(){
   const P=pool(),m=$("qmode").value;$("qafter").hidden=true;$("opts").dataset.done="0";
   if(P.length<4){quizWord=null;$("qq").innerHTML="<div>Для теста нужно хотя бы 4 слова</div>";$("opts").innerHTML="";return}
-  const a=P[Math.floor(Math.random()*P.length)];quizWord=a;
+  let a;do{a=P[Math.floor(Math.random()*P.length)]}while(a===quizWord);quizWord=a;
   const others=P.filter(w=>w!==a&&w.r!==a.r&&w.p!==a.p).sort(()=>Math.random()-.5).slice(0,3);
   const opts=[a,...others].sort(()=>Math.random()-.5),show=w=>m==="ru"?w.h:m==="py"?w.p:w.r;
   $("qq").innerHTML=m==="ru"?`<div class="big ru">${esc(a.r)}</div>`:`<div class="big zh">${esc(a.h)}</div>`;
@@ -819,6 +825,7 @@ else fetch(API+"?k="+encodeURIComponent(key)).then(r=>r.json()).then(d=>{
   $("ava").textContent=(ST.name||"?").trim().charAt(0).toUpperCase();document.title=`Nihao Mickey · ${ST.name}`;
   
   W=d.words||[];HW=d.hw||[];LES=d.lessons||[];NEXT=d.next||null;
+  if(d.stats&&typeof d.stats==="object"){for(const [h,v] of Object.entries(d.stats))if(!stats[h]||(v.n||0)>(stats[h].n||0))stats[h]=v;try{localStorage.setItem(LSS,JSON.stringify(stats))}catch(e){}}
   const before=known.size;for(const h of d.known||[])known.add(h);
   try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
   $("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;
@@ -826,6 +833,7 @@ else fetch(API+"?k="+encodeURIComponent(key)).then(r=>r.json()).then(d=>{
   const sub=location.hash.split("/")[1];showTab(["list","cards","tr","quiz","tones","pairs","phr","wr","les","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
   if(known.size>(d.known||[]).length)saveKnown();
 }).catch(e=>fail(e==="nokey"?"Такой ссылки нет. Попросите у преподавателя актуальную ссылку.":"Не получилось загрузить кабинет. Проверьте интернет и обновите страницу."));
+window.addEventListener("hwready",()=>{if(tab==="wr")wrMake()});
 window.addEventListener("hashchange",()=>{if(decodeURIComponent(location.hash.slice(1).split("/")[0])!==key)location.reload()});
 }
 </script>
