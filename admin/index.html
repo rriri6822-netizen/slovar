@@ -2,82 +2,203 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Админка · Nihao Mickey</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff3f8,#1c0918);--pink:#ff5fa8;--soft:light-dark(#ffd9ea,#3a1433);
---card:light-dark(#fff,#2a1026);--ink:light-dark(#2b0d25,#ffe9f4);--mute:light-dark(#8a5a7c,#c79bb9);--line:light-dark(#f6c3dc,#4d1d45);--ok:light-dark(#0f8a5f,#5fe0a8);--bad:light-dark(#c8264f,#ff7f9c);--sun:#ffd23f}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff5f8,#1c0918);--pink:#ff5fa8;--soft:light-dark(#ffe1ec,#3a1433);--card:light-dark(#ffffff,#2a1026);
+--ink:light-dark(#2b0d25,#ffe9f4);--mute:light-dark(#8a5a7c,#c79bb9);--line:light-dark(#f6c3dc,#4d1d45);
+--sun:#ffe58a;--ok:light-dark(#0f7a55,#5fe0a8);--bad:light-dark(#c8264f,#ff7f9c);
+--hero:#2b0d25;--heroink:#ffe9f4;--heromute:#e7b8d2;--acc:light-dark(#c2185b,#ff8fc4);--bar:light-dark(#ffffff,#2a1026);--r:22px;--side:248px;
+--pawm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='5' cy='10' rx='2.3' ry='2.9' transform='rotate(-20 5 10)'/%3E%3Cellipse cx='9.3' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='14.7' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='19' cy='10' rx='2.3' ry='2.9' transform='rotate(20 19 10)'/%3E%3Cpath d='M12 11.5c-3.4 0-6.3 3.6-6.3 6.3 0 1.9 1.5 2.8 3.2 2.3 1.2-.3 2-.7 3.1-.7s1.9.4 3.1.7c1.7.5 3.2-.4 3.2-2.3 0-2.7-2.9-6.3-6.3-6.3z'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif}
-.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-header{background:var(--pink);color:#2b0d25;padding:clamp(18px,3.5vw,34px) max(5vw,16px)}
-.top{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;border-radius:14px}
-.brand img{width:64px;height:auto}
-h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0;font-weight:800}
-h1 .zh{font-size:.75em;margin-left:.25em;opacity:.85}
-main{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
-.st{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start}
-.st h2{margin:0;font-size:24px}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:0}
-.facts dt{color:var(--mute)}.facts dd{margin:0;font-variant-numeric:tabular-nums}
-.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
-.acc{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
-.acc .lab{font-size:13px;color:var(--mute);font-weight:500}
-.acc form{display:flex;gap:8px;flex-wrap:wrap}
-.acc input{flex:1 1 140px}
-.cred{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;white-space:pre-wrap;user-select:all}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:12px;padding:9px 14px;min-height:42px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none}
-.btn.alt{background:var(--soft);color:var(--ink)}
-.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
-.btn:disabled{opacity:.6;cursor:default}
-.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-header .btn.alt{background:#2b0d25;color:#ffe9f4}
-input{font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
-.card{max-width:420px;margin:30px auto}
-.card label{display:grid;gap:6px;font-weight:700;font-size:14px}
-.hint{color:var(--mute);font-size:14px}
-.err{color:var(--bad);font-weight:600}.err:empty{display:none}
-.msg{padding:50px 0;text-align:center;color:var(--mute);font-size:18px}
-.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--mute)}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;max-width:90vw;z-index:5}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.zh{font-family:"Noto Serif SC","Noto Sans SC","PingFang SC","Microsoft YaHei",serif}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.15}
+h2{font-size:19px}h3{font-size:18px;line-height:1.2}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 [hidden]{display:none!important}
+
+/* шапка и меню — как в кабинете ученика */
+.abin{max-width:1120px;margin:0 auto;padding:16px max(4vw,16px) 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:14px}
+.brand img{width:66px;height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
+.bname{display:flex;flex-direction:column;line-height:1.2}
+.bname b{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.bname>span{font-size:13px;color:var(--mute)}
+.ava{width:44px;height:44px;border-radius:50%;border:2px solid var(--pink);background:var(--hero);color:var(--heroink);display:grid;place-items:center;font-weight:800;flex:none}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bar);border-top:1px solid var(--line);padding:6px max(6px,calc(50vw - 380px)) calc(10px + env(safe-area-inset-bottom));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+#nav button{font:inherit;border:0;background:transparent;color:var(--mute);border-radius:14px;padding:6px 2px;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+#nav button .zh{font-size:22px;font-weight:700;line-height:1.2}
+#nav button span:last-child{font-size:11px;font-weight:700}
+#nav button[aria-current=page]{background:var(--soft);color:var(--acc)}
+main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
+
+/* вход */
+.auth{display:grid;place-items:center;min-height:62vh}
+.acard{width:min(100%,420px);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;display:grid;gap:14px;box-shadow:0 10px 30px -18px rgba(43,13,37,.35)}
+.acard .pair{width:120px;height:auto;justify-self:center}
+.acard label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input{font:inherit;font-size:16px;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+input:focus{border-color:var(--pink);outline:none}
+.err{color:var(--bad);font-weight:700}.err:empty{display:none}
+.hint{color:var(--mute);font-size:14px;margin:0}
+.msg{padding:60px 0;text-align:center;font-size:18px;color:var(--mute)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:15px;border:0;border-radius:14px;padding:11px 18px;min-height:46px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;white-space:nowrap}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.pink{background:var(--pink);color:#2b0d25}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.btn.sm{min-height:38px;padding:7px 13px;font-size:13px;border-radius:12px}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* дашборд */
+.dash{display:grid;gap:16px}
+.greet{position:relative;padding-right:140px;min-height:112px}
+.greet p{margin:6px 0 0;color:var(--mute)}
+.greet .pair{position:absolute;right:-4px;top:-6px;width:130px;height:auto}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.stat[aria-pressed=true]{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.lab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.big{font-family:Unbounded,sans-serif;font-weight:600;font-size:32px;line-height:1}
+.stat .s{font-size:13px;color:var(--mute);font-weight:600}
+.stat.warn .big{color:var(--bad)}
+.hero{position:relative;overflow:hidden;border-radius:28px;background:var(--hero);color:var(--heroink);padding:22px 22px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
+.hero .lab{color:var(--heromute)}
+.hero h2{color:inherit;font-size:clamp(18px,5vw,24px);margin-top:4px}
+.hero p{margin:4px 0 0;color:var(--heromute);font-size:14px}
+.hero .tile{flex:none;width:60px;height:60px;border-radius:16px;background:var(--pink);color:#2b0d25;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-size:26px;font-weight:700;transform:rotate(-6deg)}
+.hero .hl{display:flex;gap:16px;align-items:center}
+.hero .btn{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;right:-18px;bottom:-26px;width:120px;height:120px;background:var(--pink);opacity:.12;-webkit-mask:var(--pawm) center/contain no-repeat;mask:var(--pawm) center/contain no-repeat;transform:rotate(-20deg);pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tools input{flex:1 1 220px;max-width:360px;min-height:44px;background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{font-weight:800;opacity:.6;margin-left:4px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px;align-content:start}
+.sch{display:flex;gap:12px;align-items:center}
+.sch .who{flex:1}
+.sch .sub{font-size:13px;color:var(--mute);font-weight:600;margin-top:2px}
+.av{flex:none;width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:700;font-size:19px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:700}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
+.pill.soon i{background:var(--pink)}.pill.ok i{background:var(--ok)}.pill.low{border-color:var(--bad);color:var(--bad)}.pill.low i{background:var(--bad)}
+.prog{display:grid;gap:6px}
+.row2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:700}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.mini div{background:var(--bg);border-radius:14px;padding:9px 11px}
+.mini dt{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.mini dd{margin:2px 0 0;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.acc{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:10px}
+.acc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.acc form{display:flex;gap:8px}
+.acc form input{flex:1 1 0;width:auto;min-height:40px;padding:8px 12px;font-size:15px}
+.acc form .btn{flex:none}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:3px 8px;background:var(--soft);color:var(--acc)}
+.tag.need{background:color-mix(in srgb,var(--sun) 70%,transparent);color:#5a3b00}
+.cred{background:var(--hero);color:var(--heroink);border-radius:14px;padding:12px 14px;font-size:14px;white-space:pre-wrap;user-select:all;font-variant-numeric:tabular-nums}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;max-width:90vw;z-index:20;font-weight:600;display:flex;gap:10px;align-items:center}
+#toast img{width:38px;height:auto}
+
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:400px){.brand img{width:56px}.bname b{font-size:15px}.greet{padding-right:110px}.greet .pair{width:104px}}
+/* десктоп: боковое меню */
+@media(min-width:1024px){
+  body{padding-left:var(--side)}
+  body:has(#nav[hidden]){padding-left:0}
+  .abin,main{padding-left:40px;padding-right:40px}
+  .abin{justify-content:flex-end;min-height:72px;padding-top:22px}
+  body:has(#nav[hidden]) .abin{justify-content:space-between}
+  .brand{position:fixed;left:0;top:0;width:var(--side);padding:22px 20px 0 22px;z-index:11}
+  body:has(#nav[hidden]) .brand{position:static;width:auto;padding:0}
+  .brand img{width:52px}
+  #nav:not([hidden]){top:0;right:auto;width:var(--side);border-top:0;border-right:1px solid var(--line);padding:118px 14px 24px;display:flex;flex-direction:column;gap:4px}
+  #nav button{flex-direction:row;justify-content:flex-start;gap:14px;min-height:48px;padding:8px 14px;text-align:left}
+  #nav button .zh{font-size:20px;width:26px;text-align:center}
+  #nav button span:last-child{font-size:15px}
+  #nav button[aria-current=page]{box-shadow:inset 3px 0 0 var(--acc)}
+  #nav .last{margin-top:auto}
+  main{padding-bottom:56px}
+  #toast{bottom:32px;left:calc(50% + var(--side)/2)}
+  h1{font-size:36px}
+}
+@media(hover:hover) and (pointer:fine){
+  .btn,.chip,.stat,#nav button{transition:background-color .15s,border-color .15s,filter .15s}
+  .btn:hover{filter:brightness(1.08)}.chip:hover:not([aria-pressed=true]),.stat:hover{border-color:var(--pink)}
+  #nav button:hover:not([aria-current=page]){background:color-mix(in srgb,var(--soft) 60%,transparent);color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="top">
-  <a class="brand" href="/admin/" aria-label="Админка — все ученики"><img src="/img/logo.webp" alt="" width="66" height="44"><h1>Мои ученики <span class="zh">学生们</span></h1></a>
-  <div class="row"><span id="count"></span><button class="btn alt" id="passBtn" hidden>Сменить пароль</button><button class="btn alt" id="out" hidden>Выйти</button></div>
+<header class="appbar"><div class="abin">
+  <a class="brand" href="/admin/" aria-label="Nihao Mickey — админка"><img src="/img/logo.webp" alt="" width="66" height="44"><span class="bname"><b>Nihao Mickey</b><span><span class="zh">老师</span> · админка</span></span></a>
+  <span class="ava" id="ava" aria-hidden="true" hidden>M</span>
 </div></header>
+
+<nav id="nav" aria-label="Меню админки" hidden>
+  <button data-view="list" aria-current="page"><span class="zh">学</span><span>Ученики</span></button>
+  <button data-view="pass"><span class="zh">钥</span><span>Пароль</span></button>
+  <button class="last" id="out"><span class="zh">出</span><span>Выйти</span></button>
+</nav>
+
 <main>
-  <form id="login" class="st card" autocomplete="on" hidden>
-    <h2>Вход для учителя</h2>
-    <label>Логин<input id="lg" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
-    <label>Пароль<input id="pw" name="password" type="password" autocomplete="current-password" required></label>
-    <button class="btn" type="submit" id="lgBtn">Войти</button>
-    <div class="err" id="lgMsg" role="alert"></div>
-  </form>
-  <form id="pass" class="st card" hidden>
-    <h2>Сменить пароль</h2>
-    <input type="text" name="username" autocomplete="username" id="passUser" hidden>
-    <label>Текущий пароль<input id="op" type="password" autocomplete="current-password" required></label>
-    <label>Новый пароль<input id="np1" type="password" autocomplete="new-password" required></label>
-    <label>Ещё раз<input id="np2" type="password" autocomplete="new-password" required></label>
-    <div class="row"><button class="btn" type="submit" id="passSave">Сохранить</button><button class="btn ghost" type="button" id="passCancel">Отмена</button></div>
-    <div class="err" id="passMsg" role="alert"></div>
-  </form>
+  <section class="auth" id="login" hidden>
+    <form class="acard" id="loginF" autocomplete="on">
+      <img class="pair" src="/img/pair.webp" alt="" width="128" height="115">
+      <h1>Вход для учителя</h1>
+      <label>Логин<input id="lg" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+      <label>Пароль<input id="pw" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit" id="lgBtn">Войти</button>
+      <div class="err" id="lgMsg" role="alert"></div>
+    </form>
+  </section>
+
+  <section class="auth" id="pass" hidden>
+    <form class="acard" id="passF">
+      <h1>Сменить пароль</h1>
+      <p class="hint">Не короче 8 символов. На других устройствах после этого нужно будет войти заново.</p>
+      <input type="text" name="username" autocomplete="username" id="passUser" hidden>
+      <label>Текущий пароль<input id="op" type="password" autocomplete="current-password" required></label>
+      <label>Новый пароль<input id="np1" type="password" autocomplete="new-password" required></label>
+      <label>Ещё раз<input id="np2" type="password" autocomplete="new-password" required></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit" id="passSave">Сохранить</button><button class="btn ghost" type="button" id="passCancel">Отмена</button></div>
+      <div class="err" id="passMsg" role="alert"></div>
+    </form>
+  </section>
+
   <div class="msg" id="msg" hidden>Загружаю…</div>
-  <div class="grid" id="grid" hidden></div>
-  <p class="hint" id="foot" style="margin-top:24px" hidden>Ученики входят на <b>nihaomickey.com/me</b> по логину и паролю. Временный пароль ученик меняет на свой при первом входе. «Новый пароль» выдаёт новый временный пароль и выкидывает ученика со всех устройств. Учеников, домашку, острова и «Осталось уроков» меняйте в Google-таблице «Кабинеты учеников», историю — на листе «Уроки», слова — в таблице словаря каждого ученика.</p>
+
+  <section class="dash" id="dash" hidden>
+    <div class="greet"><h1>你好, Mickey!</h1><p id="sub"></p><img class="pair" src="/img/pair.webp" alt="Лав и Долли" width="128" height="115"></div>
+    <div class="stats" id="stats"></div>
+    <div id="nextHero"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Найти ученика" aria-label="Найти ученика">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="hint">Ученики входят на <b>nihaomickey.com/me</b>. «Новый пароль» выдаёт временный пароль и выкидывает ученика со всех устройств. Учеников, домашку, острова и «Осталось уроков» меняйте в таблице «Кабинеты учеников», историю — на листе «Уроки», слова — в словаре ученика.</p>
+  </section>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+
 <script>
 {
 const API="https://script.google.com/macros/s/AKfycby0VlIFWX8RGrJPOwrkZnwaATEuvcn04RWazptkG_SaBefE92KgxRVFk3z3_PPSacgs/exec";
@@ -85,90 +206,118 @@ const TOK="nm-admin-token";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
-let TOKEN=lsGet(TOK),LIST=[],CRED={};
+let TOKEN=lsGet(TOK),LIST=[],CRED={},FILTER="all";
 function api(a,data){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({a,token:TOKEN},data||{}))}).then(r=>{if(!r.ok)throw "net";return r.json()})}
-function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600)}
-const copy=(text,ok)=>navigator.clipboard?.writeText(text).then(()=>toast(ok),()=>toast("Выделите текст и скопируйте вручную"))??toast("Выделите текст и скопируйте вручную");
-const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("ru-RU",{day:"numeric",month:"short"}):(d||"")};
-const fmtNext=iso=>{const d=new Date(iso);return d.toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};
+function toast(m,who){const t=$("toast");t.innerHTML=(who?`<img src="/img/${who}.webp" alt="">`:"")+`<span>${esc(m)}</span>`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2800)}
 function plural(n,a,b,c){const x=Math.abs(n)%100,y=x%10;return x>10&&x<20?c:y===1?a:y>=2&&y<=4?b:c}
+const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("ru-RU",{day:"numeric",month:"short"}):(d||"")};
+const DAY=864e5,startOf=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+function when(iso){const d=new Date(iso),diff=Math.round((startOf(d)-startOf(Date.now()))/DAY),t=d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  return diff===0?`сегодня, ${t}`:diff===1?`завтра, ${t}`:d.toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"})+", "+t}
+const soon=s=>!!s.next&&new Date(s.next)-Date.now()<7*DAY;
+const low=s=>s.left!=null&&s.left<=1;
+const noAcc=s=>!s.login||!!s.must;
 const suggest=key=>String(key).split("-")[0].toLowerCase().replace(/[^a-z0-9._-]/g,"");
+const credText=c=>`Кабинет: https://nihaomickey.com/me\nЛогин: ${c.login}\nПароль: ${c.password}`;
+const copy=(text,ok)=>{if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast(ok,"love"),()=>toast("Выделите текст и скопируйте вручную"));else toast("Выделите текст и скопируйте вручную")};
 
-function view(v){for(const id of ["login","pass","msg","grid","foot"])$(id).hidden=true;for(const id of v)$(id).hidden=false;
-  const inside=v.includes("grid");$("out").hidden=!inside&&!v.includes("pass");$("passBtn").hidden=!inside;$("count").hidden=!inside}
-function needLogin(m){TOKEN=null;lsSet(TOK,null);view(["login"]);$("lgMsg").textContent=m||"";setTimeout(()=>$("lg").focus(),0)}
+/* ===== экраны ===== */
+function show(v){for(const id of ["login","pass","msg","dash"])$(id).hidden=id!==v;
+  const inside=v==="dash"||v==="pass";$("nav").hidden=!inside;$("ava").hidden=!inside;
+  for(const b of $("nav").querySelectorAll("[data-view]")){if(b.dataset.view===(v==="pass"?"pass":"list"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
+  window.scrollTo(0,0)}
+function needLogin(m){TOKEN=null;lsSet(TOK,null);show("login");$("lgMsg").textContent=m||"";document.title="Вход · админка";setTimeout(()=>$("lg").focus(),0)}
 
-function accHtml(s){
-  const c=CRED[s.key];
-  if(c)return `<div class="acc"><div class="lab">Вход создан — отправьте ученику (пароль показывается один раз):</div>
-    <div class="cred">${esc(credText(c))}</div>
-    <div class="row"><button class="btn" data-copy="${esc(s.key)}">Копировать</button><button class="btn ghost" data-hide="${esc(s.key)}">Готово</button></div></div>`;
-  if(!s.login)return `<div class="acc"><div class="lab">Входа в кабинет пока нет. Логин — латиницей:</div>
-    <form data-create="${esc(s.key)}"><input name="login" value="${esc(suggest(s.key))}" aria-label="Логин для ${esc(s.name)}" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9._\\-]{3,32}" required><button class="btn">Создать вход</button></form></div>`;
-  return `<div class="acc"><div class="lab">Вход: <b>${esc(s.login)}</b> ${s.must?'<span class="tag">ещё не сменил временный пароль</span>':''}</div>
-    <div class="row"><button class="btn alt" data-reset="${esc(s.key)}" data-login="${esc(s.login)}">Новый пароль</button><button class="btn ghost" data-remove="${esc(s.key)}" data-name="${esc(s.name)}">Закрыть вход</button></div></div>`;
-}
-const credText=c=>`Кабинет: nihaomickey.com/me\nЛогин: ${c.login}\nПароль: ${c.password}`;
+/* ===== отрисовка ===== */
+const FILTERS=[["all","Все",()=>true],["soon","Урок на неделе",soon],["low","Кончается оплата",low],["acc","Не вошли",noAcc]];
 function render(){
-  const n=LIST.length;$("count").textContent=`${n} ${plural(n,"ученик","ученика","учеников")}`;
-  $("grid").innerHTML=LIST.map(s=>{const pct=s.words?Math.round(s.known/s.words*100):0;
-    return `<div class="st"><h2>${esc(s.name)}</h2>
-    <dl class="facts">
-    <dt>Следующий урок</dt><dd>${s.next?esc(fmtNext(s.next)):"нет в календаре"}</dd>
-    <dt>Последний урок</dt><dd>${s.last?esc(s.last.lesson)+(s.last.date?" · "+esc(fmtDate(s.last.date)):""):"—"}</dd>
-    <dt>Осталось оплачено</dt><dd>${s.left==null?"—":`<b style="color:${s.left<=1?"var(--pink)":"inherit"}">${s.left} ${plural(s.left,"урок","урока","уроков")}</b>`}</dd>
-    <dt>Слов</dt><dd>${s.words==null?"таблица недоступна":s.words}</dd>
-    <dt>Выучено</dt><dd>${s.known?`${s.known} (${pct}%)`:"пока нет"}</dd>
-    <dt>Домашка</dt><dd>${s.hwAll?`${s.hwOpen} открыто из ${s.hwAll}`:"нет"}</dd>
-    <dt>Игра</dt><dd>${s.islands>0?`островов: ${Math.min(5,s.islands)} из 5`:"закрыта"}</dd></dl>
-    ${s.known?`<div class="meter"><i style="width:${pct}%"></i></div>`:""}
-    <div class="row"><a class="btn alt" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener">Посмотреть кабинет</a></div>
-    ${accHtml(s)}</div>`}).join("");
+  const n=LIST.length,nSoon=LIST.filter(soon).length,nLow=LIST.filter(low).length,nAcc=LIST.filter(noAcc).length;
+  $("sub").textContent=nSoon?`На этой неделе занимаются ${nSoon} из ${n}`:`${n} ${plural(n,"ученик","ученика","учеников")}`;
+  const stat=(f,label,val,s,warn)=>`<button class="stat${warn&&val?" warn":""}" data-f="${f}" aria-pressed="${FILTER===f}"><span class="lab">${label}</span><span class="big">${val}</span><span class="s">${s}</span></button>`;
+  $("stats").innerHTML=stat("all","Ученики",n,"всего в школе")+stat("soon","На неделе",nSoon,"есть урок в календаре")+stat("low","Оплата",nLow,nLow?"осталось ≤ 1 урока":"у всех хватает",1)+stat("acc","Вход",nAcc,nAcc?"ещё не зашли сами":"все зашли");
+  const nx=LIST.filter(s=>s.next&&new Date(s.next)>Date.now()).sort((a,b)=>new Date(a.next)-new Date(b.next))[0];
+  $("nextHero").innerHTML=nx?`<div class="hero"><div class="hl"><span class="tile">${esc((nx.name||"?").trim().charAt(0).toUpperCase())}</span><div><div class="lab">Ближайший урок</div><h2>${esc(nx.name)} · ${esc(when(nx.next))}</h2><p>${nx.last?`Прошли: ${esc(nx.last.lesson)}`:"Уроков пока не было"}${nx.left!=null?` · оплачено ещё ${nx.left}`:""}</p></div></div>
+    <a class="btn pink" href="/me/?as=${encodeURIComponent(nx.key)}" target="_blank" rel="noopener">Открыть кабинет ↗</a></div>`:"";
+  $("chips").innerHTML=FILTERS.map(([f,l,fn])=>`<button class="chip" data-f="${f}" aria-pressed="${FILTER===f}">${l}<b>${LIST.filter(fn).length}</b></button>`).join("");
+  const q=$("q").value.trim().toLowerCase(),fn=(FILTERS.find(x=>x[0]===FILTER)||FILTERS[0])[2];
+  const L=LIST.filter(s=>fn(s)&&(!q||String(s.name).toLowerCase().includes(q)||String(s.login||"").includes(q)));
+  $("grid").innerHTML=L.length?L.map(card).join(""):`<div class="empty">Никого не нашлось</div>`;
 }
+function card(s){
+  const pct=s.words?Math.round(s.known/s.words*100):0;
+  const pills=(s.next?`<span class="pill${soon(s)?" soon":""}"><i></i>${esc(when(s.next))}</span>`:`<span class="pill"><i></i>нет в календаре</span>`)+
+    (s.left==null?"":`<span class="pill${low(s)?" low":" ok"}"><i></i>оплачено: ${s.left} ${plural(s.left,"урок","урока","уроков")}</span>`);
+  return `<article class="sc">
+    <div class="sch"><span class="av">${esc((s.name||"?").trim().charAt(0).toUpperCase())}</span>
+      <div class="who"><h3>${esc(s.name)}</h3><div class="sub">${s.last?esc(s.last.lesson)+(s.last.date?" · "+esc(fmtDate(s.last.date)):""):"уроков ещё не было"}</div></div>
+      <a class="btn sm alt" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener" title="Открыть кабинет ученика">Кабинет ↗</a></div>
+    <div class="pills">${pills}</div>
+    <div class="prog"><div class="row2"><span class="lab">Слова</span><span>${s.words==null?"таблица недоступна":`${s.known||0} из ${s.words} · ${pct}%`}</span></div><div class="meter"><i style="width:${pct}%"></i></div></div>
+    <dl class="mini"><div><dt>Домашка</dt><dd>${s.hwAll?`${s.hwOpen} / ${s.hwAll}`:"—"}</dd></div><div><dt>Уроков</dt><dd>${s.lessons||0}</dd></div><div><dt>Острова</dt><dd>${s.islands>0?`${Math.min(5,s.islands)} / 5`:"—"}</dd></div></dl>
+    ${acc(s)}</article>`;
+}
+function acc(s){
+  const c=CRED[s.key];
+  if(c)return `<div class="acc"><div class="top"><span class="lab">Отправьте ученику</span><span class="tag need">пароль виден один раз</span></div>
+    <div class="cred">${esc(credText(c))}</div>
+    <div style="display:flex;gap:8px"><button class="btn sm" data-copy="${esc(s.key)}">Копировать</button><button class="btn sm ghost" data-hide="${esc(s.key)}">Готово</button></div></div>`;
+  if(!s.login)return `<div class="acc"><div class="top"><span class="lab">Входа нет</span></div>
+    <form data-create="${esc(s.key)}"><input name="login" value="${esc(suggest(s.key))}" aria-label="Логин для ${esc(s.name)}" autocapitalize="none" spellcheck="false" required><button class="btn sm">Создать вход</button></form></div>`;
+  return `<div class="acc"><div class="top"><span>Логин <b>${esc(s.login)}</b></span>${s.must?'<span class="tag need">ещё не заходил</span>':'<span class="tag">свой пароль</span>'}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm alt" data-reset="${esc(s.key)}" data-login="${esc(s.login)}">Новый пароль</button><button class="btn sm ghost" data-remove="${esc(s.key)}" data-name="${esc(s.name)}">Закрыть вход</button></div></div>`;
+}
+
+/* ===== данные ===== */
 function load(){
   if(!TOKEN){needLogin();return}
-  view(["msg"]);$("msg").textContent="Загружаю…";
+  show("msg");$("msg").textContent="Загружаю учеников…";
   api("admin.list").then(d=>{
     if(d.error==="auth"){needLogin("Войдите заново.");return}
     if(d.error==="forbidden"){api("logout").catch(()=>{});needLogin("Это вход ученика. Админка только для учителя.");return}
     if(!d.students)throw 0;
-    LIST=[...d.students].sort((a,b)=>(a.left??99)-(b.left??99));render();view(["grid","foot"]);
+    LIST=[...d.students].sort((a,b)=>(a.next?+new Date(a.next):Infinity)-(b.next?+new Date(b.next):Infinity));
+    document.title="Мои ученики · Nihao Mickey";render();show("dash");
   }).catch(()=>{$("msg").textContent="Не получилось загрузить. Проверьте интернет и обновите страницу."});
 }
 function setLogin(key,login,btn){
   btn.disabled=true;
   api("admin.setLogin",{key,login}).then(r=>{
     if(r.error==="auth"){needLogin("Войдите заново.");return}
-    if(r.ok){CRED[key]={login:r.login,password:r.password};const s=LIST.find(x=>x.key===key);if(s){s.login=r.login;s.must=true}render();toast("Готово — скопируйте данные для ученика");return}
-    toast(r.error==="taken"?"Такой логин уже занят":r.error==="badlogin"?"Логин: 3–32 символа, латиница, цифры, точка, дефис":"Не получилось, попробуйте ещё раз");btn.disabled=false;
-  }).catch(()=>{toast("Нет связи с сервером");btn.disabled=false});
+    if(r.ok){CRED[key]={login:r.login,password:r.password};const s=LIST.find(x=>x.key===key);if(s){s.login=r.login;s.must=true}render();toast("Готово — скопируйте данные для ученика","love");return}
+    toast(r.error==="taken"?"Такой логин уже занят":r.error==="badlogin"?"Логин: 3–32 символа — латиница, цифры, точка, дефис":"Не получилось, попробуйте ещё раз","dolly");btn.disabled=false;
+  }).catch(()=>{toast("Нет связи с сервером","dolly");btn.disabled=false});
 }
 
-$("login").onsubmit=e=>{e.preventDefault();const l=$("lg").value.trim(),p=$("pw").value;if(!l||!p)return;
+/* ===== события ===== */
+$("loginF").onsubmit=e=>{e.preventDefault();const l=$("lg").value.trim(),p=$("pw").value;if(!l||!p)return;
   $("lgBtn").disabled=true;$("lgMsg").textContent="";
   api("login",{login:l,password:p}).then(r=>{
     if(r.token&&r.role==="teacher"){TOKEN=r.token;lsSet(TOK,TOKEN);$("passUser").value=l;$("pw").value="";load();return}
     if(r.token){TOKEN=r.token;api("logout").catch(()=>{});TOKEN=null;$("lgMsg").textContent="Это вход ученика. Кабинет ученика — на nihaomickey.com/me";return}
     $("lgMsg").textContent=r.error==="locked"?`Слишком много попыток. Попробуйте через ${r.minutes||15} минут.`:"Неверный логин или пароль.";
   }).catch(()=>{$("lgMsg").textContent="Нет связи с сервером. Проверьте интернет."}).finally(()=>{$("lgBtn").disabled=false})};
+$("nav").onclick=e=>{const b=e.target.closest("[data-view]");if(!b)return;if(b.dataset.view==="pass"){$("passF").reset();$("passMsg").textContent="";show("pass");$("op").focus()}else show("dash")};
 $("out").onclick=()=>{api("logout").catch(()=>{}).finally(()=>{TOKEN=null;lsSet(TOK,null);CRED={};needLogin()})};
-$("passBtn").onclick=()=>{$("passMsg").textContent="";$("pass").reset();view(["pass"]);$("op").focus()};
-$("passCancel").onclick=()=>view(["grid","foot"]);
-$("pass").onsubmit=e=>{e.preventDefault();const o=$("op").value,a=$("np1").value,b=$("np2").value;
+$("passCancel").onclick=()=>show("dash");
+$("passF").onsubmit=e=>{e.preventDefault();const o=$("op").value,a=$("np1").value,b=$("np2").value;
   if(a.length<8){$("passMsg").textContent="Новый пароль — не короче 8 символов.";return}
   if(a!==b){$("passMsg").textContent="Пароли не совпадают.";return}
   $("passSave").disabled=true;
   api("password",{old:o,next:a}).then(r=>{
-    if(r.ok&&r.token){TOKEN=r.token;lsSet(TOK,TOKEN);view(["grid","foot"]);toast("Пароль изменён. На других устройствах войдите заново");return}
+    if(r.ok&&r.token){TOKEN=r.token;lsSet(TOK,TOKEN);show("dash");toast("Пароль изменён","love");return}
     if(r.error==="auth"){needLogin("Войдите заново.");return}
     $("passMsg").textContent=r.error==="old"?"Текущий пароль неверный.":r.error==="weak"?"Новый пароль — не короче 8 символов.":"Не получилось сохранить.";
   }).catch(()=>{$("passMsg").textContent="Нет связи с сервером."}).finally(()=>{$("passSave").disabled=false})};
+$("q").oninput=render;
+const setFilter=f=>{FILTER=FILTER===f&&f!=="all"?"all":f;render()};
+$("stats").onclick=e=>{const b=e.target.closest("[data-f]");if(b)setFilter(b.dataset.f)};
+$("chips").onclick=e=>{const b=e.target.closest("[data-f]");if(b)setFilter(b.dataset.f)};
 $("grid").onsubmit=e=>{const f=e.target.closest("[data-create]");if(!f)return;e.preventDefault();setLogin(f.dataset.create,f.login.value.trim().toLowerCase(),f.querySelector("button"))};
 $("grid").onclick=e=>{
   const c=e.target.closest("[data-copy]");if(c){copy(credText(CRED[c.dataset.copy]),"Скопировано");return}
   const h=e.target.closest("[data-hide]");if(h){delete CRED[h.dataset.hide];render();return}
   const r=e.target.closest("[data-reset]");if(r){if(confirm(`Выдать новый временный пароль для «${r.dataset.login}»? Старый перестанет работать, ученика выкинет со всех устройств.`))setLogin(r.dataset.reset,r.dataset.login,r);return}
-  const x=e.target.closest("[data-remove]");if(x){if(!confirm(`Закрыть вход в кабинет для «${x.dataset.name}»? Данные ученика останутся, войти он не сможет, пока вы не создадите вход заново.`))return;
+  const x=e.target.closest("[data-remove]");if(x){if(!confirm(`Закрыть вход для «${x.dataset.name}»? Данные останутся, но войти ученик не сможет, пока вы не создадите вход заново.`))return;
     x.disabled=true;api("admin.removeLogin",{key:x.dataset.remove}).then(r=>{if(r.error==="auth"){needLogin("Войдите заново.");return}
       if(r.ok){const s=LIST.find(y=>y.key===x.dataset.remove);if(s){s.login=null;s.must=false}render();toast("Вход закрыт")}else{x.disabled=false;toast("Не получилось")}}).catch(()=>{x.disabled=false;toast("Нет связи с сервером")})}};
 load();
