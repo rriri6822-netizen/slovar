@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Админка · Nihao Mickey</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="/img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3f8,#1c0918);--pink:#ff5fa8;--soft:light-dark(#ffd9ea,#3a1433);
+--card:light-dark(#fff,#2a1026);--ink:light-dark(#2b0d25,#ffe9f4);--mute:light-dark(#8a5a7c,#c79bb9);--line:light-dark(#f6c3dc,#4d1d45);--ok:light-dark(#0f8a5f,#5fe0a8);--bad:light-dark(#c8264f,#ff7f9c);--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+header{background:var(--pink);color:#2b0d25;padding:clamp(18px,3.5vw,34px) max(5vw,16px)}
+.top{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;border-radius:14px}
+.brand img{width:64px;height:auto}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0;font-weight:800}
+h1 .zh{font-size:.75em;margin-left:.25em;opacity:.85}
+main{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.st{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start}
+.st h2{margin:0;font-size:24px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:0}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-variant-numeric:tabular-nums}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
+.acc{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.acc .lab{font-size:13px;color:var(--mute);font-weight:500}
+.acc form{display:flex;gap:8px;flex-wrap:wrap}
+.acc input{flex:1 1 140px}
+.cred{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;white-space:pre-wrap;user-select:all}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:12px;padding:9px 14px;min-height:42px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header .btn.alt{background:#2b0d25;color:#ffe9f4}
+input{font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.card{max-width:420px;margin:30px auto}
+.card label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.hint{color:var(--mute);font-size:14px}
+.err{color:var(--bad);font-weight:600}.err:empty{display:none}
+.msg{padding:50px 0;text-align:center;color:var(--mute);font-size:18px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;max-width:90vw;z-index:5}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <a class="brand" href="/admin/" aria-label="Админка — все ученики"><img src="/img/logo.webp" alt="" width="66" height="44"><h1>Мои ученики <span class="zh">学生们</span></h1></a>
+  <div class="row"><span id="count"></span><button class="btn alt" id="passBtn" hidden>Сменить пароль</button><button class="btn alt" id="out" hidden>Выйти</button></div>
+</div></header>
+<main>
+  <form id="login" class="st card" autocomplete="on" hidden>
+    <h2>Вход для учителя</h2>
+    <label>Логин<input id="lg" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+    <label>Пароль<input id="pw" name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit" id="lgBtn">Войти</button>
+    <div class="err" id="lgMsg" role="alert"></div>
+  </form>
+  <form id="pass" class="st card" hidden>
+    <h2>Сменить пароль</h2>
+    <input type="text" name="username" autocomplete="username" id="passUser" hidden>
+    <label>Текущий пароль<input id="op" type="password" autocomplete="current-password" required></label>
+    <label>Новый пароль<input id="np1" type="password" autocomplete="new-password" required></label>
+    <label>Ещё раз<input id="np2" type="password" autocomplete="new-password" required></label>
+    <div class="row"><button class="btn" type="submit" id="passSave">Сохранить</button><button class="btn ghost" type="button" id="passCancel">Отмена</button></div>
+    <div class="err" id="passMsg" role="alert"></div>
+  </form>
+  <div class="msg" id="msg" hidden>Загружаю…</div>
+  <div class="grid" id="grid" hidden></div>
+  <p class="hint" id="foot" style="margin-top:24px" hidden>Ученики входят на <b>nihaomickey.com/me</b> по логину и паролю. Временный пароль ученик меняет на свой при первом входе. «Новый пароль» выдаёт новый временный пароль и выкидывает ученика со всех устройств. Учеников, домашку, острова и «Осталось уроков» меняйте в Google-таблице «Кабинеты учеников», историю — на листе «Уроки», слова — в таблице словаря каждого ученика.</p>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+{
+const API="https://script.google.com/macros/s/AKfycby0VlIFWX8RGrJPOwrkZnwaATEuvcn04RWazptkG_SaBefE92KgxRVFk3z3_PPSacgs/exec";
+const TOK="nm-admin-token";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+let TOKEN=lsGet(TOK),LIST=[],CRED={};
+function api(a,data){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({a,token:TOKEN},data||{}))}).then(r=>{if(!r.ok)throw "net";return r.json()})}
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600)}
+const copy=(text,ok)=>navigator.clipboard?.writeText(text).then(()=>toast(ok),()=>toast("Выделите текст и скопируйте вручную"))??toast("Выделите текст и скопируйте вручную");
+const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("ru-RU",{day:"numeric",month:"short"}):(d||"")};
+const fmtNext=iso=>{const d=new Date(iso);return d.toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};
+function plural(n,a,b,c){const x=Math.abs(n)%100,y=x%10;return x>10&&x<20?c:y===1?a:y>=2&&y<=4?b:c}
+const suggest=key=>String(key).split("-")[0].toLowerCase().replace(/[^a-z0-9._-]/g,"");
+
+function view(v){for(const id of ["login","pass","msg","grid","foot"])$(id).hidden=true;for(const id of v)$(id).hidden=false;
+  const inside=v.includes("grid");$("out").hidden=!inside&&!v.includes("pass");$("passBtn").hidden=!inside;$("count").hidden=!inside}
+function needLogin(m){TOKEN=null;lsSet(TOK,null);view(["login"]);$("lgMsg").textContent=m||"";setTimeout(()=>$("lg").focus(),0)}
+
+function accHtml(s){
+  const c=CRED[s.key];
+  if(c)return `<div class="acc"><div class="lab">Вход создан — отправьте ученику (пароль показывается один раз):</div>
+    <div class="cred">${esc(credText(c))}</div>
+    <div class="row"><button class="btn" data-copy="${esc(s.key)}">Копировать</button><button class="btn ghost" data-hide="${esc(s.key)}">Готово</button></div></div>`;
+  if(!s.login)return `<div class="acc"><div class="lab">Входа в кабинет пока нет. Логин — латиницей:</div>
+    <form data-create="${esc(s.key)}"><input name="login" value="${esc(suggest(s.key))}" aria-label="Логин для ${esc(s.name)}" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9._\\-]{3,32}" required><button class="btn">Создать вход</button></form></div>`;
+  return `<div class="acc"><div class="lab">Вход: <b>${esc(s.login)}</b> ${s.must?'<span class="tag">ещё не сменил временный пароль</span>':''}</div>
+    <div class="row"><button class="btn alt" data-reset="${esc(s.key)}" data-login="${esc(s.login)}">Новый пароль</button><button class="btn ghost" data-remove="${esc(s.key)}" data-name="${esc(s.name)}">Закрыть вход</button></div></div>`;
+}
+const credText=c=>`Кабинет: nihaomickey.com/me\nЛогин: ${c.login}\nПароль: ${c.password}`;
+function render(){
+  const n=LIST.length;$("count").textContent=`${n} ${plural(n,"ученик","ученика","учеников")}`;
+  $("grid").innerHTML=LIST.map(s=>{const pct=s.words?Math.round(s.known/s.words*100):0;
+    return `<div class="st"><h2>${esc(s.name)}</h2>
+    <dl class="facts">
+    <dt>Следующий урок</dt><dd>${s.next?esc(fmtNext(s.next)):"нет в календаре"}</dd>
+    <dt>Последний урок</dt><dd>${s.last?esc(s.last.lesson)+(s.last.date?" · "+esc(fmtDate(s.last.date)):""):"—"}</dd>
+    <dt>Осталось оплачено</dt><dd>${s.left==null?"—":`<b style="color:${s.left<=1?"var(--pink)":"inherit"}">${s.left} ${plural(s.left,"урок","урока","уроков")}</b>`}</dd>
+    <dt>Слов</dt><dd>${s.words==null?"таблица недоступна":s.words}</dd>
+    <dt>Выучено</dt><dd>${s.known?`${s.known} (${pct}%)`:"пока нет"}</dd>
+    <dt>Домашка</dt><dd>${s.hwAll?`${s.hwOpen} открыто из ${s.hwAll}`:"нет"}</dd>
+    <dt>Игра</dt><dd>${s.islands>0?`островов: ${Math.min(5,s.islands)} из 5`:"закрыта"}</dd></dl>
+    ${s.known?`<div class="meter"><i style="width:${pct}%"></i></div>`:""}
+    <div class="row"><a class="btn alt" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener">Посмотреть кабинет</a></div>
+    ${accHtml(s)}</div>`}).join("");
+}
+function load(){
+  if(!TOKEN){needLogin();return}
+  view(["msg"]);$("msg").textContent="Загружаю…";
+  api("admin.list").then(d=>{
+    if(d.error==="auth"){needLogin("Войдите заново.");return}
+    if(d.error==="forbidden"){api("logout").catch(()=>{});needLogin("Это вход ученика. Админка только для учителя.");return}
+    if(!d.students)throw 0;
+    LIST=[...d.students].sort((a,b)=>(a.left??99)-(b.left??99));render();view(["grid","foot"]);
+  }).catch(()=>{$("msg").textContent="Не получилось загрузить. Проверьте интернет и обновите страницу."});
+}
+function setLogin(key,login,btn){
+  btn.disabled=true;
+  api("admin.setLogin",{key,login}).then(r=>{
+    if(r.error==="auth"){needLogin("Войдите заново.");return}
+    if(r.ok){CRED[key]={login:r.login,password:r.password};const s=LIST.find(x=>x.key===key);if(s){s.login=r.login;s.must=true}render();toast("Готово — скопируйте данные для ученика");return}
+    toast(r.error==="taken"?"Такой логин уже занят":r.error==="badlogin"?"Логин: 3–32 символа, латиница, цифры, точка, дефис":"Не получилось, попробуйте ещё раз");btn.disabled=false;
+  }).catch(()=>{toast("Нет связи с сервером");btn.disabled=false});
+}
+
+$("login").onsubmit=e=>{e.preventDefault();const l=$("lg").value.trim(),p=$("pw").value;if(!l||!p)return;
+  $("lgBtn").disabled=true;$("lgMsg").textContent="";
+  api("login",{login:l,password:p}).then(r=>{
+    if(r.token&&r.role==="teacher"){TOKEN=r.token;lsSet(TOK,TOKEN);$("passUser").value=l;$("pw").value="";load();return}
+    if(r.token){TOKEN=r.token;api("logout").catch(()=>{});TOKEN=null;$("lgMsg").textContent="Это вход ученика. Кабинет ученика — на nihaomickey.com/me";return}
+    $("lgMsg").textContent=r.error==="locked"?`Слишком много попыток. Попробуйте через ${r.minutes||15} минут.`:"Неверный логин или пароль.";
+  }).catch(()=>{$("lgMsg").textContent="Нет связи с сервером. Проверьте интернет."}).finally(()=>{$("lgBtn").disabled=false})};
+$("out").onclick=()=>{api("logout").catch(()=>{}).finally(()=>{TOKEN=null;lsSet(TOK,null);CRED={};needLogin()})};
+$("passBtn").onclick=()=>{$("passMsg").textContent="";$("pass").reset();view(["pass"]);$("op").focus()};
+$("passCancel").onclick=()=>view(["grid","foot"]);
+$("pass").onsubmit=e=>{e.preventDefault();const o=$("op").value,a=$("np1").value,b=$("np2").value;
+  if(a.length<8){$("passMsg").textContent="Новый пароль — не короче 8 символов.";return}
+  if(a!==b){$("passMsg").textContent="Пароли не совпадают.";return}
+  $("passSave").disabled=true;
+  api("password",{old:o,next:a}).then(r=>{
+    if(r.ok&&r.token){TOKEN=r.token;lsSet(TOK,TOKEN);view(["grid","foot"]);toast("Пароль изменён. На других устройствах войдите заново");return}
+    if(r.error==="auth"){needLogin("Войдите заново.");return}
+    $("passMsg").textContent=r.error==="old"?"Текущий пароль неверный.":r.error==="weak"?"Новый пароль — не короче 8 символов.":"Не получилось сохранить.";
+  }).catch(()=>{$("passMsg").textContent="Нет связи с сервером."}).finally(()=>{$("passSave").disabled=false})};
+$("grid").onsubmit=e=>{const f=e.target.closest("[data-create]");if(!f)return;e.preventDefault();setLogin(f.dataset.create,f.login.value.trim().toLowerCase(),f.querySelector("button"))};
+$("grid").onclick=e=>{
+  const c=e.target.closest("[data-copy]");if(c){copy(credText(CRED[c.dataset.copy]),"Скопировано");return}
+  const h=e.target.closest("[data-hide]");if(h){delete CRED[h.dataset.hide];render();return}
+  const r=e.target.closest("[data-reset]");if(r){if(confirm(`Выдать новый временный пароль для «${r.dataset.login}»? Старый перестанет работать, ученика выкинет со всех устройств.`))setLogin(r.dataset.reset,r.dataset.login,r);return}
+  const x=e.target.closest("[data-remove]");if(x){if(!confirm(`Закрыть вход в кабинет для «${x.dataset.name}»? Данные ученика останутся, войти он не сможет, пока вы не создадите вход заново.`))return;
+    x.disabled=true;api("admin.removeLogin",{key:x.dataset.remove}).then(r=>{if(r.error==="auth"){needLogin("Войдите заново.");return}
+      if(r.ok){const s=LIST.find(y=>y.key===x.dataset.remove);if(s){s.login=null;s.must=false}render();toast("Вход закрыт")}else{x.disabled=false;toast("Не получилось")}}).catch(()=>{x.disabled=false;toast("Нет связи с сервером")})}};
+load();
+}
+</script>
+</body>
+</html>

@@ -2,99 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/png" href="img/favicon.png?v=2">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Мои ученики · китайский</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff3f8,#1c0918);--pink:#ff5fa8;--soft:light-dark(#ffd9ea,#3a1433);
---card:light-dark(#fff,#2a1026);--ink:light-dark(#2b0d25,#ffe9f4);--mute:light-dark(#8a5a7c,#c79bb9);--line:light-dark(#f6c3dc,#4d1d45);--ok:light-dark(#0f8a5f,#5fe0a8);--sun:#ffd23f}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif}
-.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-header{background:var(--pink);color:#2b0d25;padding:clamp(22px,4vw,40px) max(5vw,16px)}
-.top{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;font-weight:800}
-h1 .zh{font-size:.8em;margin-left:.25em;opacity:.85}
-main{max-width:1100px;margin:0 auto;padding:24px max(5vw,16px) 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
-.st{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start}
-.st h2{margin:0;font-size:24px}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
-.facts dt{color:var(--mute)}.facts dd{margin:0;font-variant-numeric:tabular-nums}
-.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
-.link{font-size:13px;color:var(--mute);overflow-wrap:anywhere;user-select:all}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:12px;padding:9px 14px;min-height:42px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none}
-.btn.alt{background:var(--soft);color:var(--ink)}
-.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.hint{color:var(--mute);font-size:14px}
-.msg{padding:50px 0;text-align:center;color:var(--mute);font-size:18px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;max-width:90vw}
-[hidden]{display:none!important}
-</style>
-</head>
-<body>
-<header><div class="top"><h1>Мои ученики <span class="zh">学生们</span></h1><div class="row" style="align-items:center"><div id="count"></div><button class="btn alt" id="out" hidden>Выйти</button></div></div></header>
-<main>
-  <form id="login" class="st" style="max-width:420px;margin:30px auto" autocomplete="on">
-    <h2>Вход для учителя</h2>
-    <input type="text" name="username" value="teacher" autocomplete="username" hidden>
-    <input id="pass" type="password" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль" style="font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px">
-    <button class="btn" type="submit">Войти</button>
-    <div class="hint" id="loginMsg"></div>
-  </form>
-  <div class="msg" id="msg" hidden>Загружаю…</div>
-  <div class="grid" id="grid" hidden></div>
-  <p class="hint" id="foot" style="margin-top:24px" hidden>Учеников, домашку, острова и «Осталось уроков» меняйте в Google-таблице «Кабинеты учеников», историю — на листе «Уроки», слова — в таблице словаря каждого ученика. Следующий урок берётся из Google Календаря по имени ученика. Слово считается выученным, когда ученик 3 раза подряд отвечает на него правильно в тренировке.</p>
-</main>
-<div id="toast" hidden></div>
+<title>Админка переехала</title>
 <script>
-{
-const API="https://script.google.com/macros/s/AKfycby0VlIFWX8RGrJPOwrkZnwaATEuvcn04RWazptkG_SaBefE92KgxRVFk3z3_PPSacgs/exec";
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const base=location.origin+"/";
-function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2500)}
-const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("ru-RU",{day:"numeric",month:"short"}):(d||"")};
-const fmtNext=iso=>{const d=new Date(iso);return d.toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};
-function plural(n,a,b,c){const x=Math.abs(n)%100,y=x%10;return x>10&&x<20?c:y===1?a:y>=2&&y<=4?b:c}
-/* вход запоминается на этом устройстве (localStorage), чтобы из кабинета ученика можно было вернуться по логотипу или кнопке «Ученики».
-   nm-teacher — только флаг для показа этих кнопок в index.html; доступ к данным проверяет сервер по паролю */
-function forget(){try{localStorage.removeItem("tp");localStorage.removeItem("nm-teacher");sessionStorage.removeItem("tp")}catch(e){}}
-function load(pass){
-  $("login").hidden=true;$("msg").hidden=false;$("msg").textContent="Загружаю…";
-  fetch(API+"?t="+encodeURIComponent(pass)).then(r=>r.json()).then(d=>{
-    if(d.error==="pass"){forget();$("msg").hidden=true;$("login").hidden=false;$("loginMsg").textContent="Неверный пароль";return}
-    if(!d.students)throw 0;
-    try{localStorage.setItem("tp",pass);localStorage.setItem("nm-teacher","1");sessionStorage.removeItem("tp")}catch(e){}
-    const S=[...d.students].sort((a,b)=>(a.left??99)-(b.left??99)),n=S.length;
-    $("count").textContent=`${n} ${plural(n,"ученик","ученика","учеников")}`;
-    $("grid").innerHTML=S.map(s=>{const url=base+"#"+s.key,pct=s.words?Math.round(s.known/s.words*100):0;
-      return `<div class="st"><h2>${esc(s.name)}</h2>
-      <dl class="facts">
-      <dt>Следующий урок</dt><dd>${s.next?esc(fmtNext(s.next)):"нет в календаре"}</dd>
-      <dt>Последний урок</dt><dd>${s.last?esc(s.last.lesson)+(s.last.date?" · "+esc(fmtDate(s.last.date)):""):"—"}</dd>
-      <dt>Осталось оплачено</dt><dd>${s.left==null?"—":`<b style="color:${s.left<=1?"var(--pink)":"inherit"}">${s.left} ${plural(s.left,"урок","урока","уроков")}</b>`}</dd>
-      <dt>Слов</dt><dd>${s.words==null?"таблица недоступна":s.words}</dd>
-      <dt>Выучено</dt><dd>${s.known?`${s.known} (${pct}%)`:"пока нет"}</dd>
-      <dt>Домашка</dt><dd>${s.hwAll?`${s.hwOpen} открыто из ${s.hwAll}`:"нет"}</dd>
-      <dt>Игра</dt><dd>${s.islands>0?`островов: ${Math.min(5,s.islands)} из 5`:"закрыта"}</dd></dl>
-      ${s.known?`<div class="meter"><i style="width:${pct}%"></i></div>`:""}
-      <div class="link">${esc(url)}</div>
-      <div class="row"><button class="btn" data-copy="${esc(url)}">Копировать ссылку</button><a class="btn alt" href="${esc(url)}" target="_blank" rel="noopener">Открыть кабинет</a></div></div>`}).join("");
-    $("msg").hidden=true;$("grid").hidden=false;$("foot").hidden=false;$("out").hidden=false;
-  }).catch(()=>{$("msg").textContent="Не получилось загрузить. Проверьте интернет и обновите страницу."});
-}
-$("login").onsubmit=e=>{e.preventDefault();const p=$("pass").value.trim();if(p)load(p)};
-$("out").onclick=()=>{forget();location.reload()};
-$("grid").onclick=e=>{const b=e.target.closest("[data-copy]");if(b)navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast("Ссылка скопирована"),()=>toast("Выделите ссылку и скопируйте вручную"))};
-let saved=null;try{saved=localStorage.getItem("tp")||sessionStorage.getItem("tp")}catch(e){}
-if(saved)load(saved);else $("pass").focus();
-}
+/* старая страница учителя: стираем сохранённый старый пароль и уводим в новую админку */
+try{localStorage.removeItem("tp");localStorage.removeItem("nm-teacher");sessionStorage.removeItem("tp")}catch(e){}
+location.replace("/admin/");
 </script>
-</body>
+</head>
+<body><p><a href="/admin/">Админка переехала на /admin</a></p></body>
 </html>

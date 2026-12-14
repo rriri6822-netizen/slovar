@@ -96,7 +96,7 @@ const PRM=new URLSearchParams(location.search);
 const KEY=(PRM.get('k')||'').replace(/[^a-z0-9-]/gi,'');
 const MAX=Math.max(0,Math.min(5,parseInt(PRM.get('max')??'5',10)||0));
 const STORE='baozang'+(KEY?'-'+KEY:''),STORE_SND='baozangSnd'+(KEY?'-'+KEY:'');
-document.getElementById('backCab').href='./'+(KEY?'#'+KEY:'');
+document.getElementById('backCab').href='/me/';
 
 /* q: {t:'mc', ask, py?, ru?, o:[...], a:index, why} | {t:'b', ru, w:['汉|py',...], why} */
 const LV=[
