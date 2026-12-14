@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="/ui.css?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -50,7 +51,7 @@ input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{ou
 .w{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-content:start}
 .w.known{border-color:var(--ok)}
 .w .h{font-size:30px;line-height:1.2;font-weight:700}
-.w .p{color:var(--pink);font-weight:500;grid-column:1}
+.w .p{color:var(--acc);font-weight:600;grid-column:1}
 .w .r{grid-column:1/-1}
 .w .e{grid-column:1/-1;color:var(--mute);font-size:14px;margin-top:4px}
 .w .acts{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;gap:4px}
@@ -147,7 +148,8 @@ label.cbx input{width:20px;height:20px}
 .chip.done{border-color:var(--ok)}
 #wrinfo{text-align:center}
 /* ===== тренировка, игры ===== */
-#trbar{justify-content:center;margin:-4px 0 18px}
+#trbar{justify-content:flex-start;margin:-4px 0 14px}
+@media(min-width:720px){#trbar{justify-content:center}}
 #trbar .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pen{color:var(--bad);font-weight:700;margin-left:8px}
 .phline{min-height:70px;width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;border-bottom:3px dashed var(--line);padding:8px 0}
@@ -209,20 +211,18 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hcard .hint,.gamec .hint{margin:0}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
-/* вход */
-.auth{display:grid;place-items:center;min-height:62vh}
-.acard{width:min(100%,400px);background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:26px 22px;display:grid;gap:14px}
-.acard h1{font-size:24px}.acard .apair{width:110px;height:auto;justify-self:center}
-.acard label{display:grid;gap:6px;font-weight:700;font-size:14px}
-.acard input{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
-.amsg{color:var(--bad);font-weight:600;min-height:1.4em}.amsg:empty{display:none}
-.outbtn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .pv{background:var(--sun);color:#2b0d25;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
 .pv a{color:inherit;font-weight:800}
-@media(max-width:480px){.abin .topr{flex-wrap:nowrap;gap:6px}.abin .themebtn,.abin .outbtn{padding:6px 11px;min-height:38px;font-size:13px}.abin .ava{width:38px;height:38px}}
+/* ревью: заголовки разделов, лента режимов, компактная тренировка, карточка следующего урока */
+.sect{margin:0 0 12px}
+.chips.scrollrow{flex-wrap:nowrap;margin-bottom:14px}
+.nextc{display:flex;gap:14px;align-items:center}
+.nextc b{display:block;font-size:17px;line-height:1.3}
+.nextc .hint{margin:2px 0 0;font-size:14px}
+.nextc .low{color:var(--bad);font-weight:700}
 @media(max-width:400px){.logo img{width:60px}.bname b{font-size:15px}.abin{gap:8px}.topr{gap:8px;flex-wrap:nowrap}.hero .tilech{width:52px;height:52px;font-size:30px}.gtx{margin-right:112px}.greet .pair{width:110px}}
 .gamec .gplay{white-space:nowrap}
-@media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
+@media(max-width:600px){.opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opt{font-size:16px;padding:12px 10px;min-height:56px}.qcard{min-height:150px;margin-bottom:8px}.stage{gap:12px}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
 @media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
 /* ===== ДЕСКТОП (от 1024 px): боковое меню, широкая сетка, наведение, клавиатура ===== */
 .kbd{display:none}
@@ -267,7 +267,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 @media(min-width:1440px){.abin,main{max-width:1240px}}
 @media(hover:hover) and (pointer:fine){
-  #nav button,.chip,.opt,.btn,.ic,.hcard[data-go],button.hcard,.w,.themebtn{transition:background-color .15s,border-color .15s,transform .15s,box-shadow .15s}
+  #nav button,.chip,.opt,.btn,.ic,.hcard[data-go],button.hcard,.w,.avabtn,select.sel{transition:background-color .15s,border-color .15s,transform .15s,box-shadow .15s}
   #nav button:hover:not([aria-selected=true]){background:color-mix(in srgb,var(--soft) 60%,transparent);color:var(--ink)}
   .chip:hover:not([aria-pressed=true]),.opt:hover:not(:disabled){border-color:var(--pink)}
   .btn:hover{filter:brightness(1.08)}
@@ -302,12 +302,6 @@ html.min .game .btn{background:var(--pink);color:#0f1011}
 
 /* ===== переключатель темы, уроки ===== */
 .topr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.themes{position:relative}
-.themebtn{font:inherit;font-weight:700;font-size:14px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
-.themelist{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:6px;display:grid;gap:4px;min-width:220px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.themelist button{font:inherit;text-align:left;border:0;background:transparent;color:inherit;border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:10px}
-.themelist button:hover,.themelist button[aria-checked=true]{background:var(--soft)}
-.themelist i{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
 .les{display:grid;gap:12px}
 .lesi{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:8px}
 .lesi .lh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline}
@@ -345,7 +339,13 @@ html.ny main{position:relative;z-index:1}
 <div id="snow" aria-hidden="true"></div>
 <header class="appbar"><div class="abin">
   <a class="brand" id="brand" href="/me/" aria-label="Nihao Mickey — на главную"><span class="logo"><img src="/img/logo.webp" alt="" width="66" height="44"></span><span class="bname"><b>Nihao Mickey</b><span class="zh">你好，米奇</span></span></a>
-  <div class="topr"><div class="themes" id="themes" hidden><button class="themebtn" id="themeBtn" aria-haspopup="true" aria-expanded="false">Тема</button><div class="themelist" id="themeList" role="menu" hidden></div></div><button class="outbtn" id="out" hidden>Выйти</button><span class="ava" id="ava" aria-hidden="true" hidden></span></div>
+  <div class="topr"><div class="menuwrap" id="pmw" hidden>
+    <button class="avabtn" id="ava" aria-haspopup="menu" aria-expanded="false" aria-controls="pmenu" aria-label="Профиль: тема, пароль, выход"></button>
+    <div class="menu" id="pmenu" role="menu" hidden>
+      <div class="mhd"><b id="pmName"></b><span id="pmRole">Кабинет ученика</span></div>
+      <div class="msec">Тема</div><div id="themeList" role="group" aria-label="Тема"></div>
+      <hr id="pmSep"><button role="menuitem" id="pmPass">Сменить пароль</button><button role="menuitem" class="danger" id="out">Выйти</button>
+    </div></div></div>
 </div></header>
 <nav id="nav" aria-label="Меню" hidden>
   <div class="tabs" role="tablist" aria-label="Разделы">
@@ -362,30 +362,32 @@ html.ny main{position:relative;z-index:1}
     <form class="acard" id="loginF" autocomplete="on">
       <img class="apair" src="/img/pair.webp" alt="" width="128" height="115">
       <h1>Вход в кабинет</h1>
-      <label>Логин<input id="lg" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
-      <label>Пароль<input id="pw" name="password" type="password" autocomplete="current-password" required></label>
+      <label class="fld">Логин<input id="lg" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+      <label class="fld">Пароль<input id="pw" name="password" type="password" autocomplete="current-password" required></label>
       <button class="btn" type="submit" id="lgBtn">Войти</button>
-      <div class="amsg" id="lgMsg" role="alert"></div>
+      <p class="ferr" id="lgMsg" role="alert"></p>
       <p class="hint" style="margin:0">Логин и пароль даёт преподаватель.</p>
     </form>
     <form class="acard" id="chF" hidden>
       <h1>Придумайте свой пароль</h1>
       <p class="hint" style="margin:0">Не короче 8 символов. Временный пароль после этого перестанет работать.</p>
       <input type="text" name="username" id="chUser" autocomplete="username" hidden>
-      <label>Новый пароль<input id="np1" type="password" autocomplete="new-password" required></label>
-      <label>Ещё раз<input id="np2" type="password" autocomplete="new-password" required></label>
+      <label class="fld">Новый пароль<input id="np1" type="password" autocomplete="new-password" required></label>
+      <label class="fld">Ещё раз<input id="np2" type="password" autocomplete="new-password" required></label>
       <button class="btn" type="submit" id="chBtn">Сохранить и войти</button>
-      <div class="amsg" id="chMsg" role="alert"></div>
+      <p class="ferr" id="chMsg" role="alert"></p>
     </form>
   </section>
+  <div class="skel" id="skel" hidden aria-busy="true" aria-label="Загружаю кабинет"><div class="sk t"></div><div class="sk s"></div><div class="sk c2"></div><div class="skrow"><div class="sk c"></div><div class="sk c"></div></div></div>
   <div class="msg" id="msg" hidden>Загружаю кабинет…</div>
   <div id="app" hidden>
-  <div class="chips" id="trbar" hidden><button class="chip" data-sub="cards">Карточки</button><button class="chip" data-sub="quiz">Тест</button><button class="chip" data-sub="tones">Тоны</button><button class="chip" data-sub="pairs">⏱ Пары на время</button><button class="chip" data-sub="phr">🧩 Собери фразу</button></div>
+  <h2 class="sect" id="trTitle" hidden>Тренировка</h2>
+  <div class="chips scrollrow" id="trbar" hidden><button class="chip" data-sub="cards">Карточки</button><button class="chip" data-sub="quiz">Тест</button><button class="chip" data-sub="tones">Тоны</button><button class="chip" data-sub="pairs">⏱ Пары на время</button><button class="chip" data-sub="phr">🧩 Собери фразу</button></div>
   <section id="v-home"><div class="hm" id="homeTiles"></div><div class="hcard" style="margin-top:14px"><div class="row2"><span class="lab">Прогресс по урокам</span><i class="trail" style="margin:0;width:72px;height:36px"></i></div><div id="lessons"></div></div></section>
   <section id="v-list" hidden><div class="lh2"><h2>Словарь</h2><span class="count" id="count"></span></div><div class="chips" id="chips"></div><div class="bar"><input type="search" id="q" placeholder="Поиск: иероглиф, пиньинь или перевод" aria-label="Поиск"></div><div class="grid" id="grid"></div></section>
   <section id="v-cards" hidden><div class="stage">
-    <div class="row"><select id="side" aria-label="Что показывать сначала" style="flex:none"><option value="zh">Сначала иероглиф</option><option value="ru">Сначала перевод</option></select>
-    <select id="ctopic" aria-label="Урок" style="flex:none"></select>
+    <div class="row"><select class="sel" id="side" aria-label="Что показывать сначала" style="flex:none"><option value="zh">Сначала иероглиф</option><option value="ru">Сначала перевод</option></select>
+    <select class="sel" id="ctopic" aria-label="Урок" style="flex:none"></select>
     <label class="chip cbx"><input type="checkbox" id="onlyNew"> Только невыученные</label></div>
     <button class="flip" id="flip" aria-label="Перевернуть карточку"><div class="in"><div class="face front" id="ff"></div><div class="face backf" id="fb"></div></div></button>
     <div class="hint">Нажмите на карточку, чтобы перевернуть<span class="kbd">Пробел</span><span class="kbd">← →</span></div>
@@ -393,27 +395,27 @@ html.ny main{position:relative;z-index:1}
     <div class="row"><button class="btn alt" id="prev">← Назад</button><button class="btn alt" id="say">Слушать</button><button class="btn" id="next">Дальше →</button></div>
     <button class="btn alt" id="shuf">Перемешать</button></div></section>
   <section id="v-quiz" hidden><div class="stage">
-    <div class="row"><select id="qmode" aria-label="Тип вопроса" style="flex:none"><option value="zh">Иероглиф → перевод</option><option value="ru">Перевод → иероглиф</option><option value="py">Иероглиф → пиньинь</option></select>
-    <select id="qtopic" aria-label="Урок" style="flex:none"></select></div>
+    <div class="row"><select class="sel" id="qmode" aria-label="Тип вопроса" style="flex:none"><option value="zh">Иероглиф → перевод</option><option value="ru">Перевод → иероглиф</option><option value="py">Иероглиф → пиньинь</option></select>
+    <select class="sel" id="qtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="face front qcard" id="qq"></div><div class="opts" id="opts"></div><div class="score" id="score" aria-live="polite"></div>
     <div id="qafter" hidden style="display:grid;gap:10px;justify-items:center"><div class="row"><button class="btn alt" id="qsay">🔊 Ещё раз</button><button class="btn alt" id="qslow">🐢 Медленно</button></div><button class="btn" id="qnext">Следующий вопрос →</button></div></div></section>
   <section id="v-pairs" hidden><div class="stage">
-    <div class="row"><select id="pgtopic" aria-label="Урок" style="flex:none"></select></div>
+    <div class="row"><select class="sel" id="pgtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="row" style="align-items:baseline;gap:18px"><div class="prog" id="pgtime" style="font-size:28px;font-variant-numeric:tabular-nums">0.0 с</div><div class="hint" id="pgbest"></div></div>
     <div id="pgbox" style="width:min(100%,620px);display:grid;gap:14px;justify-items:center"></div></div></section>
   <section id="v-phr" hidden><div class="stage">
-    <div class="row"><select id="phtopic" aria-label="Урок" style="flex:none"></select></div>
+    <div class="row"><select class="sel" id="phtopic" aria-label="Урок" style="flex:none"></select></div>
     <div id="phbox" style="width:min(100%,620px);display:grid;gap:14px;justify-items:center"></div></div></section>
   <section id="v-tones" hidden><div class="stage">
-    <div class="row"><select id="tmode" aria-label="Режим" style="flex:none"><option value="pick">Услышь и выбери</option><option value="set">Расставь тоны</option></select>
-    <select id="ttopic" aria-label="Урок" style="flex:none"></select></div>
+    <div class="row"><select class="sel" id="tmode" aria-label="Режим" style="flex:none"><option value="pick">Услышь и выбери</option><option value="set">Расставь тоны</option></select>
+    <select class="sel" id="ttopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="face front qcard" id="tq"></div>
     <div id="tans" style="display:contents"></div>
     <div class="score" id="tscore"></div>
     <div class="row"><button class="btn alt" id="tsay">🔊 Ещё раз</button><button class="btn alt" id="tslow">🐢 Медленно</button><button class="btn" id="tnext" hidden>Дальше →</button></div>
     <div class="hint" id="thint"></div></div></section>
-  <section id="v-wr" hidden><div class="stage">
-    <div class="row"><select id="wrtopic" aria-label="Урок" style="flex:none"></select></div>
+  <section id="v-wr" hidden><h2 class="sect">Прописи</h2><div class="stage">
+    <div class="row"><select class="sel" id="wrtopic" aria-label="Урок" style="flex:none"></select></div>
     <div class="chips" id="wrchars"></div>
     <div class="wrbox"><svg class="grid" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50H100M50 0V100M0 0L100 100M100 0L0 100" stroke="var(--line)" stroke-width=".6" stroke-dasharray="3 2" fill="none"/></svg><div id="wrw"></div></div>
     <div id="wrinfo" class="hint"></div>
@@ -431,6 +433,16 @@ html.ny main{position:relative;z-index:1}
   </div>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog class="dlg" id="pwDlg" aria-labelledby="pwT"><form class="box" id="pwF">
+  <img class="pic" src="/img/love.webp" alt="" width="72" height="60"><h2 id="pwT">Сменить пароль</h2>
+  <p>Не короче 8 символов. На других устройствах после этого нужно будет войти заново.</p>
+  <input type="text" name="username" autocomplete="username" id="pwUser" hidden>
+  <label class="fld">Текущий пароль<input id="pwOld" type="password" autocomplete="current-password" required></label>
+  <label class="fld">Новый пароль<input id="pwN1" type="password" autocomplete="new-password" required></label>
+  <label class="fld">Ещё раз<input id="pwN2" type="password" autocomplete="new-password" required></label>
+  <p class="ferr" id="pwMsg" role="alert"></p>
+  <div class="acts"><button class="btn alt" type="button" id="pwCancel">Отмена</button><button class="btn" type="submit" id="pwSave">Сохранить</button></div>
+</form></dialog>
 <script defer src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js" onload="window.dispatchEvent(new Event('hwready'))"></script>
 
 <script defer src="/audio.js"></script>
@@ -449,7 +461,7 @@ const speakIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const tickIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
 const buddy=(who,t,cls)=>`<div class="buddy${cls?" "+cls:""}"><img src="/img/${who}.webp" alt="${who==="love"?"Лав":"Долли"}" width="46" height="38"><span>${t}</span></div>`;
 function toast(m,who){const t=$("toast");t.innerHTML=(who?`<img src="/img/${who}.webp" alt="">`:"")+`<span>${esc(m)}</span>`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3000)}
-function fail(m){$("msg").textContent=m;$("msg").hidden=false;$("app").hidden=true;$("nav").hidden=true}
+function fail(m){$("skel").hidden=true;$("msg").textContent=m;$("msg").hidden=false;$("app").hidden=true;$("nav").hidden=true}
 /* логотип ведёт на «Сегодня» */
 $("brand").onclick=e=>{if(!ST)return;e.preventDefault();showTab("home")};
 
@@ -500,11 +512,25 @@ function toggleKnown(h,force){const on=force??!known.has(h);on?known.add(h):know
 const LST="zh-theme-"+key;
 function themeFromStyle(st){st=String(st||"").toLowerCase();return /т[её]мн|минимал|min/.test(st)?"min":/светл|light/.test(st)?"light":/китай|cn/.test(st)?"cn":/нов|ny/.test(st)?"ny":"pink"}
 function applyTheme(t){const h=document.documentElement;for(const [k] of THEMES)h.classList.remove(k);if(t&&t!=="pink")h.classList.add(t);
-  $("themeList").innerHTML=THEMES.map(([k,n,c])=>`<button role="menuitemradio" aria-checked="${k===t}" data-theme="${k}"><i style="background:${c}"></i>${n}</button>`).join("")}
+  $("themeList").innerHTML=THEMES.map(([k,n,c])=>`<button role="menuitemradio" aria-checked="${k===t}" data-theme="${k}"><i class="sw" style="background:${c}"></i>${n}</button>`).join("")}
 function pickTheme(t){try{localStorage.setItem(LST,t)}catch(e){}applyTheme(t);if(tab==="wr")wrMake()}
-$("themeBtn").onclick=e=>{e.stopPropagation();const L=$("themeList"),open=L.hidden;L.hidden=!open;$("themeBtn").setAttribute("aria-expanded",open)};
-$("themeList").onclick=e=>{const b=e.target.closest("[data-theme]");if(b){pickTheme(b.dataset.theme);$("themeList").hidden=true;$("themeBtn").setAttribute("aria-expanded",false)}};
-document.addEventListener("click",e=>{if(!e.target.closest("#themes")){$("themeList").hidden=true;$("themeBtn").setAttribute("aria-expanded",false)}});
+/* ===== меню профиля: тема, смена пароля, выход ===== */
+function pmOpen(open){$("pmenu").hidden=!open;$("ava").setAttribute("aria-expanded",open)}
+$("ava").onclick=e=>{e.stopPropagation();pmOpen($("pmenu").hidden)};
+$("themeList").onclick=e=>{const b=e.target.closest("[data-theme]");if(b)pickTheme(b.dataset.theme)};
+document.addEventListener("click",e=>{if(!e.target.closest("#pmw"))pmOpen(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pmenu").hidden){pmOpen(false);$("ava").focus()}});
+$("pmPass").onclick=()=>{pmOpen(false);$("pwF").reset();$("pwMsg").textContent="";$("pwDlg").showModal();$("pwOld").focus()};
+$("pwCancel").onclick=()=>$("pwDlg").close();
+$("pwF").onsubmit=e=>{e.preventDefault();const o=$("pwOld").value,a=$("pwN1").value,b=$("pwN2").value;
+  if(a.length<8){$("pwMsg").textContent="Новый пароль — не короче 8 символов.";return}
+  if(a!==b){$("pwMsg").textContent="Пароли не совпадают.";return}
+  $("pwSave").disabled=true;
+  api("password",{old:o,next:a}).then(r=>{
+    if(r.ok&&r.token){TOKEN=r.token;lsSet(TOK,TOKEN);$("pwDlg").close();toast("Пароль изменён","love");return}
+    if(r.error==="auth"){$("pwDlg").close();needLogin();return}
+    $("pwMsg").textContent=r.error==="old"?"Текущий пароль неверный.":r.error==="weak"?"Новый пароль — не короче 8 символов.":"Не получилось сохранить.";
+  }).catch(()=>{$("pwMsg").textContent="Нет связи с сервером."}).finally(()=>{$("pwSave").disabled=false})};
 
 /* ===== даты ===== */
 const firstName=n=>String(n||"").trim().split(/\s+/)[0]||"";
@@ -571,8 +597,8 @@ function home(){
       <div class="gtx"><h1><span class="nw">你好,</span> ${esc(firstName(ST.name))}!</h1>
       <p>${!W.length?`Добро пожаловать в кабинет!`:left?`Сегодня по плану 5 минут тренировки`:`Все слова выучены — Лав и Долли гордятся тобой!`}</p></div>
       <div class="pills">${st?`<span class="pill" style="color:var(--acc)">${ICO.fire}<span style="color:var(--ink)">${st} ${daysWord(st)} подряд</span></span>`:""}
-        ${NEXT?`<span class="pill">${ICO.cal}Урок: ${esc(fmtNextShort(NEXT))}</span>`:""}
-        ${ST.left!=null?`<span class="pill">Оплачено: ${ST.left} ${lessonsWord(ST.left)}</span>`:""}</div></div>
+</div></div>
+    ${NEXT||ST.left!=null?`<div class="hcard nextc"><div class="ic48 zh">课</div><div><span class="lab">Следующий урок</span><b>${NEXT?esc(fmtNextShort(NEXT)):"пока не назначен"}</b>${ST.left!=null?`<p class="hint${ST.left<=1?" low":""}">Оплачено ещё ${ST.left} ${lessonsWord(ST.left)}</p>`:""}</div></div>`:""}
     ${!W.length?`<div class="hcard">${buddy("dolly","Словарь пока пуст — слова появятся после первого урока","big")}</div>`:!left?`<div class="hcard">${buddy("love",`Все ${W.length} ${wordsWord(W.length)} выучены! Лав тобой гордится. Можно повторить в тренировке`,"big")}</div>`:""}
     ${W.length&&left?`<div class="hero"><div class="ht"><div><h2>Пора потренироваться</h2><p>${left?`${left} ${wordsWord(left)} ещё не выучено`:`Все ${W.length} ${wordsWord(W.length)} выучены`}${topic?" · "+esc(topic):""}</p></div><div class="tilech zh">${esc(tileCh)}</div></div>
       <div class="hb"><button class="go" data-go="quiz">${ICO.play}Начать · 5 мин</button><button class="go2" data-go="tones">Тоны</button></div></div>`:""}
@@ -895,7 +921,7 @@ function showTab(t){if(t==="tr")t=trLast;if(TRS.includes(t))trLast=t;tab=t;
   for(const b of $("nav").querySelectorAll("[data-tab]"))b.setAttribute("aria-selected",b.dataset.tab===navT);
   for(const v of ["home","list","cards","quiz","tones","pairs","phr","wr","les","hw","game"])$("v-"+v).hidden=!(v===t||(v==="hw"&&t==="les")||(v==="les"&&t==="hw"));if(t==="wr")wrMake();
   window.scrollTo(0,0);
-  $("trbar").hidden=!TRS.includes(t);for(const b of $("trbar").children)b.setAttribute("aria-pressed",b.dataset.sub===t);
+  $("trbar").hidden=!TRS.includes(t);$("trTitle").hidden=$("trbar").hidden;for(const b of $("trbar").children)b.setAttribute("aria-pressed",b.dataset.sub===t);{const on=$("trbar").querySelector('[aria-pressed="true"]'),R=$("trbar");if(on&&!R.hidden){const l=on.offsetLeft-R.offsetLeft;if(l<R.scrollLeft||l+on.offsetWidth>R.scrollLeft+R.clientWidth)R.scrollLeft=Math.max(0,l-16)}}
   const h=t==="home"?"":"#"+t;if(location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h)}
 function setTopic(t){topic=t;renderAll();buildDeck();quiz();tq();wrList();pgNew();phNew()}
 
@@ -929,7 +955,7 @@ document.addEventListener("keydown",e=>{if(tab!=="cards"||e.target.matches("inpu
 
 /* ===== вход и старт ===== */
 try{const t=localStorage.getItem(LST);if(t)applyTheme(t)}catch(e){}
-function showAuth(form){for(const id of ["msg","app","nav","out","ava","themes"])$(id).hidden=true;$("auth").hidden=false;
+function showAuth(form){for(const id of ["msg","skel","app","nav","pmw"])$(id).hidden=true;$("auth").hidden=false;
   $("loginF").hidden=form!=="login";$("chF").hidden=form!=="change";document.title="Nihao Mickey · вход";
   setTimeout(()=>$(form==="login"?"lg":"np1").focus(),0)}
 function dropSession(){TOKEN=null;lsSet(TOK,null);if(!AS)lsSet("nm-key",null)}
@@ -959,7 +985,7 @@ $("out").onclick=()=>{api("logout").catch(()=>{}).finally(()=>{dropSession();loc
 
 function start(){
   if(!TOKEN){needLogin();return}
-  $("auth").hidden=true;$("msg").textContent="Загружаю кабинет…";$("msg").hidden=false;
+  $("auth").hidden=true;$("msg").hidden=true;$("skel").hidden=false;
   api("me",AS?{as:AS}:{}).then(d=>{
     if(d.error==="auth"||d.error==="forbidden"){needLogin();return}
     if(d.error)throw d.error;
@@ -967,15 +993,16 @@ function start(){
     if(!AS&&d.key!==key){lsSet("nm-key",d.key);location.reload();return}
     const s=d.student;
     ST={name:s.name||"",islands:s.islands||0,note:s.note||"",left:s.left,weak:s.weak||""};
-    applyTheme(lsGet(LST)||themeFromStyle(s.style));$("themes").hidden=false;
-    $("ava").textContent=(ST.name||"?").trim().charAt(0).toUpperCase();$("ava").hidden=false;
-    $("out").hidden=!!AS;$("pv").hidden=!AS;
+    applyTheme(lsGet(LST)||themeFromStyle(s.style));
+    $("ava").textContent=(ST.name||"?").trim().charAt(0).toUpperCase();$("pmName").textContent=ST.name;$("pmw").hidden=false;
+    for(const id of ["pmSep","pmPass","out"])$(id).hidden=!!AS;if(AS)$("pmRole").textContent="Просмотр учителем";
+    $("pv").hidden=!AS;
     document.title=`Nihao Mickey · ${ST.name}`;
     W=d.words||[];fillTopics();HW=d.hw||[];LES=d.lessons||[];NEXT=d.next||null;
     if(d.stats&&typeof d.stats==="object"){for(const [h,v] of Object.entries(d.stats))if(!stats[h]||(v.n||0)>(stats[h].n||0))stats[h]=v;try{localStorage.setItem(LSS,JSON.stringify(stats))}catch(e){}}
     for(const h of d.known||[])known.add(h);
     try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
-    $("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;
+    $("skel").hidden=true;$("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;
     hw();renderAll();les();game();buildDeck();quiz();tq();wrList();pgNew();phNew();
     const sub=location.hash.slice(1);showTab(["list","cards","tr","quiz","tones","pairs","phr","wr","les","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
     if(!AS&&known.size>(d.known||[]).length)saveKnown();

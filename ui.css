@@ -1,0 +1,64 @@
+/* Nihao Mickey — общие стили кабинета ученика (/me) и админки (/admin).
+   Токены (цвета, радиусы) и общие компоненты: форма входа, меню профиля, диалоги, выпадающие списки,
+   лента прокрутки, заглушки загрузки. Стили конкретной страницы — в её index.html.
+   Темы кабинета (минимал, светлая, китайская, новогодняя) переопределяют токены классом на <html>. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff5f8,#1c0918);--pink:#ff5fa8;--soft:light-dark(#ffe1ec,#3a1433);--card:light-dark(#ffffff,#2a1026);
+  --ink:light-dark(#2b0d25,#ffe9f4);--mute:light-dark(#8a5a7c,#c79bb9);--line:light-dark(#f6c3dc,#4d1d45);
+  --sun:#ffe58a;--ok:light-dark(#0f7a55,#5fe0a8);--bad:light-dark(#c8264f,#ff7f9c);
+  --hero:#2b0d25;--heroink:#ffe9f4;--heromute:#e7b8d2;--acc:light-dark(#c2185b,#ff8fc4);--bar:light-dark(#ffffff,#2a1026);
+  --r:22px;--side:248px;--shadow:0 14px 40px -18px rgba(43,13,37,.45)}
+
+/* ===== аватарка-кнопка и меню профиля ===== */
+.menuwrap{position:relative;flex:none}
+.avabtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--pink);background:var(--hero);color:var(--heroink);display:grid;place-items:center;font:800 16px/1 Manrope,system-ui,sans-serif;cursor:pointer;padding:0}
+.avabtn[aria-expanded=true]{box-shadow:0 0 0 4px color-mix(in srgb,var(--pink) 30%,transparent)}
+.menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:240px;max-width:calc(100vw - 24px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:8px;display:grid;gap:2px;box-shadow:var(--shadow)}
+.menu .mhd{padding:8px 12px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.menu .mhd b{display:block;font-size:15px}
+.menu .mhd span{font-size:13px;color:var(--mute)}
+.menu .msec{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:8px 12px 4px}
+.menu button,.menu a{font:inherit;font-size:15px;font-weight:600;text-align:left;border:0;background:transparent;color:inherit;border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:10px;text-decoration:none;width:100%}
+.menu button:hover,.menu a:hover,.menu [aria-checked=true]{background:var(--soft)}
+.menu .sw{width:20px;height:20px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.menu .danger{color:var(--bad)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.menu.left{right:auto;left:0}
+
+/* ===== диалоги в стиле сайта ===== */
+dialog.dlg{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(440px,calc(100vw - 24px));width:100%}
+dialog.dlg::backdrop{background:rgba(28,9,24,.55);backdrop-filter:blur(2px)}
+.dlg .box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 22px;display:grid;gap:14px;box-shadow:var(--shadow)}
+.dlg h2{margin:0;font-family:Unbounded,Manrope,sans-serif;font-weight:600;font-size:20px;line-height:1.25}
+.dlg p{margin:0;color:var(--mute)}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+.dlg .pic{width:72px;height:auto}
+
+/* ===== форма входа и поля ===== */
+.auth{display:grid;place-items:center;min-height:62vh}
+.acard{width:min(100%,420px);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;display:grid;gap:14px;box-shadow:var(--shadow)}
+.acard .pair,.acard .apair{width:116px;height:auto;justify-self:center}
+.acard h1{font-size:24px}
+.fld{display:grid;gap:6px;font-weight:700;font-size:14px}
+.fld input{font:inherit;font-size:16px;font-weight:500;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.fld input:focus{border-color:var(--pink);outline:none}
+.ferr{color:var(--bad);font-weight:700;margin:0}.ferr:empty{display:none}
+
+/* ===== выпадающий список в фирменном стиле (сам список — системный, он удобнее на телефоне) ===== */
+select.sel{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23c2185b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/16px;border:1px solid var(--line);border-radius:999px;padding:8px 38px 8px 14px;min-height:40px;max-width:100%;cursor:pointer;flex:none}
+select.sel:hover{border-color:var(--pink)}
+
+/* ===== горизонтальная лента (режимы, фильтры) ===== */
+.scrollrow{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 2px 4px;margin:0 -2px}
+.scrollrow::-webkit-scrollbar{display:none}
+.scrollrow>*{flex:none}
+
+/* ===== заглушки при загрузке ===== */
+.skel{display:grid;gap:14px}
+.sk{border-radius:var(--r);background:linear-gradient(100deg,var(--soft) 30%,color-mix(in srgb,var(--soft) 45%,var(--card)) 50%,var(--soft) 70%) 0 0/300% 100%;animation:skel 1.3s ease-in-out infinite}
+.sk.t{height:34px;width:min(60%,320px);border-radius:12px}
+.sk.s{height:18px;width:min(45%,240px);border-radius:10px}
+.sk.c{height:150px}.sk.c2{height:220px}
+.skrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+@keyframes skel{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
