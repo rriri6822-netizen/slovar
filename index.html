@@ -380,11 +380,11 @@ try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthe
 function say(w,slow){
   if(!w)return;const text=String(w.h).replace(/…/g,"").trim();
   try{if(cur)cur.pause();speechSynthesis.cancel()}catch(e){}
-  if(AUD[w.h]){cur=new Audio(AUD[w.h]);if(slow){cur.preservesPitch=true;cur.playbackRate=.6}cur.play().catch(()=>tts(text,slow));return}
+  if(AUD[w.h]){cur=new Audio(AUD[w.h]);cur.preservesPitch=cur.webkitPreservesPitch=true;cur.defaultPlaybackRate=cur.playbackRate=slow?.55:.8;cur.play().catch(()=>tts(text,slow));return}
   tts(text,slow);
 }
 function tts(text,slow){
-  try{if(!("speechSynthesis" in window))throw 0;const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=slow?.5:.8;
+  try{if(!("speechSynthesis" in window))throw 0;const u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=slow?.45:.65;
     const v=speechSynthesis.getVoices().find(v=>/^zh([-_](CN|Hans))?/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
   catch(e){toast("Для этого слова пока нет озвучки")}
 }

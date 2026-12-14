@@ -162,7 +162,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._h);e._h=setTimeout(()=>e.style.display='none',5000)};
 function say(t){try{const vs=speechSynthesis.getVoices(),v=vs.find(v=>/^zh|cmn/i.test(v.lang));
  if(vs.length&&!v){toast('Нет китайского голоса на устройстве — откройте в Chrome или добавьте китайский голос в настройках речи.');return}
- const u=new SpeechSynthesisUtterance(t.replace(/_+/g,''));u.lang='zh-CN';u.rate=.8;if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+ const u=new SpeechSynthesisUtterance(t.replace(/_+/g,''));u.lang='zh-CN';u.rate=.65;if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 try{speechSynthesis.getVoices()}catch(e){}
 
 /* ---- Sound: everything synthesized with Web Audio ---- */
