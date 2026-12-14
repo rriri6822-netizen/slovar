@@ -22,8 +22,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,syste
 .appbar{position:relative;z-index:5}
 .abin{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:54px;height:54px;border-radius:17px;background:var(--logo);display:flex;align-items:flex-end;justify-content:center;flex:none;position:relative}
-.logo img{width:66px;height:auto;display:block;margin-bottom:2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{width:72px;height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
 .bname{display:flex;flex-direction:column;line-height:1.2}
 .bname b{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.01em}
 .bname .zh{font-size:13px;color:var(--mute)}
@@ -208,7 +208,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hcard .hint,.gamec .hint{margin:0}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
-@media(max-width:400px){.logo{width:46px;height:46px;border-radius:15px}.logo img{width:56px}.bname b{font-size:15px}.abin{gap:8px}.topr{gap:8px;flex-wrap:nowrap}.hero .tilech{width:52px;height:52px;font-size:30px}.gtx{margin-right:112px}.greet .pair{width:110px}}
+@media(max-width:400px){.logo img{width:60px}.bname b{font-size:15px}.abin{gap:8px}.topr{gap:8px;flex-wrap:nowrap}.hero .tilech{width:52px;height:52px;font-size:30px}.gtx{margin-right:112px}.greet .pair{width:110px}}
 .gamec .gplay{white-space:nowrap}
 @media(max-width:600px){.opts{grid-template-columns:1fr}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
 @media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
