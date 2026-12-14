@@ -418,7 +418,20 @@ const fmtNext=iso=>{const d=new Date(iso);return d.toLocaleDateString("ru-RU",{w
 const lessonsWord=n=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?"уроков":b===1?"урок":b>=2&&b<=4?"урока":"уроков"};
 
 /* ===== отрисовка ===== */
-const topics=()=>[...new Set(W.map(w=>w.t).filter(Boolean))];
+const lnum=t=>{const m=String(t).match(/\d+/);return m?+m[0]:1e9};
+const topics=()=>[...new Set(W.map(w=>w.t).filter(Boolean))].sort((a,b)=>lnum(a)-lnum(b)||a.localeCompare(b,"ru"));
+/* запасной вариант: если в словаре ученика у слова не заполнена «Тема», урок берётся из общей программы (Discover China 1) */
+const LESSON_OF=(()=>{const L={1:"你好吗？ 老师好！ 谢谢！ 再见！ 对不起。 没关系！ 不客气。 一 二 三 四 五 六 七 八 九 十 你好 好",
+2:"名字 请 认识 高兴 姓 叫 呢 同学 什么 请问 你叫什么名字？ 我叫…… 你呢？ 我姓…… 我是学生。 学生 认识你很高兴！ 我 很 小姐 你 问 早上好 晚上好 好久不见",
+3:"是 不 的 吗 他 她 中文 你们 大家 先生 女士",
+4:"你是哪国人？ 你是哪里人？ 哪 哪里 国 人 住 在 也 知道 我不知道。 朋友 他们 中国 英国 美国 法国 德国 日本 韩国 加拿大 澳大利亚 新西兰 墨西哥 印度 新加坡 泰国 埃及 肯尼亚 南非 北京 伦敦 悉尼 墨尔本",
+5:"爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 爷爷 奶奶 外公 外婆 你家 做 这 工作 记者 医生 医院 护士 经理 老师 都 几",
+6:"有 没有 口 本 杯 书 咖啡 谁 真的 啊 和",
+7:"生日 今天 厨房 怎么样 那里 中餐 好吃 星期天 星期 没问题 月 号 日 星期一 星期几 去 我们",
+8:"要 不要 吃 吃饭 喝 水 茶 米饭 面条 面包 鸡肉 牛肉 牛奶 喜欢"};
+  const m={};for(const [k,v] of Object.entries(L))for(const w of v.split(" "))m[w]="Урок "+k;return m})();
+function fillTopics(){if(!W.some(w=>!w.t))return;for(const w of W)if(!w.t)w.t=LESSON_OF[w.h]||LESSON_OF[String(w.h).replace(/[！？。!?.…]+$/,"")]||"";
+  if(W.some(w=>w.t)&&W.some(w=>!w.t))for(const w of W)if(!w.t)w.t="Новые слова"}
 const pool=()=>W.filter(w=>!topic||w.t===topic);
 function renderAll(){
   const k=W.filter(w=>known.has(w.h)).length;
@@ -824,7 +837,7 @@ else fetch(API+"?k="+encodeURIComponent(key)).then(r=>r.json()).then(d=>{
   applyTheme(saved||themeFromStyle(s.style));$("themes").hidden=false;
   $("ava").textContent=(ST.name||"?").trim().charAt(0).toUpperCase();document.title=`Nihao Mickey · ${ST.name}`;
   
-  W=d.words||[];HW=d.hw||[];LES=d.lessons||[];NEXT=d.next||null;
+  W=d.words||[];fillTopics();HW=d.hw||[];LES=d.lessons||[];NEXT=d.next||null;
   if(d.stats&&typeof d.stats==="object"){for(const [h,v] of Object.entries(d.stats))if(!stats[h]||(v.n||0)>(stats[h].n||0))stats[h]=v;try{localStorage.setItem(LSS,JSON.stringify(stats))}catch(e){}}
   const before=known.size;for(const h of d.known||[])known.add(h);
   try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
