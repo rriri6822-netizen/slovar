@@ -332,17 +332,17 @@ html.ny #snow{display:block;background-image:radial-gradient(2px 2px at 20px 30p
 html.ny main{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){html.ny #snow{animation:none}}
 /* ===== шапка «Сегодня»: одна компактная карточка — приветствие, урок, оплата и собаки внутри ===== */
-.hm>.greet{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 0;overflow:hidden;min-height:0}
-.hm>.greet .gtx{margin:0;min-height:0;padding-bottom:18px;flex:1}
+.hm>.greet{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;overflow:hidden;min-height:0}
+.hm>.greet .gtx{margin:0;min-height:0;padding:0;flex:1}
 .hm>.greet .gtx h1{font-size:clamp(24px,6.4vw,30px)}
 .hm>.greet .gtx p{margin:4px 0 0;font-size:15px}
-.hm>.greet .pair{position:static;flex:none;width:104px;height:auto;margin:0 -4px -6px 0;align-self:flex-end}
+.hm>.greet .pair{position:static;flex:none;width:104px;height:auto;margin:0;align-self:center}
 .gmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .gm{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:700;color:var(--ink)}
 .gm .zh{color:var(--acc);font-size:14px}.gm svg{width:14px;height:14px;color:var(--acc)}
 .gm.low{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 html.min .gm{border-radius:4px}
-@media(min-width:1024px){.hm>.greet{padding:24px 28px 0}.hm>.greet .pair{width:150px}.hm>.greet .gtx{padding-bottom:24px}.hm>.greet .gtx h1{font-size:34px}}
+@media(min-width:1024px){.hm>.greet{padding:22px 28px}.hm>.greet .pair{width:132px}.hm>.greet .gtx h1{font-size:34px}}
 .pv{margin-bottom:16px}
 /* десктоп: аватарка с меню — внизу бокового меню, верхняя пустая строка исчезает */
 @media(min-width:1024px){
@@ -452,7 +452,7 @@ html.min .gm{border-radius:4px}
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <dialog class="dlg" id="pwDlg" aria-labelledby="pwT"><form class="box" id="pwF">
-  <img class="pic" src="/img/love.webp" alt="" width="72" height="60"><h2 id="pwT">Сменить пароль</h2>
+  <img class="pic" src="/img/love.webp?v=2" alt="" width="72" height="60"><h2 id="pwT">Сменить пароль</h2>
   <p>Не короче 8 символов. На других устройствах после этого нужно будет войти заново.</p>
   <input type="text" name="username" autocomplete="username" id="pwUser" hidden>
   <label class="fld">Текущий пароль<input id="pwOld" type="password" autocomplete="current-password" required></label>
@@ -477,8 +477,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const plain=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-zа-яё0-9一-鿿]/g,"");
 const speakIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 const tickIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
-const buddy=(who,t,cls)=>`<div class="buddy${cls?" "+cls:""}"><img src="/img/${who}.webp" alt="${who==="love"?"Лав":"Долли"}" width="46" height="38"><span>${t}</span></div>`;
-function toast(m,who){const t=$("toast");t.innerHTML=(who?`<img src="/img/${who}.webp" alt="">`:"")+`<span>${esc(m)}</span>`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3000)}
+const buddy=(who,t,cls)=>`<div class="buddy${cls?" "+cls:""}"><img src="/img/${who}.webp?v=2" alt="${who==="love"?"Лав":"Долли"}" width="46" height="38"><span>${t}</span></div>`;
+function toast(m,who){const t=$("toast");t.innerHTML=(who?`<img src="/img/${who}.webp?v=2" alt="">`:"")+`<span>${esc(m)}</span>`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3000)}
 function fail(m){$("skel").hidden=true;$("msg").textContent=m;$("msg").hidden=false;$("app").hidden=true;$("nav").hidden=true}
 /* логотип ведёт на «Сегодня» */
 $("brand").onclick=e=>{if(!ST)return;e.preventDefault();showTab("home")};
@@ -623,7 +623,7 @@ function home(){
     ${nextHw?`<div class="hcard"><div class="row2"><span class="lab">Домашка</span>${nextHw.due?`<span class="badge due">${esc(nextHw.due)}</span>`:`<span class="badge ${badgeCls(nextHw.status)}">${esc(nextHw.status||"Задано")}</span>`}</div>
       <div class="hwrow"><div class="ic48 zh">课</div><div><b>${esc(nextHw.lesson)}</b><div class="hint" style="font-size:14px">${esc(nextHw.task)}</div></div></div>
       ${hwButtons(nextHw)}<button class="btn alt" data-go="les" style="justify-self:start">Все задания →</button></div>`:""}
-    ${n>0?`<div class="hcard gamec"><div class="row2"><div><div class="lab">Игра</div><div class="gt zh">宝藏之旅</div><div style="font-size:14px">Путешествие за сокровищем</div></div><img src="/img/love.webp" alt="Лав" width="64" height="53"></div>
+    ${n>0?`<div class="hcard gamec"><div class="row2"><div><div class="lab">Игра</div><div class="gt zh">宝藏之旅</div><div style="font-size:14px">Путешествие за сокровищем</div></div><img src="/img/love.webp?v=2" alt="Лав" width="64" height="53"></div>
       <svg viewBox="0 0 320 96" style="width:100%;height:auto;display:block" role="img" aria-label="Открыто ${n} из 5 островов">${pawsPath}${isles}<rect x="284" y="6" width="16" height="12" rx="2" fill="#B5651D"/><rect x="284" y="6" width="16" height="4" fill="#8A4A12"/><rect x="290" y="10" width="4" height="4" fill="#FFE58A"/></svg>
       <div class="row2"><b style="font-size:14px">Открыто островов: ${n} из 5</b><button class="gplay" data-go="game">Играть →</button></div></div>`:""}
     ${W.length?`<button class="hcard" data-go="list" style="text-align:left;font:inherit;color:inherit;cursor:pointer">

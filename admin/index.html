@@ -65,9 +65,10 @@ main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
 .today .lab{color:var(--heromute)}
 .today h2{color:inherit;font-size:clamp(18px,5vw,22px)}
 .today::after{content:"";position:absolute;right:-18px;bottom:-26px;width:120px;height:120px;background:var(--pink);opacity:.12;-webkit-mask:var(--pawm) center/contain no-repeat;mask:var(--pawm) center/contain no-repeat;transform:rotate(-20deg);pointer-events:none}
-.trow{position:relative;z-index:1;display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--heroink) 14%,transparent)}
+.trow{position:relative;z-index:1;display:grid;grid-template-columns:minmax(64px,auto) 1fr auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--heroink) 14%,transparent)}
 .trow:first-of-type{border-top:0}
-.trow time{font-family:Unbounded,sans-serif;font-weight:600;font-size:18px}
+.trow time{font-family:Unbounded,sans-serif;font-weight:600;font-size:18px;line-height:1.15;white-space:nowrap}
+.trow time small{display:block;font:700 12px/1.3 Manrope,sans-serif;color:var(--heromute);text-transform:lowercase}
 .trow b{display:block}.trow span{font-size:13px;color:var(--heromute)}
 .trow .btn{background:var(--pink);color:#2b0d25}
 .today .none{margin:0;color:var(--heromute)}
@@ -207,7 +208,7 @@ main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <dialog class="dlg" id="dlg" aria-labelledby="dlgT"><div class="box">
-  <img class="pic" src="/img/dolly.webp" alt="" width="72" height="60"><h2 id="dlgT"></h2><p id="dlgP"></p>
+  <img class="pic" src="/img/dolly.webp?v=2" alt="" width="72" height="60"><h2 id="dlgT"></h2><p id="dlgP"></p>
   <div class="acts"><button class="btn alt" id="dlgNo">Отмена</button><button class="btn" id="dlgYes"></button></div>
 </div></dialog>
 
@@ -220,7 +221,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 let TOKEN=lsGet(TOK),LIST=[],CRED={},FILTER="all";
 function api(a,data){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({a,token:TOKEN},data||{}))}).then(r=>{if(!r.ok)throw "net";return r.json()})}
-function toast(m,who){const t=$("toast");t.innerHTML=(who?`<img src="/img/${who}.webp" alt="">`:"")+`<span>${esc(m)}</span>`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2800)}
+function toast(m,who){const t=$("toast");t.innerHTML=(who?`<img src="/img/${who}.webp?v=2" alt="">`:"")+`<span>${esc(m)}</span>`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2800)}
 function plural(n,a,b,c){const x=Math.abs(n)%100,y=x%10;return x>10&&x<20?c:y===1?a:y>=2&&y<=4?b:c}
 const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("ru-RU",{day:"numeric",month:"short"}):(d||"")};
 const DAY=864e5,startOf=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
@@ -266,9 +267,11 @@ function render(){
   $("stats").innerHTML=stat("all","Ученики",n,"все")+stat("soon","На неделе",nSoon,"есть урок")+stat("low","Оплата",nLow,nLow?"≤ 1 урока":"всем хватает",1)+stat("acc","Вход",nAcc,nAcc?"нет входа или не заходили":"все зашли");
   /* блок «Сегодня»: все уроки дня по времени; если их нет — ближайший */
   const nx=LIST.filter(s=>s.next&&new Date(s.next)>Date.now()).sort((a,b)=>new Date(a.next)-new Date(b.next))[0];
-  const row=(s,t)=>`<div class="trow"><time>${esc(t)}</time><div><b>${esc(s.name)}</b><span>${s.last?`Прошли: ${esc(s.last.lesson)}`:"Первый урок"}${s.left!=null?` · оплачено ${s.left}`:""}</span></div><a class="btn sm" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener" aria-label="Кабинет: ${esc(s.name)}">Кабинет ↗</a></div>`;
-  $("today").innerHTML=T.length?`<div class="today"><div><div class="lab">Сегодня</div><h2>${T.length} ${plural(T.length,"урок","урока","уроков")}</h2></div>${T.map(s=>row(s,hm(s.next))).join("")}</div>`
-    :nx?`<div class="today"><div><div class="lab">Сегодня уроков нет · ближайший</div></div>${row(nx,when(nx.next).replace(/, .*$/,"")+" "+hm(nx.next))}</div>`:"";
+  const row=(s,day)=>{const info=[s.last?`Прошли: ${esc(s.last.lesson)}`:"",s.left!=null?(s.left?`оплачено ${s.left}`:"не оплачено"):""].filter(Boolean).join(" · ");
+    return `<div class="trow"><time datetime="${esc(s.next)}">${day?`<small>${esc(day)}</small>`:""}${esc(hm(s.next))}</time><div><b>${esc(s.name)}</b>${info?`<span>${info}</span>`:""}</div><a class="btn sm" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener" aria-label="Кабинет: ${esc(s.name)}">Кабинет ↗</a></div>`};
+  const dayOf=iso=>{const diff=Math.round((startOf(iso)-startOf(Date.now()))/DAY);return diff===1?"завтра":new Date(iso).toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"})};
+  $("today").innerHTML=T.length?`<div class="today"><div><div class="lab">Сегодня</div><h2>${T.length} ${plural(T.length,"урок","урока","уроков")}</h2></div>${T.map(s=>row(s,"")).join("")}</div>`
+    :nx?`<div class="today"><div><div class="lab">Сегодня уроков нет · ближайший</div></div>${row(nx,dayOf(nx.next))}</div>`:"";
   const q=$("q").value.trim().toLowerCase(),fn=(FILTERS[FILTER]||FILTERS.all)[1];
   const L=LIST.filter(s=>fn(s)&&(!q||String(s.name).toLowerCase().includes(q)||String(s.login||"").includes(q)));
   $("flabel").hidden=FILTER==="all";$("flabel").innerHTML=FILTER==="all"?"":`Показаны: ${esc(FILTERS[FILTER][0].toLowerCase())} · ${L.length}<button data-f="all">Показать всех</button>`;
@@ -284,7 +287,7 @@ function card(s){
       <button data-reset="${esc(s.key)}">Новый пароль</button><button class="danger" data-remove="${esc(s.key)}">Закрыть вход</button></div></div>`:"";
   return `<article class="sc">
     <div class="sch"><span class="av">${ini(s.name)}</span>
-      <div class="who"><h3>${esc(s.name)}</h3><div class="sub">${s.last?esc(s.last.lesson)+(s.last.date?" · "+esc(fmtDate(s.last.date)):""):"уроков ещё не было"}</div></div>
+      <div class="who"><h3>${esc(s.name)}</h3><div class="sub">${s.last?esc(s.last.lesson)+(s.last.date?" · "+esc(fmtDate(s.last.date)):""):"в истории уроков пусто"}</div></div>
       <a class="btn sm alt" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener" aria-label="Кабинет: ${esc(s.name)}">Кабинет ↗</a>${menu}</div>
     <div class="pills">${pills}</div>
     <div class="prog"><div class="row2"><span class="lab">Слова</span><span>${s.words==null?"таблица недоступна":`${s.known||0} из ${s.words} · ${pct}%`}</span></div><div class="meter"><i style="width:${pct}%"></i></div></div>
