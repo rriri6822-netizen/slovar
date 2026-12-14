@@ -211,8 +211,19 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hcard .hint,.gamec .hint{margin:0}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
-.pv{background:var(--sun);color:#2b0d25;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
-.pv a{color:inherit;font-weight:800}
+/* плашка «Режим просмотра» — видна только учителю */
+.pv{position:sticky;top:10px;z-index:8;display:flex;align-items:center;gap:12px;background:var(--hero);color:var(--heroink);border-radius:20px;padding:10px 10px 10px 12px;margin-bottom:16px;box-shadow:0 12px 30px -16px rgba(43,13,37,.6)}
+.pv .pvi{flex:none;width:40px;height:40px;border-radius:14px;background:var(--sun);color:#2b0d25;display:grid;place-items:center}
+.pv .pvi svg{width:22px;height:22px}
+.pv .pvt{flex:1;display:grid;line-height:1.25}
+.pv .pvt b{font-size:15px;font-weight:800}
+.pv .pvt span{font-size:13px;color:var(--heromute)}
+.pv .pvb{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 12px;border-radius:14px;background:var(--pink);color:#2b0d25;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.pv .pvb svg{width:18px;height:18px}
+.pv .pvb:hover{filter:brightness(1.07)}
+.pv .pvb:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:369px){.pv .pvb span{display:none}.pv .pvb{padding:0 12px}}
+@media(max-width:480px){.pv .pvt span{font-size:12px}.pv .pvb{padding:0 12px 0 8px;font-size:13px}}
 /* ревью: заголовки разделов, лента режимов, компактная тренировка, карточка следующего урока */
 .sect{margin:0 0 12px}
 @media(min-width:720px){#trTitle,#v-wr>.sect{text-align:center}}
@@ -343,7 +354,6 @@ html.ny main{position:relative;z-index:1}
 .gm.low{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 html.min .gm{border-radius:4px}
 @media(min-width:1024px){.hm>.greet{padding:22px 28px}.hm>.greet .pair{width:132px}.hm>.greet .gtx h1{font-size:34px}}
-.pv{margin-bottom:16px}
 /* десктоп: аватарка с меню — внизу бокового меню, верхняя пустая строка исчезает */
 @media(min-width:1024px){
   body:has(#auth[hidden]) .abin{min-height:0;padding-top:0;padding-bottom:0}
@@ -375,7 +385,11 @@ html.min .gm{border-radius:4px}
   </div>
 </nav>
 <main>
-  <div class="pv" id="pv" hidden><span>Вы смотрите кабинет ученика так, как его видит ученик</span><a href="/admin/">← Все ученики</a></div>
+  <div class="pv" id="pv" role="note" hidden>
+    <span class="pvi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+    <div class="pvt"><b>Режим просмотра</b><span id="pvSub">Так кабинет видит ученик</span></div>
+    <a class="pvb" href="/admin/" aria-label="Вернуться к ученикам"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>К ученикам</span></a>
+  </div>
   <section class="auth" id="auth" hidden>
     <form class="acard" id="loginF" autocomplete="on">
       <img class="apair" src="/img/pair.webp" alt="" width="128" height="115">
@@ -1013,7 +1027,7 @@ function start(){
     applyTheme(lsGet(LST)||themeFromStyle(s.style));
     $("ava").textContent=(ST.name||"?").trim().charAt(0).toUpperCase();$("pmName").textContent=ST.name;$("pmw").hidden=false;
     for(const id of ["pmSep","pmPass","out"])$(id).hidden=!!AS;if(AS)$("pmRole").textContent="Просмотр учителем";
-    $("pv").hidden=!AS;
+    $("pv").hidden=!AS;if(AS)$("pvSub").textContent=`Так кабинет видит ${firstName(ST.name)||"ученик"}`;
     document.title=`Nihao Mickey · ${ST.name}`;
     W=d.words||[];fillTopics();HW=d.hw||[];LES=d.lessons||[];NEXT=d.next||null;
     if(d.stats&&typeof d.stats==="object"){for(const [h,v] of Object.entries(d.stats))if(!stats[h]||(v.n||0)>(stats[h].n||0))stats[h]=v;try{localStorage.setItem(LSS,JSON.stringify(stats))}catch(e){}}
