@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="/ui.css?v=1">
+<link rel="stylesheet" href="/ui.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap">
 <style>
@@ -76,7 +76,7 @@ main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
 .flabel{font-size:14px;font-weight:700;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .flabel button{font:inherit;font-weight:800;color:var(--acc);background:none;border:0;cursor:pointer;padding:4px}
 /* карточки учеников */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;align-items:start}
 .sc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px;align-content:start}
 .sch{display:flex;gap:12px;align-items:center}
 .sch .who{flex:1}
@@ -140,18 +140,23 @@ main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
   #nav button:hover:not([aria-current=page]){background:color-mix(in srgb,var(--soft) 60%,transparent);color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* десктоп: «Пароль» и «Выйти» уже в боковом меню — аватарку и пустую строку над приветствием убираем */
+@media(min-width:1024px){
+  body:has(#nav:not([hidden])) #pmw{display:none!important}
+  body:has(#nav:not([hidden])) .abin{min-height:0;padding-top:0;padding-bottom:0}
+  body:has(#nav:not([hidden])) main{padding-top:28px}
+}
 </style>
 </head>
 <body>
 <header class="appbar"><div class="abin">
   <a class="brand" href="/admin/" aria-label="Nihao Mickey — админка"><img src="/img/logo.webp" alt="" width="66" height="44"><span class="bname"><b>Nihao Mickey</b><span><span class="zh">老师</span> · админка</span></span></a>
   <div class="menuwrap" id="pmw" hidden>
-    <button class="avabtn" id="ava" aria-haspopup="menu" aria-expanded="false" aria-controls="pmenu" aria-label="Профиль: пароль, выход">M</button>
-    <div class="menu" id="pmenu" role="menu" hidden>
+    <button class="avabtn" id="ava" data-menu aria-expanded="false" aria-controls="pmenu" aria-label="Профиль: пароль, выход">M</button>
+    <div class="menu" id="pmenu" hidden>
       <div class="mhd"><b>Mickey</b><span>Учитель · админка</span></div>
-      <button role="menuitem" data-act="pass">Сменить пароль</button>
-      <a role="menuitem" href="/me/" target="_blank" rel="noopener">Как видят ученики ↗</a>
-      <hr><button role="menuitem" class="danger" data-act="out">Выйти</button>
+      <button data-act="pass">Сменить пароль</button>
+      <hr><button class="danger" data-act="out">Выйти</button>
     </div>
   </div>
 </div></header>
@@ -187,7 +192,7 @@ main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
     </form>
   </section>
 
-  <div class="skel" id="skel" hidden aria-busy="true" aria-label="Загружаю учеников"><div class="sk t"></div><div class="sk s"></div><div class="skrow"><div class="sk c" style="height:96px"></div><div class="sk c" style="height:96px"></div></div><div class="sk c"></div><div class="skrow"><div class="sk c2"></div><div class="sk c2"></div></div></div>
+  <div class="skel" id="skel" hidden aria-busy="true" aria-label="Загружаю учеников"><div class="sk t"></div><div class="sk s"></div><div class="skrow s4"><div class="sk c" style="height:96px"></div><div class="sk c" style="height:96px"></div><div class="sk c" style="height:96px"></div><div class="sk c" style="height:96px"></div></div><div class="sk c"></div><div class="skrow"><div class="sk c2"></div><div class="sk c2"></div></div></div>
   <div class="msg" id="msg" hidden></div>
 
   <section class="dash" id="dash" hidden>
@@ -240,7 +245,7 @@ function ask(title,text,yes,danger){return new Promise(res=>{const d=$("dlg");$(
 /* ===== меню: аватарка и «⋯» на карточках ===== */
 function closeMenus(except){document.querySelectorAll(".menu").forEach(m=>{if(m!==except){m.hidden=true;const b=document.querySelector(`[aria-controls="${m.id}"]`);if(b)b.setAttribute("aria-expanded",false)}})}
 function toggleMenu(btn){const m=$(btn.getAttribute("aria-controls")),open=m.hidden;closeMenus(m);m.hidden=!open;btn.setAttribute("aria-expanded",open);if(open)m.querySelector("button,a")?.focus()}
-document.addEventListener("click",e=>{const b=e.target.closest("[aria-haspopup=menu]");if(b){e.stopPropagation();toggleMenu(b);return}if(!e.target.closest(".menu"))closeMenus()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-menu]");if(b){e.stopPropagation();toggleMenu(b);return}if(!e.target.closest(".menu"))closeMenus()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const open=[...document.querySelectorAll(".menu")].find(m=>!m.hidden);if(open){closeMenus();document.querySelector(`[aria-controls="${open.id}"]`)?.focus()}}});
 
 /* ===== экраны ===== */
@@ -258,7 +263,7 @@ function render(){
   const n=LIST.length,nSoon=LIST.filter(soon).length,nLow=LIST.filter(low).length,nAcc=LIST.filter(noAcc).length,T=LIST.filter(isToday).sort((a,b)=>new Date(a.next)-new Date(b.next));
   $("sub").textContent=T.length?`Сегодня ${T.length} ${plural(T.length,"урок","урока","уроков")} · на неделе занимаются ${nSoon} из ${n}`:`На этой неделе занимаются ${nSoon} из ${n}`;
   const stat=(f,label,val,s,warn)=>`<button class="stat${warn&&val?" warn":""}" data-f="${f}" aria-pressed="${FILTER===f}"><span class="lab">${label}</span><span class="big">${val}</span><span class="s">${s}</span></button>`;
-  $("stats").innerHTML=stat("all","Ученики",n,"все")+stat("soon","На неделе",nSoon,"есть урок")+stat("low","Оплата",nLow,nLow?"≤ 1 урока":"всем хватает",1)+stat("acc","Вход",nAcc,nAcc?"ещё не зашли":"все зашли");
+  $("stats").innerHTML=stat("all","Ученики",n,"все")+stat("soon","На неделе",nSoon,"есть урок")+stat("low","Оплата",nLow,nLow?"≤ 1 урока":"всем хватает",1)+stat("acc","Вход",nAcc,nAcc?"нет входа или не заходили":"все зашли");
   /* блок «Сегодня»: все уроки дня по времени; если их нет — ближайший */
   const nx=LIST.filter(s=>s.next&&new Date(s.next)>Date.now()).sort((a,b)=>new Date(a.next)-new Date(b.next))[0];
   const row=(s,t)=>`<div class="trow"><time>${esc(t)}</time><div><b>${esc(s.name)}</b><span>${s.last?`Прошли: ${esc(s.last.lesson)}`:"Первый урок"}${s.left!=null?` · оплачено ${s.left}`:""}</span></div><a class="btn sm" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener" aria-label="Кабинет: ${esc(s.name)}">Кабинет ↗</a></div>`;
@@ -272,11 +277,11 @@ function render(){
 function card(s){
   const pct=s.words?Math.round(s.known/s.words*100):0,mid="m-"+s.key.replace(/[^\w-]/g,"");
   const pills=(s.next?`<span class="pill${soon(s)?" soon":""}"><i></i>${esc(when(s.next))}</span>`:`<span class="pill"><i></i>нет в календаре</span>`)+
-    (s.left==null?"":`<span class="pill${low(s)?" low":" ok"}"><i></i>оплачено: ${s.left} ${plural(s.left,"урок","урока","уроков")}</span>`)+
+    (s.left==null?"":`<span class="pill${low(s)?" low":" ok"}"><i></i>${s.left?`оплачено: ${s.left} ${plural(s.left,"урок","урока","уроков")}`:"не оплачено"}</span>`)+
     (s.login&&s.must&&!CRED[s.key]?`<span class="pill need"><i></i>ещё не заходил</span>`:"");
-  const menu=s.login?`<div class="menuwrap"><button class="icbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="${mid}" aria-label="Вход ученика ${esc(s.name)}">⋯</button>
-      <div class="menu" id="${mid}" role="menu" hidden><div class="mhd"><b>Логин: ${esc(s.login)}</b><span>${s.must?"ещё не заходил":"зашёл и сменил пароль"}</span></div>
-      <button role="menuitem" data-reset="${esc(s.key)}">Новый пароль</button><button role="menuitem" class="danger" data-remove="${esc(s.key)}">Закрыть вход</button></div></div>`:"";
+  const menu=s.login?`<div class="menuwrap"><button class="icbtn" data-menu aria-expanded="false" aria-controls="${mid}" aria-label="Вход ученика ${esc(s.name)}">⋯</button>
+      <div class="menu" id="${mid}" hidden><div class="mhd"><b>Логин: ${esc(s.login)}</b><span>${s.must?"ещё не заходил":"зашёл и сменил пароль"}</span></div>
+      <button data-reset="${esc(s.key)}">Новый пароль</button><button class="danger" data-remove="${esc(s.key)}">Закрыть вход</button></div></div>`:"";
   return `<article class="sc">
     <div class="sch"><span class="av">${ini(s.name)}</span>
       <div class="who"><h3>${esc(s.name)}</h3><div class="sub">${s.last?esc(s.last.lesson)+(s.last.date?" · "+esc(fmtDate(s.last.date)):""):"уроков ещё не было"}</div></div>

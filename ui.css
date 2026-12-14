@@ -19,7 +19,8 @@
 .menu .mhd span{font-size:13px;color:var(--mute)}
 .menu .msec{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:8px 12px 4px}
 .menu button,.menu a{font:inherit;font-size:15px;font-weight:600;text-align:left;border:0;background:transparent;color:inherit;border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:10px;text-decoration:none;width:100%}
-.menu button:hover,.menu a:hover,.menu [aria-checked=true]{background:var(--soft)}
+.menu button:hover,.menu a:hover,.menu [aria-pressed=true]{background:var(--soft)}
+.menu [aria-pressed=true]{font-weight:800}
 .menu .sw{width:20px;height:20px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
 .menu .danger{color:var(--bad)}
 .menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
@@ -45,7 +46,7 @@ dialog.dlg::backdrop{background:rgba(28,9,24,.55);backdrop-filter:blur(2px)}
 .ferr{color:var(--bad);font-weight:700;margin:0}.ferr:empty{display:none}
 
 /* ===== выпадающий список в фирменном стиле (сам список — системный, он удобнее на телефоне) ===== */
-select.sel{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23c2185b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/16px;border:1px solid var(--line);border-radius:999px;padding:8px 38px 8px 14px;min-height:40px;max-width:100%;cursor:pointer;flex:none}
+select.sel{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background-color:var(--card);background-image:linear-gradient(45deg,transparent 50%,var(--acc) 50%),linear-gradient(135deg,var(--acc) 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;border:1px solid var(--line);border-radius:999px;padding:8px 38px 8px 14px;min-height:40px;max-width:100%;cursor:pointer;flex:none}
 select.sel:hover{border-color:var(--pink)}
 
 /* ===== горизонтальная лента (режимы, фильтры) ===== */
@@ -59,6 +60,8 @@ select.sel:hover{border-color:var(--pink)}
 .sk.t{height:34px;width:min(60%,320px);border-radius:12px}
 .sk.s{height:18px;width:min(45%,240px);border-radius:10px}
 .sk.c{height:150px}.sk.c2{height:220px}
+.skrow.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:719px){.skrow.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .skrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 @keyframes skel{from{background-position:100% 0}to{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}}

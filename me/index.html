@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="/ui.css?v=1">
+<link rel="stylesheet" href="/ui.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -215,11 +215,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 .pv a{color:inherit;font-weight:800}
 /* ревью: заголовки разделов, лента режимов, компактная тренировка, карточка следующего урока */
 .sect{margin:0 0 12px}
+@media(min-width:720px){#trTitle,#v-wr>.sect{text-align:center}}
+html.min .menu,html.min .dlg .box,html.min .acard{border-radius:6px}
 .chips.scrollrow{flex-wrap:nowrap;margin-bottom:14px}
-.nextc{display:flex;gap:14px;align-items:center}
-.nextc b{display:block;font-size:17px;line-height:1.3}
-.nextc .hint{margin:2px 0 0;font-size:14px}
-.nextc .low{color:var(--bad);font-weight:700}
 @media(max-width:400px){.logo img{width:60px}.bname b{font-size:15px}.abin{gap:8px}.topr{gap:8px;flex-wrap:nowrap}.hero .tilech{width:52px;height:52px;font-size:30px}.gtx{margin-right:112px}.greet .pair{width:110px}}
 .gamec .gplay{white-space:nowrap}
 @media(max-width:600px){.opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opt{font-size:16px;padding:12px 10px;min-height:56px}.qcard{min-height:150px;margin-bottom:8px}.stage{gap:12px}nav button{padding:10px 14px}.lesrow{grid-template-columns:6em 1fr 4em}}
@@ -229,7 +227,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(min-width:1024px){
   :root{--side:248px}
   body{padding-left:var(--side)}
-  body:has(#nav[hidden]){padding-left:0}
+  body:has(#auth:not([hidden])){padding-left:0}
   .abin,main{max-width:1120px;padding-left:40px;padding-right:40px}
   .abin{padding-top:22px;justify-content:flex-end;min-height:72px}
   .appbar{z-index:12}
@@ -333,6 +331,26 @@ html.ny #snow{display:block;background-image:radial-gradient(2px 2px at 20px 30p
 @keyframes snow{to{background-position:60px 480px}}
 html.ny main{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){html.ny #snow{animation:none}}
+/* ===== шапка «Сегодня»: одна компактная карточка — приветствие, урок, оплата и собаки внутри ===== */
+.hm>.greet{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 0;overflow:hidden;min-height:0}
+.hm>.greet .gtx{margin:0;min-height:0;padding-bottom:18px;flex:1}
+.hm>.greet .gtx h1{font-size:clamp(24px,6.4vw,30px)}
+.hm>.greet .gtx p{margin:4px 0 0;font-size:15px}
+.hm>.greet .pair{position:static;flex:none;width:104px;height:auto;margin:0 -4px -6px 0;align-self:flex-end}
+.gmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.gm{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:700;color:var(--ink)}
+.gm .zh{color:var(--acc);font-size:14px}.gm svg{width:14px;height:14px;color:var(--acc)}
+.gm.low{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+html.min .gm{border-radius:4px}
+@media(min-width:1024px){.hm>.greet{padding:24px 28px 0}.hm>.greet .pair{width:150px}.hm>.greet .gtx{padding-bottom:24px}.hm>.greet .gtx h1{font-size:34px}}
+.pv{margin-bottom:16px}
+/* десктоп: аватарка с меню — внизу бокового меню, верхняя пустая строка исчезает */
+@media(min-width:1024px){
+  body:has(#auth[hidden]) .abin{min-height:0;padding-top:0;padding-bottom:0}
+  body:has(#auth[hidden]) main{padding-top:28px}
+  #pmw{position:fixed;left:22px;bottom:22px;z-index:12}
+  #pmenu{top:auto;bottom:calc(100% + 8px);left:0;right:auto}
+}
 </style>
 </head>
 <body>
@@ -340,11 +358,11 @@ html.ny main{position:relative;z-index:1}
 <header class="appbar"><div class="abin">
   <a class="brand" id="brand" href="/me/" aria-label="Nihao Mickey — на главную"><span class="logo"><img src="/img/logo.webp" alt="" width="66" height="44"></span><span class="bname"><b>Nihao Mickey</b><span class="zh">你好，米奇</span></span></a>
   <div class="topr"><div class="menuwrap" id="pmw" hidden>
-    <button class="avabtn" id="ava" aria-haspopup="menu" aria-expanded="false" aria-controls="pmenu" aria-label="Профиль: тема, пароль, выход"></button>
-    <div class="menu" id="pmenu" role="menu" hidden>
+    <button class="avabtn" id="ava" aria-expanded="false" aria-controls="pmenu" aria-label="Профиль: тема, пароль, выход"></button>
+    <div class="menu" id="pmenu" hidden>
       <div class="mhd"><b id="pmName"></b><span id="pmRole">Кабинет ученика</span></div>
       <div class="msec">Тема</div><div id="themeList" role="group" aria-label="Тема"></div>
-      <hr id="pmSep"><button role="menuitem" id="pmPass">Сменить пароль</button><button role="menuitem" class="danger" id="out">Выйти</button>
+      <hr id="pmSep"><button id="pmPass">Сменить пароль</button><button class="danger" id="out">Выйти</button>
     </div></div></div>
 </div></header>
 <nav id="nav" aria-label="Меню" hidden>
@@ -512,15 +530,15 @@ function toggleKnown(h,force){const on=force??!known.has(h);on?known.add(h):know
 const LST="zh-theme-"+key;
 function themeFromStyle(st){st=String(st||"").toLowerCase();return /т[её]мн|минимал|min/.test(st)?"min":/светл|light/.test(st)?"light":/китай|cn/.test(st)?"cn":/нов|ny/.test(st)?"ny":"pink"}
 function applyTheme(t){const h=document.documentElement;for(const [k] of THEMES)h.classList.remove(k);if(t&&t!=="pink")h.classList.add(t);
-  $("themeList").innerHTML=THEMES.map(([k,n,c])=>`<button role="menuitemradio" aria-checked="${k===t}" data-theme="${k}"><i class="sw" style="background:${c}"></i>${n}</button>`).join("")}
+  $("themeList").innerHTML=THEMES.map(([k,n,c])=>`<button aria-pressed="${k===t}" data-theme="${k}"><i class="sw" style="background:${c}"></i>${n}</button>`).join("")}
 function pickTheme(t){try{localStorage.setItem(LST,t)}catch(e){}applyTheme(t);if(tab==="wr")wrMake()}
 /* ===== меню профиля: тема, смена пароля, выход ===== */
-function pmOpen(open){$("pmenu").hidden=!open;$("ava").setAttribute("aria-expanded",open)}
+function pmOpen(open){$("pmenu").hidden=!open;$("ava").setAttribute("aria-expanded",open);if(open)$("pmenu").querySelector("button:not([hidden])")?.focus()}
 $("ava").onclick=e=>{e.stopPropagation();pmOpen($("pmenu").hidden)};
 $("themeList").onclick=e=>{const b=e.target.closest("[data-theme]");if(b)pickTheme(b.dataset.theme)};
 document.addEventListener("click",e=>{if(!e.target.closest("#pmw"))pmOpen(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pmenu").hidden){pmOpen(false);$("ava").focus()}});
-$("pmPass").onclick=()=>{pmOpen(false);$("pwF").reset();$("pwMsg").textContent="";$("pwDlg").showModal();$("pwOld").focus()};
+$("pmPass").onclick=()=>{pmOpen(false);$("pwF").reset();$("pwUser").value=lsGet("nm-login")||"";$("pwMsg").textContent="";$("pwDlg").showModal();$("pwOld").focus()};
 $("pwCancel").onclick=()=>$("pwDlg").close();
 $("pwF").onsubmit=e=>{e.preventDefault();const o=$("pwOld").value,a=$("pwN1").value,b=$("pwN2").value;
   if(a.length<8){$("pwMsg").textContent="Новый пароль — не короче 8 символов.";return}
@@ -593,12 +611,11 @@ function home(){
     for(const t of [.5]){const x=x1+(x2-x1)*t,y=y1-16+(y2-y1)*t;pawsPath+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)}) scale(.62) translate(-12 -12)" fill="#fff" opacity="${i<n-1?.95:.45}">${PAWG}</g>`}}
   const isles=P.map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="9" fill="#FFE2A1"${i<n?"":' opacity=".55"'}/><ellipse cx="${x}" cy="${y-4}" rx="15" ry="6" fill="${i<n?"#5FCB7A":"#9DB6BE"}"/>`).join("");
   $("homeTiles").innerHTML=`
-    <div class="greet"><img class="pair" src="/img/pair.webp" alt="Лав и Долли" width="128" height="115">
+    <div class="greet">
       <div class="gtx"><h1><span class="nw">你好,</span> ${esc(firstName(ST.name))}!</h1>
-      <p>${!W.length?`Добро пожаловать в кабинет!`:left?`Сегодня по плану 5 минут тренировки`:`Все слова выучены — Лав и Долли гордятся тобой!`}</p></div>
-      <div class="pills">${st?`<span class="pill" style="color:var(--acc)">${ICO.fire}<span style="color:var(--ink)">${st} ${daysWord(st)} подряд</span></span>`:""}
-</div></div>
-    ${NEXT||ST.left!=null?`<div class="hcard nextc"><div class="ic48 zh">课</div><div><span class="lab">Следующий урок</span><b>${NEXT?esc(fmtNextShort(NEXT)):"пока не назначен"}</b>${ST.left!=null?`<p class="hint${ST.left<=1?" low":""}">Оплачено ещё ${ST.left} ${lessonsWord(ST.left)}</p>`:""}</div></div>`:""}
+      <p>${!W.length?`Добро пожаловать в кабинет!`:left?`Сегодня по плану 5 минут тренировки`:`Все слова выучены — Лав и Долли гордятся тобой!`}</p>
+      <div class="gmeta">${NEXT?`<span class="gm"><span class="zh">课</span>Урок ${esc(fmtNextShort(NEXT))}</span>`:""}${ST.left!=null?`<span class="gm${ST.left<=1?" low":""}">${ST.left?`Оплачено ${ST.left} ${lessonsWord(ST.left)}`:"Уроки не оплачены"}</span>`:""}${st?`<span class="gm">${ICO.fire}${st} ${daysWord(st)} подряд</span>`:""}</div></div>
+      <img class="pair" src="/img/pair.webp" alt="Лав и Долли" width="128" height="115"></div>
     ${!W.length?`<div class="hcard">${buddy("dolly","Словарь пока пуст — слова появятся после первого урока","big")}</div>`:!left?`<div class="hcard">${buddy("love",`Все ${W.length} ${wordsWord(W.length)} выучены! Лав тобой гордится. Можно повторить в тренировке`,"big")}</div>`:""}
     ${W.length&&left?`<div class="hero"><div class="ht"><div><h2>Пора потренироваться</h2><p>${left?`${left} ${wordsWord(left)} ещё не выучено`:`Все ${W.length} ${wordsWord(W.length)} выучены`}${topic?" · "+esc(topic):""}</p></div><div class="tilech zh">${esc(tileCh)}</div></div>
       <div class="hb"><button class="go" data-go="quiz">${ICO.play}Начать · 5 мин</button><button class="go2" data-go="tones">Тоны</button></div></div>`:""}
@@ -958,7 +975,7 @@ try{const t=localStorage.getItem(LST);if(t)applyTheme(t)}catch(e){}
 function showAuth(form){for(const id of ["msg","skel","app","nav","pmw"])$(id).hidden=true;$("auth").hidden=false;
   $("loginF").hidden=form!=="login";$("chF").hidden=form!=="change";document.title="Nihao Mickey · вход";
   setTimeout(()=>$(form==="login"?"lg":"np1").focus(),0)}
-function dropSession(){TOKEN=null;lsSet(TOK,null);if(!AS)lsSet("nm-key",null)}
+function dropSession(){TOKEN=null;lsSet(TOK,null);if(!AS){lsSet("nm-key",null);lsSet("nm-login",null)}}
 function needLogin(){dropSession();
   if(AS){fail("Сессия учителя закончилась. Войдите в админку заново.");$("msg").insertAdjacentHTML("beforeend",'<p><a class="btn" href="/admin/">Войти в админку</a></p>');return}
   showAuth("login")}
@@ -966,7 +983,7 @@ let tempPass="";
 $("loginF").onsubmit=e=>{e.preventDefault();const l=$("lg").value.trim(),p=$("pw").value;if(!l||!p)return;
   $("lgBtn").disabled=true;$("lgMsg").textContent="";
   api("login",{login:l,password:p}).then(r=>{
-    if(r.token&&r.role==="student"){TOKEN=r.token;lsSet(TOK,TOKEN);if(r.must){tempPass=p;$("chUser").value=l;showAuth("change")}else start();return}
+    if(r.token&&r.role==="student"){TOKEN=r.token;lsSet(TOK,TOKEN);lsSet("nm-login",l.toLowerCase());if(r.must){tempPass=p;$("chUser").value=l;showAuth("change")}else start();return}
     if(r.token){api("logout").catch(()=>{});TOKEN=null;$("lgMsg").textContent="Это вход учителя — откройте nihaomickey.com/admin";return}
     $("lgMsg").textContent=r.error==="locked"?`Слишком много попыток. Попробуйте через ${r.minutes||15} минут.`:"Неверный логин или пароль.";
   }).catch(()=>{$("lgMsg").textContent="Не получилось войти. Проверьте интернет и попробуйте ещё раз."})
