@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/ui.css?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* токены и общие компоненты — в /ui.css; здесь только то, что есть лишь в админке */
 :root{--pawm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='5' cy='10' rx='2.3' ry='2.9' transform='rotate(-20 5 10)'/%3E%3Cellipse cx='9.3' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='14.7' cy='5.6' rx='2.3' ry='3'/%3E%3Cellipse cx='19' cy='10' rx='2.3' ry='2.9' transform='rotate(20 19 10)'/%3E%3Cpath d='M12 11.5c-3.4 0-6.3 3.6-6.3 6.3 0 1.9 1.5 2.8 3.2 2.3 1.2-.3 2-.7 3.1-.7s1.9.4 3.1.7c1.7.5 3.2-.4 3.2-2.3 0-2.7-2.9-6.3-6.3-6.3z'/%3E%3C/svg%3E")}
@@ -69,7 +69,9 @@ main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
 .trow:first-of-type{border-top:0}
 .trow time{font-family:Unbounded,sans-serif;font-weight:600;font-size:18px;line-height:1.15;white-space:nowrap}
 .trow time small{display:block;font:700 12px/1.3 Manrope,sans-serif;color:var(--heromute);text-transform:lowercase}
-.trow b{display:block}.trow span{font-size:13px;color:var(--heromute)}
+.trow b{display:block}
+.trow .tw{display:flex;gap:10px;align-items:center}
+@media(max-width:480px){.trow .tw .avz{display:none}.trow{gap:10px}}.trow span{font-size:13px;color:var(--heromute)}
 .trow .btn{background:var(--pink);color:#2b0d25}
 .today .none{margin:0;color:var(--heromute)}
 .tools input{width:min(100%,360px);font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
@@ -141,6 +143,21 @@ main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
   #nav button:hover:not([aria-current=page]){background:color-mix(in srgb,var(--soft) 60%,transparent);color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* выбор темы */
+.thlist{display:grid;gap:6px}
+.thlist button{font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:50px;cursor:pointer;text-align:left}
+.thlist button[aria-pressed=true]{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.thlist button[aria-pressed=true]::after{content:"✓";margin-left:auto;color:var(--acc);font-weight:800}
+.thlist .sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:none}
+/* подгонка элементов под темы (цвета — в /ui.css) */
+.today{border-radius:calc(var(--r) + 6px)}
+html.min body{font-family:"IBM Plex Sans",system-ui,sans-serif}
+html.min .btn,html.min .icbtn,html.min .chip,html.min .pill,html.min .stat,html.min .sc,html.min .mini div,html.min .av,html.min .tools input,html.min .acc form input,html.min .cred,html.min .thlist button{border-radius:4px}
+html.min .btn{background:var(--ink);color:#0f1011;font-weight:600}html.min .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+html.min .btn.pink,html.min .trow .btn{background:var(--pink);color:#0f1011}
+html.min .meter,html.min .meter i{border-radius:0}
+html.cn .trow .btn,html.cn .btn.pink{background:#ffd76a;color:#3b0d0d}
+html.ny .trow .btn,html.ny .btn.pink{background:#e63946;color:#fff}
 /* десктоп: «Пароль» и «Выйти» уже в боковом меню — аватарку и пустую строку над приветствием убираем */
 @media(min-width:1024px){
   body:has(#nav:not([hidden])) #pmw{display:none!important}
@@ -156,6 +173,7 @@ main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
     <button class="avabtn" id="ava" data-menu aria-expanded="false" aria-controls="pmenu" aria-label="Профиль: пароль, выход">M</button>
     <div class="menu" id="pmenu" hidden>
       <div class="mhd"><b>Mickey</b><span>Учитель · админка</span></div>
+      <button data-act="theme">Тема</button>
       <button data-act="pass">Сменить пароль</button>
       <hr><button class="danger" data-act="out">Выйти</button>
     </div>
@@ -164,6 +182,7 @@ main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
 
 <nav id="nav" aria-label="Меню админки" hidden>
   <button data-view="list" aria-current="page"><span class="zh">学</span><span>Ученики</span></button>
+  <button data-view="theme"><span class="zh">色</span><span>Тема</span></button>
   <button data-view="pass"><span class="zh">钥</span><span>Пароль</span></button>
   <button class="last" data-view="out"><span class="zh">出</span><span>Выйти</span></button>
 </nav>
@@ -207,6 +226,11 @@ main{max-width:1120px;margin:0 auto;padding:18px max(4vw,16px) 110px}
   </section>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog class="dlg" id="thDlg" aria-labelledby="thT"><div class="box">
+  <h2 id="thT">Тема админки</h2><p>Такие же темы, как в кабинетах учеников. Запоминается на этом устройстве.</p>
+  <div class="thlist" id="thList"></div>
+  <div class="acts"><button class="btn" id="thOk">Готово</button></div>
+</div></dialog>
 <dialog class="dlg" id="dlg" aria-labelledby="dlgT"><div class="box">
   <img class="pic" src="/img/dolly.webp?v=2" alt="" width="72" height="60"><h2 id="dlgT"></h2><p id="dlgP"></p>
   <div class="acts"><button class="btn alt" id="dlgNo">Отмена</button><button class="btn" id="dlgYes"></button></div>
@@ -232,10 +256,23 @@ const isToday=s=>!!s.next&&+startOf(s.next)===+startOf(Date.now());
 const soon=s=>!!s.next&&new Date(s.next)-Date.now()<7*DAY;
 const low=s=>s.left!=null&&s.left<=1;
 const noAcc=s=>!s.login||!!s.must;
-const ini=n=>esc((n||"?").trim().charAt(0).toUpperCase());
+const avz=(s,cls)=>{const Z=zodiac(s.key);return `<span class="avz${cls?" "+cls:""}" style="--g1:${Z.g1};--g2:${Z.g2}" title="${esc(s.name)} · ${Z.name}" aria-hidden="true">${Z.ch}</span>`};
 const suggest=key=>String(key).split("-")[0].toLowerCase().replace(/[^a-z0-9._-]/g,"");
 const credText=c=>`Кабинет: https://nihaomickey.com/me\nЛогин: ${c.login}\nПароль: ${c.password}`;
 const copy=(text,ok)=>{if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast(ok,"love"),()=>toast("Выделите текст и скопируйте вручную"));else toast("Выделите текст и скопируйте вручную")};
+
+/* ===== темы — те же, что у учеников ===== */
+const THEMES=[["pink","Розовая","#ff5fa8"],["min","Минимал тёмная","#0f1011"],["light","Светлая спокойная","#4f7a68"],["cn","Китайская","#c8102e"],["ny","Новогодняя","#14703f"]];
+function applyTheme(t){const h=document.documentElement;for(const [k] of THEMES)h.classList.remove(k);if(t&&t!=="pink")h.classList.add(t);
+  $("thList").innerHTML=THEMES.map(([k,n,c])=>`<button aria-pressed="${k===(t||"pink")}" data-theme="${k}"><i class="sw" style="background:${c}"></i>${n}</button>`).join("")}
+applyTheme(lsGet("nm-admin-theme")||"pink");
+$("thList").onclick=e=>{const b=e.target.closest("[data-theme]");if(b){lsSet("nm-admin-theme",b.dataset.theme);applyTheme(b.dataset.theme)}};
+$("thOk").onclick=()=>$("thDlg").close();
+function openTheme(){closeMenus();$("thDlg").showModal();$("thList").querySelector('[aria-pressed="true"]')?.focus()}
+/* аватарка ученика: знак китайского зодиака + градиент, стабильно по ключу (одинаково в кабинете и админке) */
+const ZOD=[["鼠","Крыса"],["牛","Бык"],["虎","Тигр"],["兔","Кролик"],["龙","Дракон"],["蛇","Змея"],["马","Лошадь"],["羊","Коза"],["猴","Обезьяна"],["鸡","Петух"],["狗","Собака"],["猪","Свинья"]];
+const GRAD=[["#ff5fa8","#ffb36b"],["#7c5cff","#ff5fa8"],["#00a6a6","#5fe0a8"],["#ff7a45","#ffc83d"],["#3a7bd5","#00c6ff"],["#c2185b","#7c5cff"],["#1f9d6f","#b5e655"],["#ff4d6d","#ff9e7a"],["#5b4bdb","#00c2d1"],["#e0457b","#7a5cff"]];
+function zodiac(k){let h=5381;for(const c of String(k||""))h=(Math.imul(h,33)+c.charCodeAt(0))>>>0;const z=ZOD[h%12],g=GRAD[(h>>>7)%GRAD.length];return{ch:z[0],name:z[1],g1:g[0],g2:g[1]}}
 
 /* ===== своё окно подтверждения вместо системного confirm() ===== */
 function ask(title,text,yes,danger){return new Promise(res=>{const d=$("dlg");$("dlgT").textContent=title;$("dlgP").textContent=text;
@@ -268,10 +305,13 @@ function render(){
   /* блок «Сегодня»: все уроки дня по времени; если их нет — ближайший */
   const nx=LIST.filter(s=>s.next&&new Date(s.next)>Date.now()).sort((a,b)=>new Date(a.next)-new Date(b.next))[0];
   const row=(s,day)=>{const info=[s.last?`Прошли: ${esc(s.last.lesson)}`:"",s.left!=null?(s.left?`оплачено ${s.left}`:"не оплачено"):""].filter(Boolean).join(" · ");
-    return `<div class="trow"><time datetime="${esc(s.next)}">${day?`<small>${esc(day)}</small>`:""}${esc(hm(s.next))}</time><div><b>${esc(s.name)}</b>${info?`<span>${info}</span>`:""}</div><a class="btn sm" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener" aria-label="Кабинет: ${esc(s.name)}">Кабинет ↗</a></div>`};
+    return `<div class="trow"><time datetime="${esc(s.next)}">${day?`<small>${esc(day)}</small>`:""}${esc(hm(s.next))}</time><div class="tw">${avz(s,"sm")}<div><b>${esc(s.name)}</b>${info?`<span>${info}</span>`:""}</div></div><a class="btn sm" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener" aria-label="Кабинет: ${esc(s.name)}">Кабинет ↗</a></div>`};
   const dayOf=iso=>{const diff=Math.round((startOf(iso)-startOf(Date.now()))/DAY);return diff===1?"завтра":new Date(iso).toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"})};
-  $("today").innerHTML=T.length?`<div class="today"><div><div class="lab">Сегодня</div><h2>${T.length} ${plural(T.length,"урок","урока","уроков")}</h2></div>${T.map(s=>row(s,"")).join("")}</div>`
-    :nx?`<div class="today"><div><div class="lab">Сегодня уроков нет · ближайший</div></div>${row(nx,dayOf(nx.next))}</div>`:"";
+  /* плашка уроков: все уроки сегодня; если сегодня пусто — все уроки ближайшего учебного дня */
+  let D=T,head="Сегодня";
+  if(!D.length&&nx){const day=+startOf(nx.next);D=LIST.filter(s=>s.next&&+startOf(s.next)===day).sort((a,b)=>new Date(a.next)-new Date(b.next));
+    const w=dayOf(nx.next);head=`Сегодня уроков нет · ${w==="завтра"?"завтра":w}`}
+  $("today").innerHTML=D.length?`<div class="today"><div><div class="lab">${esc(head)}</div><h2>${D.length} ${plural(D.length,"урок","урока","уроков")}</h2></div>${D.map(s=>row(s,"")).join("")}</div>`:"";
   const q=$("q").value.trim().toLowerCase(),fn=(FILTERS[FILTER]||FILTERS.all)[1];
   const L=LIST.filter(s=>fn(s)&&(!q||String(s.name).toLowerCase().includes(q)||String(s.login||"").includes(q)));
   $("flabel").hidden=FILTER==="all";$("flabel").innerHTML=FILTER==="all"?"":`Показаны: ${esc(FILTERS[FILTER][0].toLowerCase())} · ${L.length}<button data-f="all">Показать всех</button>`;
@@ -286,7 +326,7 @@ function card(s){
       <div class="menu" id="${mid}" hidden><div class="mhd"><b>Логин: ${esc(s.login)}</b><span>${s.must?"ещё не заходил":"зашёл и сменил пароль"}</span></div>
       <button data-reset="${esc(s.key)}">Новый пароль</button><button class="danger" data-remove="${esc(s.key)}">Закрыть вход</button></div></div>`:"";
   return `<article class="sc">
-    <div class="sch"><span class="av">${ini(s.name)}</span>
+    <div class="sch">${avz(s)}
       <div class="who"><h3>${esc(s.name)}</h3><div class="sub">${s.last?esc(s.last.lesson)+(s.last.date?" · "+esc(fmtDate(s.last.date)):""):"в истории уроков пусто"}</div></div>
       <a class="btn sm alt" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener" aria-label="Кабинет: ${esc(s.name)}">Кабинет ↗</a>${menu}</div>
     <div class="pills">${pills}</div>
@@ -333,8 +373,8 @@ $("loginF").onsubmit=e=>{e.preventDefault();const l=$("lg").value.trim(),p=$("pw
     if(r.token){TOKEN=r.token;api("logout").catch(()=>{});TOKEN=null;$("lgMsg").textContent="Это вход ученика. Кабинет ученика — на nihaomickey.com/me";return}
     $("lgMsg").textContent=r.error==="locked"?`Слишком много попыток. Попробуйте через ${r.minutes||15} минут.`:"Неверный логин или пароль.";
   }).catch(()=>{$("lgMsg").textContent="Нет связи с сервером. Проверьте интернет."}).finally(()=>{$("lgBtn").disabled=false})};
-$("nav").onclick=e=>{const b=e.target.closest("[data-view]");if(!b)return;const v=b.dataset.view;if(v==="pass")openPass();else if(v==="out")logout();else show("dash")};
-$("pmenu").onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="pass")openPass();else logout()};
+$("nav").onclick=e=>{const b=e.target.closest("[data-view]");if(!b)return;const v=b.dataset.view;if(v==="pass")openPass();else if(v==="theme")openTheme();else if(v==="out")logout();else show("dash")};
+$("pmenu").onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="pass")openPass();else if(b.dataset.act==="theme")openTheme();else logout()};
 $("passCancel").onclick=()=>show("dash");
 $("passF").onsubmit=e=>{e.preventDefault();const o=$("op").value,a=$("np1").value,b=$("np2").value;
   if(a.length<8){$("passMsg").textContent="Новый пароль — не короче 8 символов.";return}

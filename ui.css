@@ -9,6 +9,18 @@
   --hero:#2b0d25;--heroink:#ffe9f4;--heromute:#e7b8d2;--acc:light-dark(#c2185b,#ff8fc4);--bar:light-dark(#ffffff,#2a1026);
   --r:22px;--side:248px;--shadow:0 14px 40px -18px rgba(43,13,37,.45)}
 
+/* ===== темы: только цвета и радиусы; тонкая подгонка элементов — на страницах ===== */
+html.min{--bg:#0f1011;--pink:#ff6a1a;--soft:#1d1f21;--card:#161819;--ink:#ecebe8;--mute:#8b8f93;--line:#2a2d30;--sun:#ff6a1a;--ok:#9fd356;--bad:#ff5a4f;--r:4px;--hero:#161819;--heroink:#ecebe8;--heromute:#8b8f93;--acc:#ff6a1a;--game:#161819;--bar:#0f1011;--logo:#ff6a1a;color-scheme:dark}
+html.light{color-scheme:light;--hero:#1f2421;--heroink:#fff;--heromute:#c9d3cd;--acc:#4f7a68;--game:#4f7a68;--bar:#fff;--logo:#4f7a68;--bg:#f6f6f3;--pink:#4f7a68;--soft:#e7ece8;--card:#fff;--ink:#1f2421;--mute:#6b736e;--line:#dde2de;--sun:#e8b44a;--ok:#3f8f6b;--bad:#c4473a;--r:14px;--hbg:#fff;--hink:#1f2421;--tab:#eef1ee}
+html.cn{color-scheme:light;--hero:#c8102e;--heroink:#ffe9b0;--heromute:#ffd76a;--acc:#c8102e;--game:#a50d25;--bar:#fffdf8;--logo:#c8102e;--bg:#fff6e8;--pink:#c8102e;--soft:#fbe3c4;--card:#fffdf8;--ink:#3b0d0d;--mute:#8a5a3c;--line:#f0cf9a;--sun:#d4a017;--ok:#2f7d4f;--bad:#c8102e;--r:10px;--hbg:#c8102e;--hink:#ffe9b0;--tab:#a50d25}
+html.ny{color-scheme:dark;--hero:#14703f;--heroink:#fff;--heromute:#cfe9d8;--acc:#ffd166;--game:#173452;--bar:#0c1a2b;--logo:#14703f;--bg:#0c1a2b;--pink:#e63946;--soft:#173452;--card:#122840;--ink:#f3f7fc;--mute:#9db4cc;--line:#244a6e;--sun:#ffd166;--ok:#3cc48a;--bad:#ff6b6b;--r:18px;--hbg:#0f5132;--hink:#fff;--tab:#0b3d26}
+
+/* ===== аватарки учеников: знак китайского зодиака на своём градиенте ===== */
+.avz{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--g1,#ff5fa8),var(--g2,#ffb36b));color:#fff;font-family:"Noto Serif SC","Noto Sans SC","PingFang SC","Microsoft YaHei",serif;font-weight:700;font-size:24px;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.avz.sm{width:36px;height:36px;border-radius:11px;font-size:19px}
+.avz.round{border-radius:50%}
+html.min .avz{border-radius:6px}html.min .avz.round{border-radius:50%}
+
 /* ===== аватарка-кнопка и меню профиля ===== */
 .menuwrap{position:relative;flex:none}
 .avabtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--pink);background:var(--hero);color:var(--heroink);display:grid;place-items:center;font:800 16px/1 Manrope,system-ui,sans-serif;cursor:pointer;padding:0}

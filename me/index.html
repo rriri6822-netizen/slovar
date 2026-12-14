@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/ui.css?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -212,7 +212,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
 /* плашка «Режим просмотра» — видна только учителю */
-.pv{position:sticky;top:10px;z-index:8;display:flex;align-items:center;gap:12px;background:var(--hero);color:var(--heroink);border-radius:20px;padding:10px 10px 10px 12px;margin-bottom:16px;box-shadow:0 12px 30px -16px rgba(43,13,37,.6)}
+.pv{position:sticky;top:10px;z-index:4;display:flex;align-items:center;gap:12px;background:var(--hero);color:var(--heroink);border-radius:20px;padding:10px 10px 10px 12px;margin-bottom:16px;box-shadow:0 12px 30px -16px rgba(43,13,37,.6)}
 .pv .pvi{flex:none;width:40px;height:40px;border-radius:14px;background:var(--sun);color:#2b0d25;display:grid;place-items:center}
 .pv .pvi svg{width:22px;height:22px}
 .pv .pvt{flex:1;display:grid;line-height:1.25}
@@ -286,7 +286,6 @@ html.min .menu,html.min .dlg .box,html.min .acard{border-radius:6px}
 }
 
 /* ===== тема «тёмный»: графит, белый, оранжевый акцент ===== */
-html.min{--bg:#0f1011;--pink:#ff6a1a;--soft:#1d1f21;--card:#161819;--ink:#ecebe8;--mute:#8b8f93;--line:#2a2d30;--sun:#ff6a1a;--ok:#9fd356;--bad:#ff5a4f;--r:4px;--hero:#161819;--heroink:#ecebe8;--heromute:#8b8f93;--acc:#ff6a1a;--game:#161819;--bar:#0f1011;--logo:#ff6a1a;color-scheme:dark}
 html.min body{font-family:"IBM Plex Sans",system-ui,sans-serif}
 html.min h1{font-weight:600;letter-spacing:-.02em}
 html.min .count{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mute)}
@@ -319,11 +318,9 @@ html.min .game .btn{background:var(--pink);color:#0f1011}
 .lesi .fix{background:color-mix(in srgb,var(--sun) 22%,var(--card));border-radius:12px;padding:10px 12px}
 .tile.warn{border-color:var(--sun)}
 /* ===== тема «светлая спокойная» ===== */
-html.light{color-scheme:light;--hero:#1f2421;--heroink:#fff;--heromute:#c9d3cd;--acc:#4f7a68;--game:#4f7a68;--bar:#fff;--logo:#4f7a68;--bg:#f6f6f3;--pink:#4f7a68;--soft:#e7ece8;--card:#fff;--ink:#1f2421;--mute:#6b736e;--line:#dde2de;--sun:#e8b44a;--ok:#3f8f6b;--bad:#c4473a;--r:14px;--hbg:#fff;--hink:#1f2421;--tab:#eef1ee}
 html.light .backf{background:#4f7a68;color:#fff}
 html.light .game{background:#4f7a68}
 /* ===== тема «китайская» ===== */
-html.cn{color-scheme:light;--hero:#c8102e;--heroink:#ffe9b0;--heromute:#ffd76a;--acc:#c8102e;--game:#a50d25;--bar:#fffdf8;--logo:#c8102e;--bg:#fff6e8;--pink:#c8102e;--soft:#fbe3c4;--card:#fffdf8;--ink:#3b0d0d;--mute:#8a5a3c;--line:#f0cf9a;--sun:#d4a017;--ok:#2f7d4f;--bad:#c8102e;--r:10px;--hbg:#c8102e;--hink:#ffe9b0;--tab:#a50d25}
 html.cn .front{border-color:#d4a017}
 html.cn .hero .go{background:#ffd76a;color:#3b0d0d}
 html.cn .backf{background:#c8102e;color:#ffe9b0}
@@ -331,7 +328,6 @@ html.cn .w .p{color:#c8102e}
 html.cn .game{background:#a50d25}
 html.cn .game .btn{background:#d4a017;color:#3b0d0d}
 /* ===== тема «новогодняя» ===== */
-html.ny{color-scheme:dark;--hero:#14703f;--heroink:#fff;--heromute:#cfe9d8;--acc:#ffd166;--game:#173452;--bar:#0c1a2b;--logo:#14703f;--bg:#0c1a2b;--pink:#e63946;--soft:#173452;--card:#122840;--ink:#f3f7fc;--mute:#9db4cc;--line:#244a6e;--sun:#ffd166;--ok:#3cc48a;--bad:#ff6b6b;--r:18px;--hbg:#0f5132;--hink:#fff;--tab:#0b3d26}
 html.ny .front{border-color:#e63946}
 html.ny .backf{background:#e63946;color:#fff}
 html.ny .w .p{color:#ffd166}
@@ -493,6 +489,10 @@ const speakIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const tickIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
 const buddy=(who,t,cls)=>`<div class="buddy${cls?" "+cls:""}"><img src="/img/${who}.webp?v=2" alt="${who==="love"?"Лав":"Долли"}" width="46" height="38"><span>${t}</span></div>`;
 function toast(m,who){const t=$("toast");t.innerHTML=(who?`<img src="/img/${who}.webp?v=2" alt="">`:"")+`<span>${esc(m)}</span>`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3000)}
+/* аватарка ученика: знак китайского зодиака + градиент, стабильно по ключу (одинаково в кабинете и админке) */
+const ZOD=[["鼠","Крыса"],["牛","Бык"],["虎","Тигр"],["兔","Кролик"],["龙","Дракон"],["蛇","Змея"],["马","Лошадь"],["羊","Коза"],["猴","Обезьяна"],["鸡","Петух"],["狗","Собака"],["猪","Свинья"]];
+const GRAD=[["#ff5fa8","#ffb36b"],["#7c5cff","#ff5fa8"],["#00a6a6","#5fe0a8"],["#ff7a45","#ffc83d"],["#3a7bd5","#00c6ff"],["#c2185b","#7c5cff"],["#1f9d6f","#b5e655"],["#ff4d6d","#ff9e7a"],["#5b4bdb","#00c2d1"],["#e0457b","#7a5cff"]];
+function zodiac(k){let h=5381;for(const c of String(k||""))h=(Math.imul(h,33)+c.charCodeAt(0))>>>0;const z=ZOD[h%12],g=GRAD[(h>>>7)%GRAD.length];return{ch:z[0],name:z[1],g1:g[0],g2:g[1]}}
 function fail(m){$("skel").hidden=true;$("msg").textContent=m;$("msg").hidden=false;$("app").hidden=true;$("nav").hidden=true}
 /* логотип ведёт на «Сегодня» */
 $("brand").onclick=e=>{if(!ST)return;e.preventDefault();showTab("home")};
@@ -1025,7 +1025,8 @@ function start(){
     const s=d.student;
     ST={name:s.name||"",islands:s.islands||0,note:s.note||"",left:s.left,weak:s.weak||""};
     applyTheme(lsGet(LST)||themeFromStyle(s.style));
-    $("ava").textContent=(ST.name||"?").trim().charAt(0).toUpperCase();$("pmName").textContent=ST.name;$("pmw").hidden=false;
+    {const Z=zodiac(d.key),a=$("ava");a.textContent=Z.ch;a.classList.add("zh");a.style.background=`linear-gradient(135deg,${Z.g1},${Z.g2})`;a.style.color="#fff";a.style.fontSize="22px";a.style.textShadow="0 1px 2px rgba(0,0,0,.25)";a.title=`${ST.name} · ${Z.name}`;
+      $("pmName").textContent=ST.name;$("pmRole").textContent=`Твой знак — ${Z.name} ${Z.ch}`}$("pmw").hidden=false;
     for(const id of ["pmSep","pmPass","out"])$(id).hidden=!!AS;if(AS)$("pmRole").textContent="Просмотр учителем";
     $("pv").hidden=!AS;if(AS)$("pvSub").textContent=`Так кабинет видит ${firstName(ST.name)||"ученик"}`;
     document.title=`Nihao Mickey · ${ST.name}`;
