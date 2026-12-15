@@ -21,6 +21,36 @@ html.ny{color-scheme:dark;--hero:#14703f;--heroink:#fff;--heromute:#cfe9d8;--acc
 .avz.round{border-radius:50%}
 html.min .avz{border-radius:6px}html.min .avz.round{border-radius:50%}
 
+.avz{overflow:hidden}
+.avz svg,.avz>img{width:100%;height:100%;display:block;object-fit:cover}
+.avz.av-a{background:none;box-shadow:none}
+.avz.av-dog{background:#ffe6f1}.avz.av-dog>img{object-fit:contain;padding:8%}
+.avz.av-p{background:var(--soft)}
+.avz .em{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.05em;line-height:1;text-shadow:none}
+.avz.xl{width:84px;height:84px;border-radius:24px;font-size:44px}.avz.xl.round{border-radius:50%}
+.avabtn{overflow:hidden}.avabtn .avz{width:100%;height:100%;font-size:21px;box-shadow:none}
+.menu .mava{display:grid;flex:none}
+
+/* ===== выбор аватарки ===== */
+.avdlg .box{gap:12px;max-height:calc(100dvh - 24px);overflow:auto}
+.avhead{display:flex;align-items:center;gap:14px}.avhead p{margin-top:2px}
+.avtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:14px;padding:4px}
+.avtabs button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:11px;min-height:40px;background:transparent;color:var(--ink);cursor:pointer}
+.avtabs [aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;max-height:min(46vh,300px);overflow:auto;padding:4px}
+.avgrid button{border:0;padding:3px;background:transparent;border-radius:50%;cursor:pointer;display:grid;place-items:center;aspect-ratio:1}
+.avgrid button .avz{width:100%;height:100%;font-size:27px}
+.avgrid button[aria-pressed=true]{box-shadow:0 0 0 3px var(--pink)}
+.avgrid button:hover .avz{transform:scale(1.06)}.avgrid .avz{transition:transform .15s}
+.avlbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:8px 0 6px}
+.avbg{display:flex;flex-wrap:wrap;gap:8px}
+.avbg button{width:40px;height:40px;border-radius:50%;border:2px solid var(--card);cursor:pointer;padding:0}
+.avbg button[aria-pressed=true]{box-shadow:0 0 0 3px var(--pink)}
+.avup{display:grid;place-items:center;gap:4px;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:28px 14px;cursor:pointer;background:var(--bg)}
+.avup:hover{border-color:var(--pink)}.avup input{position:absolute;width:1px;height:1px;opacity:0}
+.avup b{font-size:16px}.avup span{font-size:13px;color:var(--mute)}
+.avzod{font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--pink);cursor:pointer;justify-self:start;padding:6px 0;min-height:40px}
+
 /* ===== аватарка-кнопка и меню профиля ===== */
 .menuwrap{position:relative;flex:none}
 .avabtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--pink);background:var(--hero);color:var(--heroink);display:grid;place-items:center;font:800 16px/1 Manrope,system-ui,sans-serif;cursor:pointer;padding:0}

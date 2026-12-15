@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="/ui.css?v=3">
+<link rel="stylesheet" href="/ui.css?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -367,6 +367,7 @@ html.min .gm{border-radius:4px}
     <button class="avabtn" id="ava" aria-expanded="false" aria-controls="pmenu" aria-label="Профиль: тема, пароль, выход"></button>
     <div class="menu" id="pmenu" hidden>
       <div class="mhd"><b id="pmName"></b><span id="pmRole">Кабинет ученика</span></div>
+      <button id="pmAva"><span class="mava" id="pmAvaPic"></span>Сменить аватарку</button>
       <div class="msec">Тема</div><div id="themeList" role="group" aria-label="Тема"></div>
       <hr id="pmSep"><button id="pmPass">Сменить пароль</button><button class="danger" id="out">Выйти</button>
     </div></div></div>
@@ -471,9 +472,25 @@ html.min .gm{border-radius:4px}
   <p class="ferr" id="pwMsg" role="alert"></p>
   <div class="acts"><button class="btn alt" type="button" id="pwCancel">Отмена</button><button class="btn" type="submit" id="pwSave">Сохранить</button></div>
 </form></dialog>
+<dialog class="dlg avdlg" id="avDlg" aria-labelledby="avT"><form class="box" method="dialog" id="avF">
+  <div class="avhead"><span id="avPrev"></span><div><h2 id="avT">Твоя аватарка</h2><p id="avName"></p></div></div>
+  <div class="avtabs" role="tablist" aria-label="Вид аватарки">
+    <button type="button" role="tab" data-avt="a" aria-selected="true">Зверята</button>
+    <button type="button" role="tab" data-avt="e" aria-selected="false">Эмодзи</button>
+    <button type="button" role="tab" data-avt="p" aria-selected="false">Фото</button>
+  </div>
+  <div class="avpane" id="avA" role="tabpanel"></div>
+  <div class="avpane" id="avE" role="tabpanel" hidden><div class="avgrid" id="avEm"></div><div class="avlbl">Фон</div><div class="avbg" id="avBg"></div></div>
+  <div class="avpane" id="avP" role="tabpanel" hidden>
+    <label class="avup"><input type="file" accept="image/*" id="avFile"><b>Загрузить фото</b><span>Обрежется до квадрата по центру</span></label>
+  </div>
+  <button type="button" class="avzod" id="avZod"></button>
+  <div class="acts"><button class="btn alt" type="button" id="avCancel">Отмена</button><button class="btn" type="button" id="avSave">Сохранить</button></div>
+</form></dialog>
 <script defer src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js" onload="window.dispatchEvent(new Event('hwready'))"></script>
 
 <script defer src="/audio.js"></script>
+<script src="/ava.js?v=1"></script>
 <script>
 {
 /* ===== НАСТРОЙКИ ===== */
@@ -535,7 +552,7 @@ function saveKnown(){
   try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
   clearTimeout(sendT);sendT=setTimeout(()=>{
     const mine=W.filter(w=>known.has(w.h)).map(w=>w.h);
-    if(!AS)api("save",{known:mine,total:W.length,stats,hwp:hwProgress()}).catch(()=>{});
+    if(!AS)api("save",{known:mine,total:W.length,stats,hwp:hwProgress(),ava:AVA}).catch(()=>{});
   },1500);
 }
 function toggleKnown(h,force){const on=force??!known.has(h);on?known.add(h):known.delete(h);saveKnown();renderAll()}
@@ -546,6 +563,33 @@ function themeFromStyle(st){st=String(st||"").toLowerCase();return /т[её]мн
 function applyTheme(t){const h=document.documentElement;for(const [k] of THEMES)h.classList.remove(k);if(t&&t!=="pink")h.classList.add(t);
   $("themeList").innerHTML=THEMES.map(([k,n,c])=>`<button aria-pressed="${k===t}" data-theme="${k}"><i class="sw" style="background:${c}"></i>${n}</button>`).join("")}
 function pickTheme(t){try{localStorage.setItem(LST,t)}catch(e){}applyTheme(t);if(tab==="wr")wrMake()}
+/* ===== аватарка: зверята, эмодзи, своё фото (или знак зодиака по умолчанию) ===== */
+const LSAV="nm-ava-"+key;let AVA="",AVKEY=key,avSel="";
+const avBtns=(list,gi)=>list.map(([v,n])=>`<button type="button" data-av="${v}" aria-label="${n}" title="${n}">${NMAva.html(v,AVKEY,"round")}</button>`).join("");
+function setAva(){const A=NMAva.parse(AVA,AVKEY),Z=NMAva.zodiac(AVKEY);
+  $("ava").innerHTML=NMAva.html(AVA,AVKEY,"round");$("ava").title=ST?ST.name:"";
+  $("pmAvaPic").innerHTML=NMAva.html(AVA,AVKEY,"sm round");
+  if(!AS)$("pmRole").textContent=A.t==="z"?`Твой знак — ${Z.name} ${Z.ch}`:"Кабинет ученика"}
+function avEmoji(gi){$("avEm").innerHTML=avBtns(NMAva.EMOJI.map(e=>[`e:${e}:${gi}`,e]))}
+function avPrev(){const A=NMAva.parse(avSel,AVKEY),Z=NMAva.zodiac(AVKEY);$("avPrev").innerHTML=NMAva.html(avSel,AVKEY,"xl round");
+  $("avName").textContent=A.t==="z"?`Знак зодиака — ${Z.name}`:A.t==="p"?"Своё фото":A.t==="e"?"Эмодзи":A.name;
+  $("avZod").textContent=`Вернуть знак зодиака ${Z.ch}`;$("avZod").hidden=A.t==="z";
+  for(const b of $("avF").querySelectorAll("[data-av]"))b.setAttribute("aria-pressed",b.dataset.av===avSel);
+  for(const b of $("avBg").querySelectorAll("[data-gi]"))b.setAttribute("aria-pressed",A.t==="e"&&+b.dataset.gi===A.gi)}
+function avShow(t){for(const b of $("avF").querySelectorAll("[data-avt]"))b.setAttribute("aria-selected",b.dataset.avt===t);$("avA").hidden=t!=="a";$("avE").hidden=t!=="e";$("avP").hidden=t!=="p"}
+function avBuild(){const A=NMAva.parse(avSel,AVKEY);
+  $("avA").innerHTML=`<div class="avgrid">${avBtns([...NMAva.ANIMALS.map(a=>["a:"+a[0],a[1]]),...NMAva.DOGS.map(d=>["a:"+d[0],d[1]])])}</div>`;
+  avEmoji(A.t==="e"?A.gi:NMAva.zodiac(AVKEY).gi);
+  $("avBg").innerHTML=NMAva.GRAD.map((g,i)=>`<button type="button" data-gi="${i}" aria-label="Фон ${i+1}" style="background:linear-gradient(135deg,${g[0]},${g[1]})"></button>`).join("")}
+$("pmAva").onclick=()=>{pmOpen(false);avSel=AVA;avBuild();const t=NMAva.parse(AVA,AVKEY).t;avShow(t==="z"?"a":t);avPrev();$("avDlg").showModal()};
+$("avF").onclick=e=>{const t=e.target.closest("[data-avt]");if(t){avShow(t.dataset.avt);return}
+  const b=e.target.closest("[data-av]");if(b){avSel=b.dataset.av;avPrev();return}
+  const g=e.target.closest("[data-gi]");if(g){const A=NMAva.parse(avSel,AVKEY);avSel=`e:${A.t==="e"?A.em:NMAva.EMOJI[0]}:${g.dataset.gi}`;avEmoji(g.dataset.gi);avPrev()}};
+$("avFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;NMAva.photo(f).then(v=>{avSel=v;avPrev()}).catch(()=>toast("Не получилось открыть фото — попробуй другое"))};
+$("avZod").onclick=()=>{avSel="";avPrev()};
+$("avCancel").onclick=()=>$("avDlg").close();
+$("avSave").onclick=()=>{AVA=avSel;lsSet(LSAV,AVA||null);setAva();$("avDlg").close();toast("Аватарка сохранена","love");
+  if(!AS)api("save",{known:W.filter(w=>known.has(w.h)).map(w=>w.h),total:W.length,stats,hwp:hwProgress(),ava:AVA}).catch(()=>{})};
 /* ===== меню профиля: тема, смена пароля, выход ===== */
 function pmOpen(open){$("pmenu").hidden=!open;$("ava").setAttribute("aria-expanded",open);if(open)$("pmenu").querySelector("button:not([hidden])")?.focus()}
 $("ava").onclick=e=>{e.stopPropagation();pmOpen($("pmenu").hidden)};
@@ -1025,8 +1069,8 @@ function start(){
     const s=d.student;
     ST={name:s.name||"",islands:s.islands||0,note:s.note||"",left:s.left,weak:s.weak||""};
     applyTheme(lsGet(LST)||themeFromStyle(s.style));
-    {const Z=zodiac(d.key),a=$("ava");a.textContent=Z.ch;a.classList.add("zh");a.style.background=`linear-gradient(135deg,${Z.g1},${Z.g2})`;a.style.color="#fff";a.style.fontSize="22px";a.style.textShadow="0 1px 2px rgba(0,0,0,.25)";a.title=`${ST.name} · ${Z.name}`;
-      $("pmName").textContent=ST.name;$("pmRole").textContent=`Твой знак — ${Z.name} ${Z.ch}`}$("pmw").hidden=false;
+    AVKEY=d.key;AVA=(typeof d.ava==="string"?d.ava:typeof s.ava==="string"?s.ava:null);if(AVA===null)AVA=lsGet(LSAV)||"";else if(!AS)lsSet(LSAV,AVA||null);
+    $("pmName").textContent=ST.name;setAva();$("pmw").hidden=false;$("pmAva").hidden=!!AS;
     for(const id of ["pmSep","pmPass","out"])$(id).hidden=!!AS;if(AS)$("pmRole").textContent="Просмотр учителем";
     $("pv").hidden=!AS;if(AS)$("pvSub").textContent=`Так кабинет видит ${firstName(ST.name)||"ученик"}`;
     document.title=`Nihao Mickey · ${ST.name}`;

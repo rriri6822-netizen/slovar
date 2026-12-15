@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="/ui.css?v=3">
+<link rel="stylesheet" href="/ui.css?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -236,6 +236,7 @@ html.ny .trow .btn,html.ny .btn.pink{background:#e63946;color:#fff}
   <div class="acts"><button class="btn alt" id="dlgNo">Отмена</button><button class="btn" id="dlgYes"></button></div>
 </div></dialog>
 
+<script src="/ava.js?v=1"></script>
 <script>
 {
 const API="https://script.google.com/macros/s/AKfycby0VlIFWX8RGrJPOwrkZnwaATEuvcn04RWazptkG_SaBefE92KgxRVFk3z3_PPSacgs/exec";
@@ -256,7 +257,7 @@ const isToday=s=>!!s.next&&+startOf(s.next)===+startOf(Date.now());
 const soon=s=>!!s.next&&new Date(s.next)-Date.now()<7*DAY;
 const low=s=>s.left!=null&&s.left<=1;
 const noAcc=s=>!s.login||!!s.must;
-const avz=(s,cls)=>{const Z=zodiac(s.key);return `<span class="avz${cls?" "+cls:""}" style="--g1:${Z.g1};--g2:${Z.g2}" title="${esc(s.name)} · ${Z.name}" aria-hidden="true">${Z.ch}</span>`};
+const avz=(s,cls)=>NMAva.html(s.ava,s.key,cls,`${s.name} · ${NMAva.parse(s.ava,s.key).name}`);
 const suggest=key=>String(key).split("-")[0].toLowerCase().replace(/[^a-z0-9._-]/g,"");
 const credText=c=>`Кабинет: https://nihaomickey.com/me\nЛогин: ${c.login}\nПароль: ${c.password}`;
 const copy=(text,ok)=>{if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast(ok,"love"),()=>toast("Выделите текст и скопируйте вручную"));else toast("Выделите текст и скопируйте вручную")};
