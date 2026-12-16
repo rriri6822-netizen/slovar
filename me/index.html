@@ -40,6 +40,11 @@ h2{font-size:20px;margin:0 0 12px}
 #nav button span:last-child{font-size:11px;font-weight:700}
 #nav button[aria-selected=true]{background:var(--soft);color:var(--acc)}
 main{max-width:760px;margin:0 auto;padding:18px max(4vw,16px) 110px}
+.empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 20px 24px;border:2px dashed var(--line);border-radius:22px;background:var(--card);text-align:center}
+.empty img{width:76px;height:auto;margin-bottom:4px}
+.empty b{font-size:16px;font-weight:700;line-height:1.35;color:var(--ink)}
+.empty span{font-size:14px;font-weight:500;line-height:1.45;color:var(--mute);max-width:340px}
+#v-les h2{margin-top:32px}
 .msg{padding:50px 0;text-align:center;font-size:18px;color:var(--mute);max-width:560px;margin:0 auto}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 input[type=search],select{flex:1 1 220px;font:inherit;font-size:16px;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
@@ -452,7 +457,7 @@ html.min .gm{border-radius:4px}
     <div id="wrres"></div>
     <button class="btn" id="wrnext" hidden>Следующий иероглиф →</button></div></section>
   <section id="v-hw" hidden><h2>Домашка</h2><div class="hw" id="hwList"></div></section>
-  <section id="v-les" hidden><h2 style="margin-top:28px">Мои уроки</h2><div class="les" id="lesList"></div></section>
+  <section id="v-les" hidden><h2>Мои уроки</h2><div class="les" id="lesList"></div></section>
   <section id="v-game" hidden><div class="game">
     <div><h2><span class="zh">宝藏之旅</span><br>Путешествие за сокровищем</h2>
     <p id="gameInfo"></p><a class="btn" id="gameLink" href="#">Играть →</a></div>
@@ -504,6 +509,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const plain=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-zа-яё0-9一-鿿]/g,"");
 const speakIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 const tickIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const empty=(who,t,sub)=>`<div class="empty"><img src="/img/${who}.webp?v=2" alt="${who==="love"?"Лав":"Долли"}" width="76" height="63"><b>${t}</b>${sub?`<span>${sub}</span>`:""}</div>`;
 const buddy=(who,t,cls)=>`<div class="buddy${cls?" "+cls:""}"><img src="/img/${who}.webp?v=2" alt="${who==="love"?"Лав":"Долли"}" width="46" height="38"><span>${t}</span></div>`;
 function toast(m,who){const t=$("toast");t.innerHTML=(who?`<img src="/img/${who}.webp?v=2" alt="">`:"")+`<span>${esc(m)}</span>`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3000)}
 /* аватарка ученика: знак китайского зодиака + градиент, стабильно по ключу (одинаково в кабинете и админке) */
@@ -707,7 +713,7 @@ function les(){
     ${l.covered?`<div><div class="lab">Что прошли</div>${esc(l.covered)}</div>`:""}
     ${l.hw?`<div><div class="lab">Домашка</div>${esc(l.hw)}</div>`:""}
     ${l.fix?`<div class="fix"><div class="lab">Что подтянуть</div>${esc(l.fix)}</div>`:""}</div>`).join("")
-    :'<div class="msg">Здесь появятся ваши уроки.</div>';
+    :empty("love","Здесь появятся твои уроки","После каждого занятия тут будет запись: что прошли, домашка и что подтянуть");
 }
 /* ===== домашка по режимам ===== */
 const MODES=[["wr",/пропис|черт/i,"Прописи",3],["tones",/(^|[^а-яё])тон(ы|ам|а|ов)?([^а-яё]|$)/i,"Тоны",10],
@@ -737,7 +743,7 @@ function hw(){
   $("hwList").innerHTML=HW.length?HW.map(h=>{const st=hwState(h),label=st.done&&!/провер|сдан|готов/i.test(h.status||"")?"Сделано на сайте":h.status||"Задано";
     return `<div class="hwi"><div class="les">${esc(h.lesson)}</div><span class="badge ${st.done?"ok":badgeCls(h.status)}">${esc(label)}</span>
     <div class="txt">${esc(h.task)}</div>${h.due?`<div class="hint">Срок: ${esc(h.due)}</div>`:""}${hwButtons(h)}</div>`}).join("")
-    :`<div class="msg"><i class="trail"></i>${buddy("dolly","Домашки пока нет — отдыхай!")}</div>`;
+    :empty("dolly","Домашки пока нет — отдыхай!","Новое задание появится здесь после урока");
 }
 function hwGo(m,t){if(t!==""&&t!==topic)setTopic(t);else if(t===""&&topic)setTopic("");showTab(m)}
 $("hwList").onclick=e=>{const b=e.target.closest("[data-hwgo]");if(b)hwGo(b.dataset.hwgo,b.dataset.hwt)};
