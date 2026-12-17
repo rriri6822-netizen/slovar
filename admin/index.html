@@ -164,6 +164,16 @@ html.ny .trow .btn,html.ny .btn.pink{background:#e63946;color:#fff}
   body:has(#nav:not([hidden])) .abin{min-height:0;padding-top:0;padding-bottom:0}
   body:has(#nav:not([hidden])) main{padding-top:28px}
 }
+.gm{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px}
+.gm .gh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gm .gn{font-weight:800}.gm .gn .zh{margin-right:6px}
+.gm .ghint{background:color-mix(in srgb,var(--soft) 70%,var(--card));border:1px solid var(--pink);border-radius:14px;padding:10px 12px;display:grid;gap:8px;font-weight:700;font-size:14px}
+.gm .ghint .bt{display:flex;gap:8px;flex-wrap:wrap}
+.gm .gs{display:flex;flex-wrap:wrap;gap:6px}.gm .gs span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:9px;background:var(--soft)}.gm .gs b{color:#f5a700;letter-spacing:-1px}.gm .gs i{opacity:.3;font-style:normal;letter-spacing:-1px}
+.gm details summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--mute)}
+.gm .gtry{font-size:13px;display:grid;gap:6px;margin-top:6px}.gm .gtry div{border-left:3px solid var(--line);padding-left:8px}.gm .gtry small{color:var(--mute)}
+.gm .gtry ul{margin:2px 0 0;padding-left:18px}
+.btn.ghostg{background:transparent;color:var(--mute);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -333,7 +343,26 @@ function card(s){
     <div class="pills">${pills}</div>
     <div class="prog"><div class="row2"><span class="lab">Слова</span><span>${s.words==null?"таблица недоступна":`${s.known||0} из ${s.words} · ${pct}%`}</span></div><div class="meter"><i style="width:${pct}%"></i></div></div>
     <dl class="mini"><div><dt>Домашка</dt><dd>${s.hwAll?`${s.hwOpen} / ${s.hwAll}`:"—"}</dd></div><div><dt>Уроков</dt><dd>${s.lessons||0}</dd></div><div><dt>Острова</dt><dd>${s.islands>0?`${Math.min(5,s.islands)} / 5`:"—"}</dd></div></dl>
-    ${acc(s)}</article>`;
+    ${gm(s)}${acc(s)}</article>`;
+}
+/* ===== игры ===== */
+const GSTOPS=[["words","Слова"],["nums","Числа"],["listen","На слух"],["market","Рынок"],["cafe","Кафе"],["clothes","Одежда"]];
+const gstar=k=>`<b>${"★".repeat(k)}</b><i>${"★".repeat(3-k)}</i>`;
+const GDISM="nm-gdism";
+function gDism(){try{return JSON.parse(localStorage.getItem(GDISM)||"{}")}catch(e){return {}}}
+function gm(s){
+  const open=!!(s.games||{}).street,best=((s.gbest||{}).street||{}).best||{},hist=(s.ghist||{}).street||{};
+  const nm=esc(String(s.name||"").split(" ")[0]);
+  if(!open){
+    if(s.l8&&!gDism()[s.key])return `<div class="gm"><div class="ghint">🎮 ${nm}: урок 8 пройден — открыть игру «Улица»?<div class="bt"><button class="btn sm" data-gopen="${esc(s.key)}">Открыть</button><button class="btn sm ghostg" data-gdism="${esc(s.key)}">Пока нет</button></div></div></div>`;
+    return `<div class="gm"><div class="gh"><span class="gn"><span class="zh">街道</span>«Улица» · закрыта</span><button class="btn sm alt" data-gopen="${esc(s.key)}">Открыть</button></div></div>`;
+  }
+  const tot=GSTOPS.reduce((a,[id])=>a+(best[id]||0),0);
+  const tries=[];GSTOPS.forEach(([id,ru])=>(hist[id]||[]).forEach(h=>tries.push({...h,ru})));tries.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+  const fd=d=>{try{return new Date(d).toLocaleDateString("ru-RU",{day:"numeric",month:"short"})}catch(e){return ""}};
+  return `<div class="gm"><div class="gh"><span class="gn"><span class="zh">街道</span>«Улица» · ${tot?`${tot} из 18 ★`:"пока без результатов"}</span><button class="btn sm ghostg" data-gclose="${esc(s.key)}">Закрыть</button></div>
+    ${tot?`<div class="gs">${GSTOPS.map(([id,ru])=>`<span>${ru} ${gstar(best[id]||0)}</span>`).join("")}</div>`:""}
+    ${tries.length?`<details><summary>Попытки и ошибки (${tries.length})</summary><div class="gtry">${tries.slice(0,12).map(t=>`<div><b>${esc(t.ru)}</b> ${gstar(t.s||0)} <small>${esc(fd(t.d))} · ${t.m==="master"?"Мастер":"Новичок"}</small>${(t.e||[]).length?`<ul>${t.e.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`).join("")}</div></details>`:""}</div>`;
 }
 function acc(s){
   const c=CRED[s.key];
@@ -392,6 +421,10 @@ $("stats").onclick=e=>{const b=e.target.closest("[data-f]");if(b)setFilter(b.dat
 $("flabel").onclick=e=>{const b=e.target.closest("[data-f]");if(b)setFilter(b.dataset.f)};
 $("grid").onsubmit=e=>{const f=e.target.closest("[data-create]");if(!f)return;e.preventDefault();setLogin(f.dataset.create,f.login.value.trim().toLowerCase(),f.querySelector("button"))};
 $("grid").onclick=async e=>{
+  const go=e.target.closest("[data-gopen],[data-gclose]");if(go){const k=go.dataset.gopen||go.dataset.gclose,on=!!go.dataset.gopen,s=LIST.find(x=>x.key===k);if(!s)return;
+    if(!on&&!await ask(`Закрыть «Улицу» для «${s.name}»?`,"Результаты сохранятся. Игра пропадёт из кабинета ученика, пока вы не откроете её снова.","Закрыть",true))return;
+    go.disabled=true;api("admin.setGame",{key:k,game:"street",open:on}).then(r=>{if(r.error==="auth"){needLogin("Войдите заново.");return}if(!r.ok)throw 0;s.games=Object.assign({},s.games,{street:on});render()}).catch(()=>{go.disabled=false;alert("Не получилось. Проверьте интернет.")});return}
+  const gd=e.target.closest("[data-gdism]");if(gd){const d=gDism();d[gd.dataset.gdism]=1;try{localStorage.setItem(GDISM,JSON.stringify(d))}catch(e){}render();return}
   const c=e.target.closest("[data-copy]");if(c){copy(credText(CRED[c.dataset.copy]),"Скопировано");return}
   const h=e.target.closest("[data-hide]");if(h){delete CRED[h.dataset.hide];render();return}
   const r=e.target.closest("[data-reset]");if(r){closeMenus();const s=LIST.find(x=>x.key===r.dataset.reset);

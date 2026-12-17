@@ -37,7 +37,9 @@ h2{font-size:20px;margin:0 0 12px}
 #nav .tabs{display:contents}
 #nav button{font:inherit;border:0;background:transparent;color:var(--mute);border-radius:14px;padding:6px 2px;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none}
 #nav button .zh{font-size:22px;font-weight:700;line-height:1.2}
-#nav button span:last-child{font-size:11px;font-weight:700}
+#nav button span:last-child{font-size:11px;font-weight:700;white-space:nowrap}
+@media(max-width:480px){#nav button span:last-child{font-size:clamp(9.5px,2.75vw,11px);letter-spacing:-.15px}#nav{gap:0}#nav button{padding-left:0;padding-right:0}}
+@media(max-width:360px){#nav button span[data-short]{font-size:0!important}#nav button span[data-short]::after{content:attr(data-short);font-size:9.5px}}
 #nav button[aria-selected=true]{background:var(--soft);color:var(--acc)}
 main{max-width:760px;margin:0 auto;padding:18px max(4vw,16px) 110px}
 .empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 20px 24px;border:2px dashed var(--line);border-radius:22px;background:var(--card);text-align:center}
@@ -363,6 +365,18 @@ html.min .gm{border-radius:4px}
   #pmw{position:fixed;left:22px;bottom:22px;z-index:12}
   #pmenu{top:auto;bottom:calc(100% + 8px);left:0;right:auto}
 }
+
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.gc{background:var(--card,#fff);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.gc .gart{height:132px;position:relative;display:block}.gc .gart svg{width:100%;height:100%;display:block}
+.gc .gbody{padding:14px 16px 16px;display:grid;gap:10px}
+.gc .gtl{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gc .gtl .zh{font-size:24px;font-weight:800;line-height:1.1}.gc .gtl small{display:block;color:var(--mute);font-size:14px;font-weight:600;margin-top:2px}
+.gc .gtag{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--acc);white-space:nowrap}
+.gc .gst{display:flex;flex-wrap:wrap;gap:6px}.gc .gst span{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:10px;background:var(--soft);color:var(--ink)}.gc .gst b{color:#f5a700;letter-spacing:-1px}.gc .gst i{color:var(--line);font-style:normal;letter-spacing:-1px}
+.gc .gplay2{display:block;text-align:center;font-weight:800;font-size:16px;padding:12px;border-radius:14px;background:var(--acc);color:#fff;text-decoration:none}
+.gc.lock .gart{filter:grayscale(.85) opacity(.55)}.gc.lock .glk{font-size:14px;font-weight:700;color:var(--mute);background:var(--soft);padding:10px 12px;border-radius:12px}
+.hgames{display:flex;align-items:center;gap:12px}.hgames .gi{display:flex}.hgames .gi span{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;margin-right:-8px;border:2px solid var(--card,#fff)}
 </style>
 </head>
 <body>
@@ -381,10 +395,11 @@ html.min .gm{border-radius:4px}
 <nav id="nav" aria-label="Меню" hidden>
   <div class="tabs" role="tablist" aria-label="Разделы">
   <button role="tab" data-tab="home" title="Alt+1" aria-selected="true"><span class="zh">今</span><span>Сегодня</span></button>
-  <button role="tab" data-tab="tr" title="Alt+2" aria-selected="false"><span class="zh">练</span><span>Тренировка</span></button>
-  <button role="tab" data-tab="list" title="Alt+3" aria-selected="false"><span class="zh">词</span><span>Словарь</span></button>
-  <button role="tab" data-tab="wr" title="Alt+4" aria-selected="false"><span class="zh">写</span><span>Прописи</span></button>
-  <button role="tab" data-tab="les" title="Alt+5" aria-selected="false"><span class="zh">课</span><span>Уроки</span></button>
+  <button role="tab" data-tab="tr" title="Alt+2" aria-selected="false"><span class="zh">练</span><span data-short="Практика">Тренировка</span></button>
+  <button role="tab" data-tab="games" title="Alt+3" aria-selected="false"><span class="zh">玩</span><span>Игры</span></button>
+  <button role="tab" data-tab="list" title="Alt+4" aria-selected="false"><span class="zh">词</span><span>Словарь</span></button>
+  <button role="tab" data-tab="wr" title="Alt+5" aria-selected="false"><span class="zh">写</span><span>Прописи</span></button>
+  <button role="tab" data-tab="les" title="Alt+6" aria-selected="false"><span class="zh">课</span><span>Уроки</span></button>
   </div>
 </nav>
 <main>
@@ -459,6 +474,7 @@ html.min .gm{border-radius:4px}
     <button class="btn" id="wrnext" hidden>Следующий иероглиф →</button></div></section>
   <section id="v-hw" hidden><h2>Домашка</h2><div class="hw" id="hwList"></div></section>
   <section id="v-les" hidden><h2>Мои уроки</h2><div class="les" id="lesList"></div></section>
+  <section id="v-games" hidden><h2>Игры</h2><p class="hint" style="margin:-4px 0 14px">Играй между уроками — звёзды сохраняются, а учитель видит, что получается.</p><div class="gl" id="gamesList"></div></section>
   <section id="v-game" hidden><div class="game">
     <div><h2><span class="zh">宝藏之旅</span><br>Путешествие за сокровищем</h2>
     <p id="gameInfo"></p><a class="btn" id="gameLink" href="#">Играть →</a></div>
@@ -688,9 +704,8 @@ function home(){
     ${nextHw?`<div class="hcard"><div class="row2"><span class="lab">Домашка</span>${nextHw.due?`<span class="badge due">${esc(nextHw.due)}</span>`:`<span class="badge ${badgeCls(nextHw.status)}">${esc(nextHw.status||"Задано")}</span>`}</div>
       <div class="hwrow"><div class="ic48 zh">课</div><div><b>${esc(nextHw.lesson)}</b><div class="hint" style="font-size:14px">${esc(nextHw.task)}</div></div></div>
       ${hwButtons(nextHw)}<button class="btn alt" data-go="les" style="justify-self:start">Все задания →</button></div>`:""}
-    ${n>0?`<div class="hcard gamec"><div class="row2"><div><div class="lab">Игра</div><div class="gt zh">宝藏之旅</div><div style="font-size:14px">Путешествие за сокровищем</div></div><img src="/img/love.webp?v=2" alt="Лав" width="64" height="53"></div>
-      <svg viewBox="0 0 320 96" style="width:100%;height:auto;display:block" role="img" aria-label="Открыто ${n} из 5 островов">${pawsPath}${isles}<rect x="284" y="6" width="16" height="12" rx="2" fill="#B5651D"/><rect x="284" y="6" width="16" height="4" fill="#8A4A12"/><rect x="290" y="10" width="4" height="4" fill="#FFE58A"/></svg>
-      <div class="row2"><b style="font-size:14px">Открыто островов: ${n} из 5</b><button class="gplay" data-go="game">Играть →</button></div></div>`:""}
+    ${(n>0||ST.games.street)?`<button class="hcard" data-go="games" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="row2"><span class="lab">Игры</span><span aria-hidden="true" style="color:var(--mute)">→</span></div>
+      <div class="hgames"><div class="gi">${n>0?'<span class="zh" style="background:#19c3dc">宝</span>':''}${ST.games.street?'<span class="zh" style="background:#ff5fa2">街</span>':''}</div><div style="margin-left:8px"><b>${(n>0)+(!!ST.games.street)} ${(n>0)+(!!ST.games.street)===1?'игра доступна':'игры доступны'}</b><div class="hint" style="font-size:14px">${ST.games.street&&!(ST.gres.street||{}).best?'Новая: «Улица» — рынок и кафе':'Продолжай собирать звёзды'}</div></div></div></button>`:""}
     ${W.length?`<button class="hcard" data-go="list" style="text-align:left;font:inherit;color:inherit;cursor:pointer">
       <div class="row2"><span class="lab">Мой словарь</span><span aria-hidden="true" style="color:var(--mute)">→</span></div>
       <div style="display:flex;align-items:baseline;gap:8px"><span class="big2">${k}</span><span style="color:var(--mute)">выучено из ${W.length} ${wordsWord(W.length)}</span></div>
@@ -749,6 +764,24 @@ function hw(){
 }
 function hwGo(m,t){if(t!==""&&t!==topic)setTopic(t);else if(t===""&&topic)setTopic("");showTab(m)}
 $("hwList").onclick=e=>{const b=e.target.closest("[data-hwgo]");if(b)hwGo(b.dataset.hwgo,b.dataset.hwt)};
+
+const STOPS_ST=[["words","Слова"],["nums","Числа"],["listen","На слух"],["market","Рынок"],["cafe","Кафе"],["clothes","Одежда"]];
+const starStr=k=>`<b>${"★".repeat(k)}</b><i>${"★".repeat(3-k)}</i>`;
+function gamesList(){
+  const n=Math.max(0,Math.min(5,ST.islands)),st=!!ST.games.street,best=(ST.gres.street||{}).best||{};
+  const tot=STOPS_ST.reduce((a,[id])=>a+(best[id]||0),0);
+  const street=`<div class="gc${st?"":" lock"}"><a class="gart" ${st?'href="/street/"':''} aria-label="Улица"><svg viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#ffb86b"/><rect y="96" width="400" height="36" fill="#f6d28b"/>
+    <g><rect x="22" y="40" width="96" height="58" fill="#fff4dc" stroke="#3a1f2b" stroke-width="3"/><path d="M16 42 L70 14 L124 42Z" fill="#ff5fa2" stroke="#3a1f2b" stroke-width="3"/><rect x="40" y="24" width="60" height="16" rx="4" fill="#ffd23f" stroke="#3a1f2b" stroke-width="2.5"/><text x="70" y="37" font-size="12" text-anchor="middle" font-weight="800" fill="#3a1f2b">市场</text><circle cx="50" cy="80" r="9" fill="#e8343f" stroke="#3a1f2b" stroke-width="2"/><circle cx="72" cy="80" r="8" fill="#fff" stroke="#3a1f2b" stroke-width="2"/><rect x="86" y="70" width="14" height="20" fill="#fff" stroke="#3a1f2b" stroke-width="2"/></g>
+    <g><rect x="150" y="34" width="104" height="64" fill="#c8323d" stroke="#3a1f2b" stroke-width="3"/><path d="M142 36 L202 10 L262 36Z" fill="#ffd23f" stroke="#3a1f2b" stroke-width="3"/><rect x="172" y="44" width="60" height="16" rx="4" fill="#3a1f2b"/><text x="202" y="57" font-size="12" text-anchor="middle" font-weight="800" fill="#ffd23f">餐厅</text><rect x="192" y="70" width="20" height="28" fill="#6b3a1c" stroke="#3a1f2b" stroke-width="2"/><circle cx="160" cy="46" r="7" fill="#ff4b2b" stroke="#3a1f2b" stroke-width="2"/><circle cx="244" cy="46" r="7" fill="#ff4b2b" stroke="#3a1f2b" stroke-width="2"/></g>
+    <g><rect x="282" y="40" width="100" height="58" fill="#efe2ff" stroke="#3a1f2b" stroke-width="3"/><rect x="296" y="24" width="72" height="16" rx="4" fill="#9a6bff" stroke="#3a1f2b" stroke-width="2.5"/><text x="332" y="37" font-size="12" text-anchor="middle" font-weight="800" fill="#fff">服装店</text><path d="M302 60 h18 l4 8 -6 2 v20 h-14 v-20 l-6 -2z" fill="#ff5fa2" stroke="#3a1f2b" stroke-width="2"/><path d="M336 58 h16 l6 32 h-28z" fill="#3e7bff" stroke="#3a1f2b" stroke-width="2"/></g></svg></a>
+    <div class="gbody"><div class="gtl"><div><div class="zh">街道</div><small>Улица: рынок, кафе и цены</small></div><span class="gtag">Урок 8</span></div>
+    ${st?`<div class="gst">${STOPS_ST.map(([id,ru])=>`<span>${ru} ${starStr(best[id]||0)}</span>`).join("")}</div>
+    <a class="gplay2" href="/street/">${tot?`Играть дальше · ${tot} из 18 ★`:"Играть →"}</a>`:`<div class="glk">🔒 Откроется после урока 8 — учитель откроет игру</div>`}</div></div>`;
+  const treasure=`<div class="gc${n>0?"":" lock"}"><a class="gart" ${n>0?'data-go="game" href="#game"':''} aria-label="宝藏之旅"><svg viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#19c3dc"/><path d="M40 100 L120 70 L210 92 L290 52 L360 30" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" fill="none"/>${[[40,100],[120,70],[210,92],[290,52],[360,30]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y+8}" rx="30" ry="11" fill="#ffe2a1"/><ellipse cx="${x}" cy="${y+4}" rx="21" ry="7" fill="${i<n?"#5FCB7A":"#9DB6BE"}"/>`).join("")}</svg></a>
+    <div class="gbody"><div class="gtl"><div><div class="zh">宝藏之旅</div><small>Путешествие за сокровищем</small></div><span class="gtag">Слова</span></div>
+    ${n>0?`<div class="gst"><span>Острова ${n} из 5</span></div><button class="gplay2" data-go="game" style="border:0;font:inherit;font-weight:800;cursor:pointer">Плыть →</button>`:`<div class="glk">🔒 Острова откроет учитель</div>`}</div></div>`;
+  $("gamesList").innerHTML=(st||!(n>0)?street+treasure:treasure+street);
+}
 function game(){
   const n=Math.max(0,Math.min(5,ST.islands));
   $("gameInfo").textContent=n>=5?"Все острова открыты. Плыви от острова к острову и собери 5 печатей!":`Открыто островов: ${n} из 5. Новые острова откроются после следующих уроков.`;
@@ -1000,9 +1033,9 @@ $("phtopic").onchange=e=>setTopic(e.target.value);
 
 const TRS=["cards","quiz","tones","pairs","phr"];let trLast="quiz";
 function showTab(t){if(t==="tr")t=trLast;if(TRS.includes(t))trLast=t;tab=t;
-  const navT=TRS.includes(t)?"tr":t==="hw"?"les":t==="game"?"home":t;
+  const navT=TRS.includes(t)?"tr":t==="hw"?"les":t==="game"?"games":t;
   for(const b of $("nav").querySelectorAll("[data-tab]"))b.setAttribute("aria-selected",b.dataset.tab===navT);
-  for(const v of ["home","list","cards","quiz","tones","pairs","phr","wr","les","hw","game"])$("v-"+v).hidden=!(v===t||(v==="hw"&&t==="les")||(v==="les"&&t==="hw"));if(t==="wr")wrMake();
+  for(const v of ["home","list","cards","quiz","tones","pairs","phr","wr","les","hw","game","games"])$("v-"+v).hidden=!(v===t||(v==="hw"&&t==="les")||(v==="les"&&t==="hw"));if(t==="wr")wrMake();
   window.scrollTo(0,0);
   $("trbar").hidden=!TRS.includes(t);$("trTitle").hidden=$("trbar").hidden;for(const b of $("trbar").children)b.setAttribute("aria-pressed",b.dataset.sub===t);{const on=$("trbar").querySelector('[aria-pressed="true"]'),R=$("trbar");if(on&&!R.hidden){const l=on.offsetLeft-R.offsetLeft;if(l<R.scrollLeft||l+on.offsetWidth>R.scrollLeft+R.clientWidth)R.scrollLeft=Math.max(0,l-16)}}
   const h=t==="home"?"":"#"+t;if(location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h)}
@@ -1012,6 +1045,7 @@ function setTopic(t){topic=t;renderAll();buildDeck();quiz();tq();wrList();pgNew(
 const byH=h=>W.find(w=>w.h===h);
 $("trbar").onclick=e=>{const b=e.target.closest("[data-sub]");if(b)showTab(b.dataset.sub)};
 $("nav").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab)};
+$("gamesList").onclick=e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();showTab(b.dataset.go)}};
 $("homeTiles").onclick=e=>{const sy=e.target.closest("[data-say]");if(sy){say(byH(sy.dataset.say));return}const g=e.target.closest("[data-hwgo]");if(g){hwGo(g.dataset.hwgo,g.dataset.hwt);return}const b=e.target.closest("[data-go]");if(b)showTab(b.dataset.go)};
 $("chips").onclick=e=>{const b=e.target.closest("[data-t]");if(b)setTopic(b.dataset.t)};
 $("ctopic").onchange=e=>setTopic(e.target.value);$("qtopic").onchange=e=>setTopic(e.target.value);
@@ -1075,7 +1109,7 @@ function start(){
     /* первый вход на этом устройстве: запомнить ключ для локального прогресса и перезапуститься */
     if(!AS&&d.key!==key){lsSet("nm-key",d.key);location.reload();return}
     const s=d.student;
-    ST={name:s.name||"",islands:s.islands||0,note:s.note||"",left:s.left,weak:s.weak||""};
+    ST={games:s.games||{},gres:d.gres||{},name:s.name||"",islands:s.islands||0,note:s.note||"",left:s.left,weak:s.weak||""};
     applyTheme(lsGet(LST)||themeFromStyle(s.style));
     AVKEY=d.key;AVA=(typeof d.ava==="string"?d.ava:typeof s.ava==="string"?s.ava:null);if(AVA===null)AVA=lsGet(LSAV)||"";else if(!AS)lsSet(LSAV,AVA||null);
     $("pmName").textContent=ST.name;setAva();$("pmw").hidden=false;$("pmAva").hidden=!!AS;
@@ -1087,8 +1121,8 @@ function start(){
     for(const h of d.known||[])known.add(h);
     try{localStorage.setItem(LS,JSON.stringify([...known]))}catch(e){}
     $("skel").hidden=true;$("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;
-    hw();renderAll();les();game();buildDeck();quiz();tq();wrList();pgNew();phNew();
-    const sub=location.hash.slice(1);showTab(["list","cards","tr","quiz","tones","pairs","phr","wr","les","hw","game"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
+    hw();renderAll();les();game();gamesList();buildDeck();quiz();tq();wrList();pgNew();phNew();
+    const sub=location.hash.slice(1);showTab(["list","cards","tr","quiz","tones","pairs","phr","wr","les","hw","game","games"].includes(sub)&&!(sub==="game"&&ST.islands<=0)?sub:"home");
     if(!AS&&known.size>(d.known||[]).length)saveKnown();
   }).catch(e=>fail(e==="nostudent"?"Кабинет не найден. Напишите преподавателю.":"Не получилось загрузить кабинет. Проверьте интернет и обновите страницу."));
 }

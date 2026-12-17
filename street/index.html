@@ -35,6 +35,7 @@ body.nohint .py,body.nohint .ru{display:none!important}
   #bub::after{display:none}
   #bub .who{justify-content:center;font-size:12px!important}#bub .zh{font-size:clamp(17px,5.6cqw,26px)!important}#bub .py{font-size:clamp(12px,3.6cqw,17px)!important}#bub .ru{font-size:clamp(11.5px,3.4cqw,16px)!important}
 }
+.rsaved{font-size:13px;font-weight:800;color:#1f9d55;margin-top:4px}
 </style>
 </head>
 <body>
@@ -437,7 +438,7 @@ textarea.cp{width:100%;height:110px;font:13px monospace;border:2px solid var(--i
   <img class="pair" src="img/pair.webp" alt="Лав и Долли">
   <h3 id="rTitle">太棒了！</h3>
   <div class="rstars" id="rStars"></div>
-  <p id="rText" style="font-weight:800;margin:4px 0"></p>
+  <p id="rText" style="font-weight:800;margin:4px 0"></p><div id="rSaved" class="rsaved" hidden></div>
   <div id="rWard"></div>
   <div class="rlist" id="rList"></div>
   <div class="rbtns"><button class="btn pink" id="rNext">Дальше</button><div class="rowb" style="margin:0"><button class="btn teal" id="rCopy">Итоги учителю</button><button class="btn white" id="rAgain">Ещё раз</button></div></div>
@@ -901,6 +902,15 @@ function results(stopId,mist,extra,wardHtml){
   $('#rAgain').onclick=()=>{$('#res').classList.remove('on');openStop(stopId)};
   $('#res').classList.add('on');
   if(st===3){confetti();fx.win()}else fx.ok();
+  cloudSave(stopId,st,mist);
+}
+const NM_API="https://script.google.com/macros/s/AKfycby0VlIFWX8RGrJPOwrkZnwaATEuvcn04RWazptkG_SaBefE92KgxRVFk3z3_PPSacgs/exec";
+function cloudSave(stopId,st,mist){
+  let tok=null;try{tok=localStorage.getItem('nm-token')}catch(e){}
+  const el=$('#rSaved');el.hidden=true;if(!tok||!/nihaomickey\.com$|^localhost$/.test(location.hostname))return;
+  el.textContent='Сохраняю в кабинет…';el.hidden=false;
+  fetch(NM_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'game.save',token:tok,game:'street',stop:stopId,stars:st,mode:CUR.capped?'novice':'master',mist:mist.map(m=>String(m.txt).replace(/<[^>]+>/g,'')).slice(0,4)})})
+    .then(r=>r.json()).then(d=>{if(d&&d.ok){el.textContent='✓ Сохранено в кабинет — учитель увидит'}else el.hidden=true}).catch(()=>{el.hidden=true});
 }
 $('#rCopy').onclick=()=>{const t=$('#rTa').value;const fb=()=>{$('#rTa').hidden=false;$('#rTa').select();$('#rCopy').textContent='Выдели и скопируй'};try{navigator.clipboard.writeText(t).then(()=>{$('#rCopy').textContent='Скопировано ✓'},fb)}catch(e){fb()}};
 
