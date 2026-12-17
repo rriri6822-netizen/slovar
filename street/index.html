@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nihao Mickey · Рынок и кафе</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+<meta name="claude:search" content="Игра-симулятор для уроков китайского: герой ходит по улице с пятью остановками — слова урока, рынок с торгом, кафе с подругой и официантом, цена на слух и магазин одежды с примеркой. Конструктор героя, гардероб из купленной одежды, фразы из кубиков, оплата купюрами, звёзды и итоги для учителя. Гиды — собаки Лав и Долли, персонажи говорят разными голосами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+SC:wght@500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3b1a2e;--pink:#ff4f9a;--pink-d:#d92f78;--pink2:#ffe3f0;--yel:#ffd34d;--yel-d:#e0a800;--teal:#19b9cc;--teal-d:#0d8796;--red:#ec3b46;--good:#22b573;--good-d:#178a56;--bg:#ffeaf4;--soft:#8a5a76}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 20% 0,#fff6fb,#ffd9ea 60%,#ffc4df);color:var(--ink);font:16px/1.35 Nunito,"Noto Sans SC",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.zh{font-family:"Noto Sans SC",sans-serif}.fun{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input{user-select:text;-webkit-user-select:text}
+body.nohint .py,body.nohint .ru{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.btn{position:relative;border:3px solid var(--ink);background:linear-gradient(#ffe27a,var(--yel) 55%,#f5bd1f);color:var(--ink);border-radius:16px;padding:8px 16px;min-height:46px;font-weight:900;font-size:16px;box-shadow:0 4px 0 var(--ink),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.pink{background:linear-gradient(#ff7ab4,var(--pink) 55%,#ef3f8c);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.teal{background:linear-gradient(#4fd6e6,var(--teal) 55%,#12a5b7);color:#fff}
+.btn.white{background:linear-gradient(#fff,#fff 60%,#f3e6ee)}
+.btn.green{background:linear-gradient(#4fdc98,var(--good) 55%,#1ca565);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+@container (max-aspect-ratio:19/20){
+  #bub{left:3%!important;right:3%!important;top:calc((100cqh - 75cqw)/2)!important;bottom:auto!important;max-width:none!important;text-align:center;transform:translateY(-50%) scale(.7)!important;padding:6px 14px 8px!important;border-width:3px!important}
+  #bub.show{transform:translateY(-50%) scale(1)!important}
+  #bub::after{display:none}
+  #bub .who{justify-content:center;font-size:12px!important}#bub .zh{font-size:clamp(17px,5.6cqw,26px)!important}#bub .py{font-size:clamp(12px,3.6cqw,17px)!important}#bub .ru{font-size:clamp(11.5px,3.4cqw,16px)!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ================= HUD ================= -->
+<style>
+.hud{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;background:linear-gradient(#ff6fae,var(--pink));border-bottom:4px solid var(--ink);color:#fff;position:relative;z-index:20}
+.logo{display:flex;align-items:center;gap:6px;border:0;background:none;color:#fff;padding:0;min-height:42px}
+.logo .dg{display:flex}.logo img{width:40px;height:33px;object-fit:contain;margin-right:-8px;filter:drop-shadow(0 2px 0 rgba(59,26,46,.5))}
+.logo b{font-family:"ZCOOL KuaiLe";font-weight:400;font-size:22px;line-height:1;text-shadow:0 2px 0 var(--pink-d);margin-left:10px;white-space:nowrap}
+.hud .ttl{flex:1;text-align:center;font-family:"ZCOOL KuaiLe";font-size:22px;line-height:1;text-shadow:0 2px 0 var(--pink-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .ttl small{font:800 13px Nunito;display:block;text-shadow:none;opacity:.95}
+.pill{display:flex;align-items:center;gap:6px;border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;min-height:40px;padding:2px 10px;font-weight:900;box-shadow:0 3px 0 var(--ink);white-space:nowrap}
+.pill svg{width:20px;height:20px}
+.pill .st{color:#ffb800;font-size:20px;line-height:1}
+.pill.off{background:#ffd3e4}
+.av{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:linear-gradient(#bff1ff,#e9fbff);overflow:hidden;flex:none;padding:0}
+.av svg{width:100%;height:100%}
+@media(max-width:520px){.hud .ttl small{display:none}}
+
+@media(max-width:620px){.logo b{display:none}.hud .ttl{font-size:18px}.hud .ttl small{font-size:11px}.pill{padding:2px 8px;font-size:13px}.hint-t{display:none}}
+.panel{position:fixed;z-index:90;right:10px;top:62px;width:min(330px,calc(100% - 20px));background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;box-shadow:0 6px 0 var(--ink);display:none}
+.panel.on{display:block}
+.panel h3{margin:0 0 6px}
+.row{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:800}
+.row input[type=range]{flex:1;accent-color:var(--pink);height:30px}
+.sw{position:relative;width:56px;height:32px;border-radius:99px;background:#ccc;border:3px solid var(--ink);flex:none;padding:0;margin-left:auto}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:left .2s}
+.sw[aria-checked=true]{background:var(--good)}.sw[aria-checked=true]::after{left:26px}
+</style>
+<header class="hud">
+  <button class="logo" id="goMap" aria-label="На карту"><span class="dg"><img src="img/love.webp" alt=""><img src="img/dolly.webp" alt=""></span><b>你好 Mickey</b></button>
+  <div class="ttl" id="hudT">街道<small>Улица</small></div>
+  <button class="pill" id="hintTop" aria-label="Подсказки: пиньинь и перевод"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H9l-5 4v-4H3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 9h10M7 12h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="hint-t" id="hintT">Подсказки</span></button>
+  <span class="pill" id="starsP" aria-label="Звёзды"><span class="st">★</span><span id="starsN">0</span></span>
+  <button class="pill" id="setBtn" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+</header>
+<div class="panel" id="setPanel" role="dialog" aria-label="Звук и подсказки">
+  <h3>Звук и подсказки</h3>
+  <div class="row">Громкость голоса <input type="range" id="vol" min="1" max="4" step="0.1"></div>
+  <div class="row">Скорость речи <input type="range" id="rate" min="0.75" max="1.1" step="0.05"></div>
+  <div class="row">Звуки игры <button class="sw" id="fxSw" role="switch" aria-label="Звуки игры"></button></div>
+  <div class="row">Режим «Мастер» <button class="sw" id="hintSw" role="switch" aria-label="Режим Мастер"></button></div>
+  <button class="btn white" id="testVoice" style="width:100%">Проверить голос</button>
+</div>
+
+<main style="flex:1;min-height:0;position:relative">
+<style>
+.screen{position:absolute;inset:0;display:none;padding:10px}
+.screen.on{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.play{display:grid;width:100%;height:100%;max-width:1500px;margin:0 auto;grid-template-columns:minmax(0,1fr) clamp(300px,31vw,430px);grid-template-rows:minmax(0,1fr);gap:12px}
+.lcol{display:flex;flex-direction:column;gap:8px;min-height:0}
+.stagebox{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+.side{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto;padding:2px 2px 6px}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  .play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px}
+  #stage{width:min(100cqw,133.333cqh);height:100cqh}
+  .side{max-height:calc(52dvh - 30px)}
+  .screen{padding:8px}
+}
+.mbar{flex:none;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:linear-gradient(#fffbe8,#fff2c2);border:3px solid var(--ink);border-radius:16px;padding:5px 10px;box-shadow:0 3px 0 var(--ink);font-weight:800;font-size:14px}
+.mbar b.lbl{font-family:"ZCOOL KuaiLe";font-weight:400;color:var(--red);font-size:19px}
+.mi{display:inline-flex;align-items:center;gap:3px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:1px 7px 1px 3px;font-weight:800;font-size:13px;white-space:nowrap}
+.mi svg{width:24px;height:24px}
+.mi.ok{background:var(--good);color:#fff}
+.mi .sw2{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+.wallet{margin-left:auto;display:flex;align-items:center;gap:5px;background:var(--ink);color:#fff;border-radius:12px;padding:2px 10px;font-weight:900}
+.wallet b{color:var(--yel);font-size:19px}
+.coin{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a8,#ffc21a 55%,#d99400);border:2px solid #a86d00;display:inline-grid;place-items:center;color:#7a4b00;font-size:11px;font-weight:900;flex:none}
+</style>
+
+<!-- stage & characters -->
+<style>
+.stage{position:relative;width:min(100cqw,133.333cqh);height:min(100cqh,75cqw);border-radius:22px;overflow:hidden;border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);container-type:size;background:var(--sky,#ffe9c7)}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.55) 0 2.5px,transparent 3.5px) 0 0/34px 34px,radial-gradient(circle,rgba(255,255,255,.3) 0 5px,transparent 6.5px) 17px 17px/34px 34px;pointer-events:none}
+.scn{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100cqw,133.333cqh);height:min(100cqh,75cqw);container-type:size;overflow:hidden}
+.scn>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.ch{position:absolute;pointer-events:none;transform-origin:50% 100%;animation:idle 3s ease-in-out infinite;transition:left .8s ease,opacity .35s}
+.ch svg{width:100%;height:100%;display:block;overflow:visible}
+@keyframes idle{50%{transform:translateY(-.8%) scaleY(1.008)}}
+.ch .eyes{transform-origin:70px 78px;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.ch .mouth{transform-origin:70px 99px}
+.ch.talk{animation:talkb .38s ease-in-out infinite}
+.ch.talk .mouth{animation:mouth .13s infinite alternate}
+@keyframes mouth{to{transform:scaleY(2.1)}}
+@keyframes talkb{50%{transform:translateY(-1.6%) rotate(-.8deg)}}
+.ch.hop{animation:hop .5s ease}
+@keyframes hop{30%{transform:translateY(-7%)}60%{transform:translateY(0)}80%{transform:translateY(-2%)}}
+.ch.gone{opacity:0}
+.bubble{position:absolute;z-index:30;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:4px 12px 6px;max-width:56%;opacity:0;transform:scale(.6);transition:opacity .15s,transform .25s cubic-bezier(.3,1.6,.5,1);box-shadow:0 4px 0 rgba(59,26,46,.3);pointer-events:none}
+.bubble .who svg{pointer-events:auto;cursor:pointer;width:1.6em!important;height:1.6em!important;background:var(--pink2);border-radius:50%;padding:2px}
+.bubble.show{opacity:1;transform:scale(1)}
+.bubble .who{font-size:max(11px,2.1cqw);font-weight:900;color:var(--pink);display:flex;align-items:center;gap:4px}
+.bubble .who svg{width:1.2em;height:1.2em}
+.bubble .zh{font-size:max(16px,4.3cqw);font-weight:700;line-height:1.2}
+.bubble .py{font-size:max(12px,2.4cqw);color:var(--soft);line-height:1.2}
+.bubble .ru{font-size:max(11px,2.1cqw);color:var(--soft);font-style:italic;line-height:1.2}
+.bubble::after{content:"";position:absolute;width:16px;height:16px;background:#fff;border:3px solid var(--ink);border-top:0;border-left:0;bottom:-10px;transform:rotate(45deg)}
+@container (max-width:440px){.bubble{max-width:64%;padding:2px 8px 4px;border-width:2px;border-radius:14px}.bubble .who{font-size:10px}.bubble .zh{font-size:15px}.bubble .py{font-size:11px}.bubble .ru{font-size:10.5px}}
+.bubble.tl::after{left:18%}.bubble.tr::after{right:18%}.bubble.tc::after{left:calc(50% - 8px)}
+.emote{position:absolute;z-index:28;width:9cqw;height:9cqw;pointer-events:none;animation:emo 1.6s ease forwards}
+@keyframes emo{0%{transform:scale(0) translateY(0);opacity:0}15%{transform:scale(1.2);opacity:1}30%{transform:scale(1)}80%{opacity:1}100%{transform:translateY(-40%);opacity:0}}
+.float{position:absolute;z-index:40;font-weight:900;font-size:max(18px,5cqw);color:var(--yel);-webkit-text-stroke:1.5px var(--ink);pointer-events:none;animation:fl 1.3s ease-out forwards;font-family:"ZCOOL KuaiLe","Noto Sans SC";white-space:nowrap}
+@keyframes fl{0%{transform:translateY(0) scale(.6);opacity:0}20%{transform:translateY(-10px) scale(1.15);opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.conf{position:fixed;z-index:200;width:10px;height:14px;top:-20px;pointer-events:none}
+.spark{position:absolute;z-index:29;pointer-events:none;width:6cqw;height:6cqw;animation:spk 1s ease forwards}
+@keyframes spk{0%{transform:scale(0) rotate(0)}50%{transform:scale(1.2) rotate(90deg)}100%{transform:scale(0) rotate(180deg)}}
+.item{position:absolute;z-index:6;border:0;background:transparent;padding:0;transition:transform .15s}
+.item:hover:not(:disabled){transform:translateY(-5%) scale(1.07)}
+.item svg{width:100%;height:76%;display:block;filter:drop-shadow(0 .5cqw 0 rgba(59,26,46,.25))}
+.item.sel svg{filter:drop-shadow(0 0 1cqw #fff) drop-shadow(0 0 2cqw var(--pink))}
+.item.sel{animation:selb 1s ease-in-out infinite}
+@keyframes selb{50%{transform:translateY(-3%)}}
+.item.got{opacity:.3}
+.tag{position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(-4deg);background:linear-gradient(#ffe680,var(--yel));border:2px solid var(--ink);border-radius:6px;padding:0 .8cqw 0 1.6cqw;font-weight:900;font-size:max(11px,2.5cqw);white-space:nowrap;box-shadow:0 2px 0 rgba(59,26,46,.4)}
+.tag::before{content:"";position:absolute;left:.5cqw;top:50%;width:.7cqw;height:.7cqw;min-width:4px;min-height:4px;margin-top:-2px;border-radius:50%;background:var(--ink)}
+.tag.cut{background:linear-gradient(#ff7a82,var(--red));color:#fff;animation:shake .5s}
+.tag s{font-size:.75em;opacity:.85;margin-left:2px}
+@keyframes shake{20%,60%{transform:translateX(-50%) rotate(-12deg) scale(1.15)}40%,80%{transform:translateX(-50%) rotate(8deg) scale(1.15)}}
+.curtain{position:absolute;z-index:7;display:flex;pointer-events:none}
+.curtain i{flex:.15;background:repeating-linear-gradient(90deg,#b07cf0 0 1.4cqw,#8d55d9 1.4cqw 2.8cqw);border-bottom:.6cqw solid #6a35b5;transition:flex .5s ease}
+.curtain span{flex:1}
+.curtain.closed i{flex:1}.curtain.closed span{flex:0}
+.food-on{position:absolute;z-index:14;display:flex;justify-content:center;align-items:flex-end;gap:2%}
+.food-on div{width:17%;aspect-ratio:1;position:relative;animation:popin .45s cubic-bezier(.3,1.6,.5,1) both}
+.food-on b{position:absolute;right:-8%;top:-10%;background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:99px;font-size:max(10px,2cqw);padding:0 5px}
+@keyframes popin{from{transform:scale(0)}}
+.receipt{position:absolute;z-index:25;left:29%;top:47%;width:42%;background:#fffef6;border:3px solid var(--ink);padding:1cqw 2cqw 2cqw;font-size:max(11px,2.3cqw);transform:translateY(170%);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s;border-radius:6px}
+.receipt.on{transform:none;opacity:1}
+.receipt h4{margin:0;text-align:center;font-family:"ZCOOL KuaiLe";font-weight:400;font-size:1.4em}
+.receipt .r{display:flex;justify-content:space-between;border-bottom:1px dashed #bbb}
+.receipt .t{font-weight:900}
+.podium{position:absolute;left:44%;top:40%;width:24%;height:38%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;z-index:5}
+.podium svg{width:78%;height:auto;animation:idle 2.4s ease-in-out infinite;filter:drop-shadow(0 1cqw 0 rgba(0,0,0,.2))}
+.podium .nm{font-family:"ZCOOL KuaiLe";font-size:max(18px,5cqw);color:#fff;-webkit-text-stroke:1px var(--ink)}
+.cnt{position:absolute;z-index:12;left:1.5%;bottom:2%;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:0 1cqw;font-weight:900;font-size:max(11px,2.2cqw)}
+</style>
+
+<!-- side / guide / controls -->
+<style>
+.guide{display:flex;gap:8px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px 10px 6px 6px;box-shadow:0 3px 0 var(--ink);flex:none}
+.guide img{width:58px;height:48px;object-fit:contain;flex:none;background:var(--pink2);border-radius:14px;border:2px solid var(--ink);padding:2px}
+.guide p{margin:0;font-weight:800;font-size:15px;line-height:1.3}
+.guide p .nm{color:var(--pink);font-weight:900}
+.guide.bad{background:#ffe9e9;animation:gsh .45s}.guide.good{background:#e6fbee}
+@keyframes gsh{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.ctl{transition:opacity .2s;flex:none}
+.wait{opacity:.45;pointer-events:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.opt{text-align:left;border:3px solid var(--ink);background:linear-gradient(#fff,#fff 70%,#f7eaf1);border-radius:14px;padding:5px 12px;min-height:50px;box-shadow:0 4px 0 var(--ink);transition:transform .08s}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.opt .zh{font-size:18px;font-weight:700;display:block;line-height:1.25}
+.opt .py{font-size:13px;color:var(--soft);display:block;line-height:1.2}
+.opt .ru{font-size:12px;color:var(--soft);display:block;line-height:1.2}
+.opt.main{background:linear-gradient(#ffe680,var(--yel))}.opt.alt{background:linear-gradient(#fff3f8,var(--pink2))}
+.opt.wrong{background:#ffcfd3;animation:gsh .4s}
+.opt .swc{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px;margin-right:4px}
+.cubes{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px;box-shadow:0 4px 0 var(--ink)}
+.cubes .task{font-weight:900;font-size:14px;margin-bottom:6px}
+.ans{min-height:56px;border:3px dashed #d6b3c6;border-radius:14px;padding:4px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:#fffafc}
+.ans:empty::before{content:"Нажимай на кубики по порядку…";color:#bc9bb0;font-weight:800;padding:0 6px;font-size:14px}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tile{border:3px solid var(--ink);background:linear-gradient(#ffe680,var(--yel));border-radius:12px;min-width:46px;min-height:50px;padding:2px 8px;box-shadow:0 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.tile .zh{font-size:21px;font-weight:700}
+.tile .py{font-size:11px;color:#6b4a1a}
+.tile.used{visibility:hidden}
+.tile.in{background:#fff;box-shadow:0 2px 0 var(--ink)}
+.ans.ok .tile{background:var(--good);color:#fff}.ans.ok .tile .py{color:#eafff1}
+.cbar{display:flex;gap:8px;flex-wrap:wrap}
+.cbar .btn{flex:1}
+.pay{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px;box-shadow:0 4px 0 var(--ink)}
+.pay .sum{display:flex;align-items:center;gap:8px;font-weight:900;font-size:14px}
+.pay .sum b{font-size:24px;color:var(--pink)}
+.notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:6px 0}
+.note{border:3px solid var(--ink);border-radius:9px;min-height:44px;font-weight:900;font-size:15px;box-shadow:0 3px 0 var(--ink);color:var(--ink);padding:0;line-height:1.05}
+.note small{display:block;font-size:10px;font-weight:800}
+.note.c1{border-radius:50%;aspect-ratio:1;min-height:0;background:radial-gradient(circle at 35% 35%,#fff3a8,#ffc21a 60%,#d99400)}
+.note.c5{background:#cda6e0}.note.c10{background:#8fd0fa}.note.c20{background:#e7ba86}.note.c50{background:#a6e8b0}.note.c100{background:#ffa8c7}
+.note:disabled{opacity:.3}
+.tray{min-height:34px;border:2px dashed #d6b3c6;border-radius:10px;display:flex;flex-wrap:wrap;gap:3px;padding:3px;align-items:center}
+.tray span{border:2px solid var(--ink);border-radius:6px;padding:0 6px;font-weight:900;font-size:13px;animation:popin .25s}
+.tags4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bigtag{position:relative;border:3px solid var(--ink);background:linear-gradient(#ffe680,var(--yel));border-radius:12px;padding:10px 6px 8px 22px;font-weight:900;font-size:28px;box-shadow:0 5px 0 var(--ink);transform:rotate(-2deg)}
+.bigtag:nth-child(even){transform:rotate(2deg)}
+.bigtag::before{content:"";position:absolute;left:8px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--ink)}
+.bigtag.right{background:var(--good);color:#fff}.bigtag.wrong{background:var(--red);color:#fff;animation:gsh .5s}
+.rowb{display:flex;gap:8px;margin-top:8px}.rowb .btn{flex:1}
+.tmr{position:relative;height:16px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin-bottom:6px;flex:none}
+.tmr i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#22b573,#ffd34d);transition:width .2s linear}
+.tmr.low i{background:linear-gradient(90deg,#ec3b46,#ff7a82)}.tmr.low{animation:gsh .5s infinite}
+.tmr b{position:absolute;right:8px;top:-1px;font-size:11px;font-weight:900}
+.shadow{background:linear-gradient(#f2fff7,#fff);border:3px solid var(--good);border-radius:16px;padding:8px;box-shadow:0 4px 0 var(--ink);text-align:center}
+.shadow .task{font-weight:900;font-size:14px;color:var(--good-d)}
+.shadow .sz{font-size:26px;font-weight:700;line-height:1.2;margin:2px 0}
+.shadow .py{font-size:14px;color:var(--soft)}.shadow .ru{font-size:12.5px;color:var(--soft);font-style:italic}
+.shadow .cbar{margin-top:6px}.shadow .cbar .btn{flex:1 1 30%;min-width:0;padding:4px 6px;font-size:14px}
+.shadow .rec.on{background:linear-gradient(#ff7a82,var(--red));color:#fff;animation:gsh 1s infinite}
+body.nohint .keep .py,body.nohint .keep .ru{display:block!important}
+.modesel{display:flex;gap:6px;flex-wrap:wrap}
+.modesel button{border:3px solid var(--ink);background:#fff;border-radius:12px;min-height:40px;padding:2px 10px;font-weight:900;font-size:14px;text-align:left;line-height:1.1}
+.modesel button small{display:block;font-weight:700;font-size:11px;color:var(--soft)}
+.modesel button[aria-pressed=true]{background:var(--yel)}
+.modesel button[data-mode=master][aria-pressed=true]{background:linear-gradient(#ff7ab4,var(--pink));color:#fff}.modesel button[data-mode=master][aria-pressed=true] small{color:#ffe3f0}
+.cnote{background:#e8f8ff;border:2px dashed var(--teal);border-radius:12px;padding:5px 9px;font-weight:700;font-size:13px;flex:none}
+@media (max-height:720px) and (max-aspect-ratio:1/1),(max-width:360px),(max-height:520px){
+  .hud{padding:3px 8px}.pill{min-height:34px}.logo img{width:32px;height:27px}.hud .ttl{font-size:16px}.hud .ttl small{font-size:10px}
+  .screen{padding:5px!important}.play{gap:5px!important}.side{gap:5px;max-height:calc(58dvh - 20px)!important}
+  .guide{padding:3px 8px 3px 3px;border-radius:14px}.guide img{width:34px!important;height:28px!important}.guide p{font-size:12.5px!important;line-height:1.25}
+  .mbar{font-size:12px;padding:3px 8px}.mbar b.lbl{font-size:15px}.mi svg{width:18px;height:18px}.mi{font-size:11px}.wallet b{font-size:15px}
+  .cubes{padding:5px}.cubes .task{font-size:12.5px;margin-bottom:3px}.ans{min-height:40px;padding:2px}.ans:empty::before{font-size:12px}.pool{gap:4px;margin:5px 0}
+  .tile{min-height:38px!important;min-width:36px!important;padding:1px 6px;border-width:2px}.tile .zh{font-size:17px!important}.tile .py{font-size:9.5px}
+  .btn{min-height:38px;font-size:14px;padding:4px 10px}
+  .opt{min-height:38px!important;padding:2px 8px!important}.opt .zh{font-size:14.5px!important}.opt .py{font-size:11px}.opt .ru{font-size:10.5px}.opts{gap:5px}
+  .kpad{gap:4px}.kpad .k{min-height:38px!important}.kpad .k .zh{font-size:18px!important}.kpad .k .py{font-size:9px}.rowb{margin-top:5px}
+  .note{min-height:36px;font-size:13px}.pay{padding:5px}.pay .sum{font-size:12px}.pay .sum b{font-size:18px}.tray{min-height:26px}
+  .bigtag{font-size:22px;padding:6px 4px 5px 18px}
+  .steps span{font-size:11px;padding:1px}
+}
+@media (max-height:520px) and (min-aspect-ratio:1/1){#scr-start .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)!important;grid-template-rows:minmax(0,1fr)!important}.bld h1,.bld>.guide{display:none}.optgrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.oc svg{height:44px}#scr-map .wrap{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:auto minmax(0,1fr)!important}.play{grid-template-columns:minmax(0,1fr) clamp(250px,42vw,360px)!important;grid-template-rows:minmax(0,1fr)!important}.side{max-height:none!important}.hud .ttl{display:none}.cnote{display:none}}
+@media (max-width:820px),(max-aspect-ratio:1/1){.guide img{width:46px;height:38px}.guide p{font-size:14px}.opt{min-height:44px;padding:3px 10px}.opt .zh{font-size:16px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:46px;min-width:42px}.tile .zh{font-size:19px}.cnote{display:none}}
+</style>
+
+<!-- ================= START (hero builder) ================= -->
+<style>
+#scr-start .wrap{height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;width:100%;max-width:1200px;margin:0 auto;min-height:0}
+.hprev{position:relative;container-type:size;min-height:0;border:4px solid var(--ink);border-radius:26px;background:linear-gradient(#a9e9ff,#dff7ff 62%,#ffd9ea 62%);box-shadow:0 6px 0 var(--ink);overflow:hidden}
+.hprev .ch{left:50%;bottom:4%;height:86%;aspect-ratio:140/250;transform:translateX(-50%);animation:none}
+.hprev .ch svg{animation:idle 3s ease-in-out infinite}
+.hprev .pair{position:absolute;right:2%;bottom:2%;width:28%;max-width:150px}
+.hprev .rnd{position:absolute;left:3%;top:3%}
+.bld{display:flex;flex-direction:column;gap:8px;min-height:0}
+.bld h1{margin:0;font-family:"ZCOOL KuaiLe";font-weight:400;font-size:clamp(26px,4vw,40px);line-height:1.05;color:var(--pink-d)}
+.bld .nm{display:flex;gap:8px}
+.bld input{flex:1;font:800 18px Nunito;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;min-height:46px}
+.tabs{display:flex;gap:5px;overflow-x:auto;flex:none;padding-bottom:4px;scrollbar-width:thin}
+.tabs button{flex:none;border:3px solid var(--ink);background:#fff;border-radius:12px;min-height:40px;padding:2px 10px;font-weight:900;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--pink);color:#fff}
+.optgrid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;align-content:start;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px;box-shadow:0 4px 0 var(--ink)}
+.oc{position:relative;border:3px solid var(--ink);border-radius:14px;background:#fff7fb;padding:2px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+.oc svg{width:100%;height:58px}
+.oc[aria-pressed=true]{outline:4px solid var(--pink);outline-offset:1px;background:#ffe3f0}
+.oc.sw{width:auto;height:auto;margin:0}
+.oc .dot{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink)}
+.oc.lock{opacity:.55}
+.oc .lk{position:absolute;right:3px;top:3px;width:18px;height:18px}
+.oc .own{position:absolute;left:3px;top:2px;background:var(--good);color:#fff;border-radius:6px;font-size:9px;padding:0 4px}
+@media (max-width:820px),(max-aspect-ratio:1/1){#scr-start .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,34%) minmax(0,1fr)}.bld h1{display:none}.hprev .pair{width:24%}}
+</style>
+<section class="screen" id="scr-start">
+  <div class="wrap">
+    <div class="hprev"><div class="ch" id="heroPrev"></div><button class="btn white rnd" id="rndHero">Случайный</button></div>
+    <div class="bld">
+      <h1>Создай своего героя!</h1>
+      <div class="guide" style="box-shadow:none"><img src="img/pair.webp" alt=""><p><span class="nm">Лав и Долли:</span> Привет! Мы будем твоими гидами по улице. Придумай героя — им ты будешь ходить по рынку, кафе и магазину.</p></div>
+      <div class="nm"><input type="text" id="nameIn" maxlength="18" placeholder="Твоё имя" autocomplete="off" aria-label="Имя"></div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="optgrid" id="optgrid"></div>
+      <button class="btn pink" id="startGo" style="font-size:19px">Готово! 出发！</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAP ================= -->
+<style>
+#scr-map .wrap{height:100%;width:100%;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
+.mhead{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px 12px;box-shadow:0 3px 0 var(--ink)}
+.mhead .av{width:52px;height:52px}
+.mhead h2{margin:0;font-family:"ZCOOL KuaiLe";font-weight:400;font-size:clamp(20px,3vw,30px);line-height:1.05}
+.mhead p{margin:0;font-weight:800;font-size:13px;color:var(--soft)}
+.mhead .sp{flex:1}
+@media (max-width:620px){.mhead{flex-wrap:wrap;gap:6px}.mhead .sp,#editHero{display:none}.mhead .modesel{width:100%}.mhead .modesel button{flex:1}.mhead h2{font-size:20px}}
+.stop{position:relative;border:4px solid var(--ink);background:#fff;border-radius:22px;padding:6px;display:flex;flex-direction:column;text-align:center;box-shadow:0 6px 0 var(--ink);transition:transform .12s;min-height:0;overflow:hidden}
+.stop:hover{transform:translateY(-4px) rotate(-1deg)}
+.stop:active{transform:translateY(3px)}
+.stop .ill{flex:1;min-height:0;width:100%;border-radius:14px;overflow:hidden;border:2px solid var(--ink)}
+.stop .ill svg{width:100%;height:100%;display:block}
+.stop[data-stop=words] .ill{background:#bfeeff}.stop[data-stop=nums] .ill{background:#2b2a6b}.stop[data-stop=market] .ill{background:#ffb87a}.stop[data-stop=cafe] .ill{background:#2b2a6b}.stop[data-stop=listen] .ill{background:#19b9cc}.stop[data-stop=clothes] .ill{background:#e9d9ff}
+.stop .n{position:absolute;left:4px;top:4px;width:32px;height:32px;border-radius:50%;background:var(--pink);color:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:16px;z-index:2}
+.stop .t{font-family:"ZCOOL KuaiLe";font-size:clamp(18px,2.4vw,26px);line-height:1.1;margin-top:3px}
+.stop .tr{font-weight:900;font-size:13px;line-height:1.1}
+.stop .st{font-size:19px;letter-spacing:1px;color:#ddd0d6;line-height:1.1}
+.stop .st b{color:#ffb800;font-weight:400}.stop .st i{font-style:normal;color:var(--pink)}
+.stop .bonus{position:absolute;right:4px;top:4px;z-index:2;background:var(--teal);color:#fff;border:2px solid var(--ink);border-radius:8px;font-size:11px;font-weight:900;padding:0 6px}
+.stop.next{animation:nudge 1.6s ease-in-out infinite}
+.stop.next .n{background:var(--good)}
+@keyframes nudge{50%{transform:translateY(-5px)}}
+@media (max-width:820px),(max-aspect-ratio:1/1){#scr-map .wrap{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(3,minmax(0,1fr));gap:8px}.mhead p{display:none}.stop .tr{font-size:12px}.stop .st{font-size:16px}}
+</style>
+<section class="screen" id="scr-map">
+  <div class="wrap" id="mapW">
+    <div class="mhead"><button class="av" id="mapAv" aria-label="Изменить героя"></button><div><h2 id="mapHi">Куда идём?</h2><p>Иди по порядку. ★★★ — только в режиме «Мастер».</p></div><span class="sp"></span><div class="modesel"><button data-mode="novice" aria-pressed="true">Новичок<small>пиньинь, перевод · до ★★</small></button><button data-mode="master" aria-pressed="false">Мастер<small>иероглифы, таймер · ★★★</small></button></div><button class="btn white" id="editHero">Герой</button></div>
+  </div>
+</section>
+
+<!-- ================= WORDS ================= -->
+<style>
+.wbox{flex:1;min-height:0;container-type:size;background:#fff;border:4px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);padding:10px;display:flex;flex-direction:column;overflow:hidden;background-image:radial-gradient(#ffe3f0 1.5px,transparent 2px);background-size:22px 22px}
+.cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(84px,17cqw),1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
+@container (max-aspect-ratio:1/1){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wcard{position:relative;border:3px solid var(--ink);background:linear-gradient(#fff,#fff6fa);border-radius:16px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--ink);min-height:0;overflow:hidden}
+.wcard:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.wcard svg{width:auto;height:42%;max-width:70%}
+.wcard .zh{font-size:clamp(18px,4.2cqmin,32px);font-weight:700;line-height:1.05}
+.wcard .py{font-size:clamp(11px,2.3cqmin,16px);color:var(--soft);line-height:1.1}
+.wcard .ru{font-size:clamp(10px,2.1cqmin,14px);font-weight:800;line-height:1.1}
+.wcard.seen{background:#effff4}
+.wcard.seen::after{content:"✓";position:absolute;right:6px;top:2px;color:var(--good);font-weight:900}
+.newb{position:absolute;left:5px;top:4px;background:var(--pink);color:#fff;border-radius:7px;font-size:10px;font-weight:900;padding:0 5px}
+.bigq{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bigq svg{height:38cqh;width:auto;animation:popin .35s}
+.bigq .zh{font-size:max(30px,9cqmin);font-weight:700;line-height:1.1}
+.bigq .py{font-size:max(15px,3.4cqmin);color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+.vbtn{border:4px solid var(--ink);border-radius:20px;padding:8px;box-shadow:0 5px 0 var(--ink);font-weight:900}
+.vbtn .zh{font-size:40px;display:block;line-height:1}
+.vbtn.chi{background:linear-gradient(#ffe0c2,#ffc28a)}.vbtn.he{background:linear-gradient(#cff4ff,#8fdcf2)}
+.vbtn.wrong{background:#ffcfd3;animation:gsh .4s}
+.pics{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+.pic{border:4px solid var(--ink);background:#fff;border-radius:18px;box-shadow:0 5px 0 var(--ink);min-height:0;display:grid;place-items:center}
+.pic svg{height:80%;width:auto;max-width:90%}
+.pic.right{background:#c9f5d6}.pic.wrong{background:#ffd0d0;animation:gsh .4s}
+.steps{display:flex;gap:5px;flex:none}
+.steps span{flex:1;text-align:center;border:3px solid var(--ink);border-radius:10px;padding:2px;font-weight:900;font-size:13px;background:#fff}
+.steps span.on{background:var(--pink);color:#fff}.steps span.done{background:var(--good);color:#fff}
+.prog{height:12px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;flex:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#ff9ac6);transition:width .3s}
+</style>
+<section class="screen" id="scr-words">
+  <div class="play">
+    <div class="lcol"><div class="steps" id="wSteps"><span>1 · Знакомство</span><span>2 · 吃 или 喝?</span><span>3 · На слух</span></div><div class="wbox" id="wBody"></div></div>
+    <div class="side"><div class="guide" id="wGuide"><img alt=""><p></p></div><div class="ctl" id="wCtl"></div></div>
+  </div>
+</section>
+
+<!-- ================= NUMS ================= -->
+<style>
+.nbox{flex:1;min-height:0;container-type:size;background:linear-gradient(#2b2a6b,#4b3f9c);border:4px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);padding:3cqmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqmin;overflow:hidden;position:relative}
+.nbox .lv{position:absolute;left:3cqmin;top:3cqmin;background:var(--yel);border:3px solid var(--ink);border-radius:10px;padding:0 10px;font-weight:900;font-size:max(13px,3cqmin)}
+.led{background:#0f1a14;border:5px solid var(--ink);border-radius:18px;box-shadow:inset 0 0 20px rgba(0,255,120,.25),0 5px 0 var(--ink);color:#7dff9e;font:900 max(44px,min(22cqh,15cqw)) Nunito,monospace;letter-spacing:.08em;padding:1cqmin 5cqmin;text-shadow:0 0 12px rgba(125,255,158,.8);line-height:1.1}
+.nans{display:flex;flex-wrap:wrap;gap:1.2cqmin;justify-content:center;min-height:max(60px,18cqh);max-width:100%;background:rgba(255,255,255,.12);border:3px dashed rgba(255,255,255,.5);border-radius:16px;padding:1.2cqmin 2cqmin;align-items:center}
+.nans:empty::before{content:"Набери число иероглифами ↓";color:#d9d0ff;font-weight:800}
+.nans span{background:#fff;border:3px solid var(--ink);border-radius:10px;padding:2px 6px;display:flex;flex-direction:column;align-items:center;line-height:1.05;animation:popin .2s}
+.nans span .zh{font-size:max(22px,7cqmin);font-weight:700}
+.nans span .py{font-size:max(11px,2.2cqmin);color:var(--soft)}
+.nans.ok span{background:var(--good);color:#fff}.nans.ok span .py{color:#eafff1}
+.nans.bad{animation:gsh .4s}
+.ncor{color:#fff;font-weight:800;text-align:center;font-size:max(14px,3.2cqmin);min-height:1.4em}
+.ncor .zh{font-size:1.4em;color:var(--yel)}
+.kpad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.kpad .k{border:3px solid var(--ink);background:linear-gradient(#ffe680,var(--yel));border-radius:12px;min-height:52px;box-shadow:0 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0}
+.kpad .k .zh{font-size:24px;font-weight:700}.kpad .k .py{font-size:11px;color:#6b4a1a}
+.kpad .k.u{background:linear-gradient(#bff1ff,#8fdcf2)}
+.kpad .k:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+@media (max-width:820px),(max-aspect-ratio:1/1){.kpad .k{min-height:46px}.kpad .k .zh{font-size:21px}}
+</style>
+<section class="screen" id="scr-nums">
+  <div class="play">
+    <div class="lcol"><div class="prog"><i id="nProg" style="width:0"></i></div><div class="nbox"><span class="lv" id="nLv"></span><div class="led" id="nLed">345</div><div class="nans" id="nAns"></div><div class="ncor" id="nCor"></div></div></div>
+    <div class="side"><div class="guide" id="nGuide"><img alt=""><p></p></div><div class="ctl" id="nCtl"></div></div>
+  </div>
+</section>
+
+<!-- ================= PLAY (market / cafe / clothes / listen) ================= -->
+<section class="screen" id="scr-play">
+  <div class="play">
+    <div class="lcol"><div class="mbar" id="mbar"></div><div class="stagebox"><div class="stage" id="stage"></div></div></div>
+    <div class="side"><div class="guide" id="pGuide"><img alt=""><p></p></div><div class="ctl" id="pCtl"></div><div class="cnote" id="pNote" hidden></div></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= RESULTS ================= -->
+<style>
+.modal{position:fixed;inset:0;z-index:150;background:rgba(59,26,46,.6);display:none;place-items:center;padding:10px}
+.modal.on{display:grid}
+.modal .box{background:#fff;border:4px solid var(--ink);border-radius:24px;padding:12px 16px;width:min(500px,100%);max-height:calc(100dvh - 20px);overflow:auto;text-align:center;animation:popin .4s cubic-bezier(.3,1.6,.5,1);box-shadow:0 8px 0 var(--ink)}
+.modal h3{margin:0;font-family:"ZCOOL KuaiLe";font-weight:400;font-size:clamp(30px,6vw,44px);color:var(--pink);line-height:1.05}
+.modal .pair{height:min(110px,16dvh)}
+.rstars{font-size:46px;letter-spacing:3px;color:#e6dbe1;line-height:1}
+.rstars b{color:#ffb800;font-weight:400;display:inline-block;animation:popin .5s both}
+.rstars i{font-style:normal;color:var(--pink);display:inline-block;animation:popin .5s both}
+.rlist{text-align:left;background:var(--pink2);border-radius:14px;padding:8px 12px;margin:8px 0;font-size:14px}
+.rlist h4{margin:0 0 3px}
+.rlist ul{margin:0;padding-left:18px}
+.rbtns{display:grid;gap:8px}
+.ward{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.ward div{border:3px solid var(--ink);border-radius:14px;background:#fff7d6;padding:4px 8px;font-weight:800;font-size:13px}
+.ward svg{width:52px;height:52px;display:block;margin:0 auto}
+textarea.cp{width:100%;height:110px;font:13px monospace;border:2px solid var(--ink);border-radius:10px;margin-top:6px}
+.intro .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:6px 0}
+.intro .wl button{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:4px;box-shadow:0 3px 0 var(--ink)}
+.intro .wl svg{width:40px;height:40px}
+.intro .wl .zh{display:block;font-size:18px;font-weight:700;line-height:1.1}
+.intro .wl .py,.intro .wl .ru{display:block;font-size:12px}
+</style>
+<div class="modal" id="res" role="dialog" aria-label="Итоги"><div class="box">
+  <img class="pair" src="img/pair.webp" alt="Лав и Долли">
+  <h3 id="rTitle">太棒了！</h3>
+  <div class="rstars" id="rStars"></div>
+  <p id="rText" style="font-weight:800;margin:4px 0"></p>
+  <div id="rWard"></div>
+  <div class="rlist" id="rList"></div>
+  <div class="rbtns"><button class="btn pink" id="rNext">Дальше</button><div class="rowb" style="margin:0"><button class="btn teal" id="rCopy">Итоги учителю</button><button class="btn white" id="rAgain">Ещё раз</button></div></div>
+  <textarea class="cp" id="rTa" hidden readonly></textarea>
+</div></div>
+<div class="modal intro" id="intro" role="dialog" aria-label="Новые слова"><div class="box">
+  <h3 style="font-size:32px">新词 · Новые слова</h3>
+  <p style="font-weight:800;margin:4px 0">Бонусный уровень из Discover China, юнит 8. Нажми на слово, чтобы послушать.</p>
+  <div class="wl keep" id="introL"></div>
+  <div class="rlist" style="margin-top:0"><b>Счётные слова:</b> 一<b>件</b> — кофты, пальто, футболки · 一<b>条</b> — брюки, юбки, шарфы · 一<b>双</b> — пара обуви</div>
+  <button class="btn pink" id="introGo" style="width:100%">Понятно! Идём в магазин</button>
+</div></div>
+
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.__miss=[];
+
+/* ================= store ================= */
+const KEY='nm_street_v4';
+const DEF_LOOK={g:'f',hs:'long',hc:'#6b3b2a',sk:1,ey:'#6b3b1f',top:'hoodie',tc:'#19b9cc',bot:'pants',bc:'#3b4f8f',sh:'#ff4f9a',acc:'star',voice:'f'};
+let P={name:'',look:{...DEF_LOOK},stars:{},ward:{},hint:true,mode:'novice',fx:true,vol:2.6,rate:1};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){P=Object.assign(P,s);P.look=Object.assign({...DEF_LOOK},s.look||{})}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+
+/* ================= audio ================= */
+let AC=null,vGain=null,fGain=null,V=null,VB=null,VRAW=null,vSrc=[],vFin=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-16;c.knee.value=6;c.ratio.value=10;c.attack.value=.002;c.release.value=.12;const m=AC.createGain();m.gain.value=1.5;c.connect(m);m.connect(AC.destination);vGain=AC.createGain();vGain.gain.value=P.vol;vGain.connect(c);fGain=AC.createGain();fGain.gain.value=1.8;fGain.connect(c);decodeV()}catch(e){}}return AC}
+document.addEventListener('pointerdown',()=>{const a=ac();try{a&&a.state==='suspended'&&a.resume()}catch(e){}},true);
+fetch('voice.json').then(r=>r.json()).then(j=>{V=j;return fetch('voice.mp3')}).then(r=>r.arrayBuffer()).then(b=>{VRAW=b;decodeV()}).catch(()=>{});
+function decodeV(){if(!AC||!VRAW||VB)return;const b=VRAW;VRAW=null;try{AC.decodeAudioData(b,d=>{VB=d},()=>{})}catch(e){}}
+const norm=t=>t.replace(/[，。！？、…：\s,.!?]/g,'');
+function resolve(t,v){
+  if(!V)return null;const out=[];
+  for(const part of t.split('……')){
+    const k=norm(part);if(!k)continue;const K=v+'|'+k;
+    if(V[K]){out.push(K);continue}
+    const m=k.match(/^(.*?)([零一二两三四五六七八九十百千]+块)(.*)$/);
+    const f=x=>v+'|'+x;
+    if(!m||!V[f(m[2])]||(m[1]&&!V[f(m[1])])||(m[3]&&!V[f(m[3])])){window.__miss.push(v+'|'+t);return null}
+    if(m[1])out.push(f(m[1]));out.push(f(m[2]));if(m[3])out.push(f(m[3]));
+  }
+  return out.length?out:null;
+}
+function stopVoice(){vSrc.forEach(x=>{try{x.stop()}catch(e){}});vSrc=[];if(vFin){const f=vFin;vFin=null;f()}try{speechSynthesis.cancel()}catch(e){}}
+let zhVoice=null;try{const lv=()=>{zhVoice=speechSynthesis.getVoices().find(v=>/^zh[-_]CN/i.test(v.lang))||null};lv();speechSynthesis.onvoiceschanged=lv}catch(e){}
+function speak(t,v,cb,rate){
+  let done=false;const fin=()=>{if(!done){done=true;if(vFin===fin)vFin=null;cb&&cb()}};
+  stopVoice();
+  const a=ac(),keys=resolve(t,v),r=(rate||1)*P.rate;
+  if(a&&VB&&keys){
+    try{a.resume&&a.resume()}catch(e){}
+    let at=a.currentTime+.05;
+    keys.forEach(k=>{const[st,du]=V[k];const s=a.createBufferSource();s.buffer=VB;s.playbackRate.value=r;s.connect(vGain);s.start(at,st,du);vSrc.push(s);at+=du/r+.05});
+    vFin=fin;setTimeout(fin,(at-a.currentTime)*1000+200);return;
+  }
+  if(!window.speechSynthesis){setTimeout(fin,700+t.length*170);return}
+  vFin=fin;
+  setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t.replace('……','，'));u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=.72*r;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}},80);
+  setTimeout(fin,1800+t.length*400/r);
+}
+function tone(f,t0,d,type,v){const a=ac();if(!a||!P.fx)return;try{const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;const s=a.currentTime+t0;g.gain.setValueAtTime(v||.12,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(fGain);o.start(s);o.stop(s+d+.02)}catch(e){}}
+const fx={pop:()=>tone(720,0,.07,'triangle',.08),tile:()=>tone(900,0,.06,'triangle',.08),coin:()=>{tone(1319,0,.1,'square',.05);tone(1976,.07,.3,'square',.05)},ok:()=>[523,659,784].forEach((f,i)=>tone(f,i*.08,.2,'triangle',.13)),bad:()=>{tone(220,0,.22,'sawtooth',.06);tone(165,.11,.28,'sawtooth',.06)},win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.35,'triangle',.13)),swish:()=>{for(let i=0;i<6;i++)tone(300+i*90,i*.03,.06,'sine',.05)},sparkle:()=>[1568,2093,2637].forEach((f,i)=>tone(f,i*.06,.15,'sine',.06))};
+
+/* ================= numbers ================= */
+const D='零一二三四五六七八九';
+const PYD={'零':'líng','一':'yī','二':'èr','两':'liǎng','三':'sān','四':'sì','五':'wǔ','六':'liù','七':'qī','八':'bā','九':'jiǔ','十':'shí','百':'bǎi'};
+function zhNum(n){
+  if(n<10)return D[n];
+  if(n<20)return '十'+(n%10?D[n%10]:'');
+  if(n<100)return D[Math.floor(n/10)]+'十'+(n%10?D[n%10]:'');
+  const h=Math.floor(n/100),r=n%100;
+  return (h===2?'两':D[h])+'百'+(r?(r<10?'零'+D[r]:(r<20?'一'+zhNum(r):zhNum(r))):'');
+}
+function pyNum(n){const s=zhNum(n);let o='';for(let i=0;i<s.length;i++){let p=PYD[s[i]];if(s[i]==='一'&&s[i+1]==='百')p='yì';o+=p}return o}
+const kuai=n=>({zh:zhNum(n)+'块',py:pyNum(n)+' kuài'});
+const L=(zh,py,ru)=>({zh,py,ru});
+
+/* ================= vocabulary ================= */
+const VOC={
+ mifan:{zh:'米饭',a:'рис',py:'mǐfàn',ru:'рис',v:'吃'},miantiao:{zh:'面条',a:'лапшу',py:'miàntiáo',ru:'лапша',v:'吃'},mianbao:{zh:'面包',a:'хлеб',py:'miànbāo',ru:'хлеб',v:'吃',mw:'个'},
+ jirou:{zh:'鸡肉',a:'курицу',py:'jīròu',ru:'курица',v:'吃'},niurou:{zh:'牛肉',a:'говядину',py:'niúròu',ru:'говядина',v:'吃'},
+ shui:{zh:'水',a:'воду',py:'shuǐ',ru:'вода',v:'喝'},cha:{zh:'茶',a:'чай',py:'chá',ru:'чай',v:'喝'},kafei:{zh:'咖啡',a:'кофе',py:'kāfēi',ru:'кофе',v:'喝'},niunai:{zh:'牛奶',a:'молоко',py:'niúnǎi',ru:'молоко',v:'喝'},
+ jidan:{zh:'鸡蛋',a:'яйцо',py:'jīdàn',ru:'яйцо',v:'吃',mw:'个',nw:1},pingguo:{zh:'苹果',a:'яблоко',py:'píngguǒ',ru:'яблоко',v:'吃',mw:'个',nw:1}
+};
+const WORDS=Object.keys(VOC),FOODS=['mifan','miantiao','mianbao','jirou','niurou'],DRINKS=['shui','cha','kafei','niunai'];
+const CLO={
+ maoyi:{zh:'毛衣',py:'máoyī',ru:'свитер',mw:'件',p:180,slot:'top',g:0},
+ txu:{zh:'T恤',py:'T xù',ru:'футболка',mw:'件',p:60,slot:'top',g:1},
+ dayi:{zh:'大衣',py:'dàyī',ru:'пальто',mw:'件',p:480,slot:'top',g:2},
+ qunzi:{zh:'裙子',py:'qúnzi',ru:'юбка',mw:'条',p:160,slot:'bot',g:1},
+ kuzi:{zh:'裤子',py:'kùzi',ru:'брюки',mw:'条',p:150,slot:'bot',g:3},
+ weijin:{zh:'围巾',py:'wéijīn',ru:'шарф',mw:'条',p:70,slot:'acc',g:0},
+ xie:{zh:'鞋',py:'xié',ru:'обувь',mw:'双',p:260,slot:'sh',g:1}
+};
+const MWPY={'件':'jiàn','条':'tiáo','双':'shuāng','个':'ge'};
+const COLORS={'红色':{py:'hóngsè',ru:'красный',a:['красный','красная','красное','красные'],c:'#ec3b46'},'黑色':{py:'hēisè',ru:'чёрный',a:['чёрный','чёрная','чёрное','чёрные'],c:'#33333d'},'白色':{py:'báisè',ru:'белый',a:['белый','белая','белое','белые'],c:'#f7f3f5'},'蓝色':{py:'lánsè',ru:'синий',a:['синий','синяя','синее','синие'],c:'#3a6ee8'}};
+
+/* ================= voices & line templates ================= */
+const VO={aunt:45,seller:48,waiter:49,friend:48,teacher:111,me_f:47,me_m:50};
+const meV=()=>P.look.voice==='m'?VO.me_m:VO.me_f;
+const T={
+ hello_m:()=>L('你好！你要买什么？','Nǐ hǎo! Nǐ yào mǎi shénme?','Привет! Что хочешь купить?'),
+ ask:id=>L(VOC[id].zh+'多少钱？',VOC[id].py+' duōshao qián?',`Сколько стоит ${VOC[id].ru}?`),
+ price:n=>{const k=kuai(n);return L(k.zh+'。',k.py+'.',n+' юаней.')},
+ tooExp:()=>L('太贵了！便宜一点儿吧？','Tài guì le! Piányi yìdiǎnr ba?','Слишком дорого! Подешевле, а?'),
+ okPrice:n=>{const k=kuai(n);return L('好吧，'+k.zh+'。','Hǎo ba, '+k.py+'.','Ладно, '+n+' юаней.')},
+ noCheaper:()=>L('不能再便宜了。','Bù néng zài piányi le.','Дешевле уже нельзя.'),
+ buy:id=>{const v=VOC[id];return v.mw?L(`我要买一个${v.zh}。`,`Wǒ yào mǎi yí ge ${v.py}.`,`Я куплю ${v.a}.`):L(`我要买${v.zh}。`,`Wǒ yào mǎi ${v.py}.`,`Я куплю ${v.a}.`)},
+ notExp:()=>L('这个很好，不贵！','Zhège hěn hǎo, bú guì!','Это хорошее, недорого!'),
+ whatElse:()=>L('好的。还要什么？','Hǎo de. Hái yào shénme?','Хорошо. Что ещё?'),
+ noThx:()=>L('不要，谢谢。','Bú yào, xièxie.','Не надо, спасибо.'),
+ ok:()=>L('好的。','Hǎo de.','Хорошо.'),
+ done:()=>L('不要了，谢谢。','Bú yào le, xièxie.','Больше не надо, спасибо.'),
+ total:n=>{const k=kuai(n);return L('一共'+k.zh+'。','Yígòng '+k.py+'.','Всего '+n+' юаней.')},
+ totalW:n=>{const k=kuai(n);return L('好的。一共'+k.zh+'。','Hǎo de. Yígòng '+k.py+'.','Хорошо. Всего '+n+' юаней.')},
+ notEnough:()=>L('不够。','Bú gòu.','Не хватает.'),
+ tooMuch:()=>L('太多了！','Tài duō le!','Слишком много!'),
+ change:n=>{const k=kuai(n);return L('找你'+k.zh+'。','Zhǎo nǐ '+k.py+'.','Твоя сдача — '+n+' юаней.')},
+ byeN:()=>L('谢谢！再见！','Xièxie! Zàijiàn!','Спасибо! До свидания!'),
+ byeMe:()=>L('再见！','Zàijiàn!','До свидания!'),
+ byeMe2:()=>L('谢谢，再见！','Xièxie, zàijiàn!','Спасибо, до свидания!'),
+ hello_c:()=>L('你好！欢迎光临！几位？','Nǐ hǎo! Huānyíng guānglín! Jǐ wèi?','Здравствуйте! Добро пожаловать! Сколько вас?'),
+ two:()=>L('两位。','Liǎng wèi.','Нас двое.'),
+ sitEat:()=>L('请坐！你们要吃什么？','Qǐng zuò! Nǐmen yào chī shénme?','Садитесь! Что будете есть?'),
+ fr:(vb,id)=>L(`我要${vb}${VOC[id].zh}，你呢？`,`Wǒ yào ${vb==='吃'?'chī':'hē'} ${VOC[id].py}, nǐ ne?`,`Я буду ${VOC[id].a}, а ты?`),
+ also:(vb,id)=>L(`我也要${vb}${VOC[id].zh}。`,`Wǒ yě yào ${vb==='吃'?'chī':'hē'} ${VOC[id].py}.`,`Я тоже буду ${VOC[id].a}.`),
+ notBut:(vb,a,b)=>L(`我不要${vb}${VOC[a].zh}，我要${vb}${VOC[b].zh}。`,`Wǒ bú yào ${vb==='吃'?'chī':'hē'} ${VOC[a].py}, wǒ yào ${vb==='吃'?'chī':'hē'} ${VOC[b].py}.`,`Я не буду ${VOC[a].a}, я буду ${VOC[b].a}.`),
+ hao:()=>L('好！','Hǎo!','Отлично!'),
+ dou:(vb,id)=>L(`我们都要${vb}${VOC[id].zh}。`,`Wǒmen dōu yào ${vb==='吃'?'chī':'hē'} ${VOC[id].py}.`,`Мы ${G('обе','оба')} будем ${VOC[id].a}.`),
+ drink:()=>L('好的。你们要喝什么？','Hǎo de. Nǐmen yào hē shénme?','Хорошо. Что будете пить?'),
+ cup2:id=>L(`我们要两杯${VOC[id].zh}。`,`Wǒmen yào liǎng bēi ${VOC[id].py}.`,`Нам ${({shui:'два стакана воды',cha:'две чашки чая',kafei:'две чашки кофе',niunai:'два стакана молока'})[id]}.`),
+ cup:id=>L(`我要一杯${VOC[id].zh}。`,`Wǒ yào yì bēi ${VOC[id].py}.`,`Мне ${({shui:'стакан воды',cha:'чашку чая',kafei:'чашку кофе',niunai:'стакан молока'})[id]}.`),
+ wait:()=>L('好的，请等一下。','Hǎo de, qǐng děng yíxià.','Хорошо, подождите немного.'),
+ served:()=>L('来了！请慢用。','Lái le! Qǐng màn yòng.','Готово! Приятного аппетита.'),
+ yummy:()=>L('很好吃！','Hěn hǎochī!','Очень вкусно!'),
+ yummy2:()=>L('对，很好吃！','Duì, hěn hǎochī!','Да, очень вкусно!'),
+ bill:()=>L('服务员，买单！','Fúwùyuán, mǎidān!','Официант, счёт!'),
+ hello_s:()=>L('欢迎光临！随便看看。','Huānyíng guānglín! Suíbiàn kànkan.','Добро пожаловать! Смотрите, не стесняйтесь.'),
+ askC:id=>{const c=CLO[id];return L(`这${c.mw}${c.zh}多少钱？`,`Zhè ${MWPY[c.mw]} ${c.py} duōshao qián?`,`Сколько ${c.g===3?'стоят':'стоит'} ${['этот','эта','это','эти'][c.g]} ${c.ru}?`)},
+ color:cn=>L(`有没有${cn}的？`,`Yǒu méiyǒu ${COLORS[cn].py} de?`,`А ${COLORS[cn].ru} цвет есть?`),
+ have:()=>L('有！','Yǒu!','Есть!'),
+ tryOn:()=>L('我可以试试吗？','Wǒ kěyǐ shìshi ma?','Можно примерить?'),
+ tryOk:()=>L('可以，试衣间在那里。','Kěyǐ, shìyījiān zài nàli.','Конечно, примерочная вон там.'),
+ howLook:()=>L('怎么样？很好看！','Zěnmeyàng? Hěn hǎokàn!','Ну как? Очень красиво!'),
+ disc:()=>L('太贵了！能打折吗？','Tài guì le! Néng dǎzhé ma?','Дорого! Можно скидку?'),
+ discOk:n=>{const k=kuai(n);return L('好吧，打八折，'+k.zh+'。','Hǎo ba, dǎ bā zhé, '+k.py+'.','Ладно, скидка 20% (八折) — '+n+' юаней.')},
+ takeC:id=>L(`我要这${CLO[id].mw}。`,`Wǒ yào zhè ${MWPY[CLO[id].mw]}.`,'Я беру это.'),
+ elseS:()=>L('好的。还要别的吗？','Hǎo de. Hái yào bié de ma?','Хорошо. Что-нибудь ещё?'),
+ byeS:()=>L('谢谢！欢迎再来！','Xièxie! Huānyíng zài lái!','Спасибо! Приходите ещё!')
+};
+
+/* ================= art helpers ================= */
+const O='stroke="#3b1a2e" stroke-width="2.5" stroke-linejoin="round"';
+function shade(hex,a){let c=hex.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');let [r,g,b]=[0,2,4].map(i=>parseInt(c.substr(i,2),16));const t=a<0?0:255,p=Math.abs(a);r=Math.round((t-r)*p)+r;g=Math.round((t-g)*p)+g;b=Math.round((t-b)*p)+b;return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const ICON={
+ mifan:`<path d="M10 34h44a22 20 0 0 1-44 0z" fill="#3a6ee8" ${O}/><path d="M12 34q20-24 40 0z" fill="#fff" ${O}/><path d="M18 46h28" stroke="#fff" stroke-width="3"/><path d="M44 6l-8 26M52 8l-12 24" stroke="#a0603a" stroke-width="3" stroke-linecap="round"/>`,
+ miantiao:`<path d="M6 32h52a26 22 0 0 1-52 0z" fill="#fff" ${O}/><path d="M10 38h44" stroke="#ec3b46" stroke-width="3"/><path d="M12 32q4-9 8 0t8 0 8 0 8 0 8 0" stroke="#f3c24a" stroke-width="5" fill="none"/><path d="M40 4L30 30M48 6L36 30" stroke="#a0603a" stroke-width="3" stroke-linecap="round"/>`,
+ mianbao:`<path d="M6 42q0-24 26-24t26 24v10H6z" fill="#e0a458" ${O}/><path d="M10 40q0-18 22-18" stroke="#f6cf92" stroke-width="3" fill="none"/><path d="M18 30l6 8M30 26l6 9M42 28l6 8" stroke="#a8692c" stroke-width="3" stroke-linecap="round"/>`,
+ jirou:`<ellipse cx="30" cy="56" rx="22" ry="4" fill="#3b1a2e" opacity=".15"/><path d="M38 36L50 48" stroke="#3b1a2e" stroke-width="11" stroke-linecap="round"/><circle cx="49" cy="54" r="6.5" fill="#3b1a2e"/><circle cx="55" cy="47" r="6.5" fill="#3b1a2e"/><path d="M38 36L50 48" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="49" cy="54" r="4.2" fill="#fff"/><circle cx="55" cy="47" r="4.2" fill="#fff"/><path d="M6 28Q6 8 26 8Q44 8 46 24Q48 40 32 44Q6 50 6 28Z" fill="#e8903c" ${O}/><path d="M13 24Q15 14 26 13" stroke="#ffd49a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 36q8 3 16-2" stroke="#b8661f" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+ niurou:`<path d="M8 32q2-18 26-18t24 18q-2 20-26 20T8 32z" fill="#d8434e" ${O}/><path d="M16 30q10-8 20 0t16 2" stroke="#ffe3e6" stroke-width="4" fill="none"/><circle cx="44" cy="36" r="5" fill="#fff" ${O}/>`,
+ shui:`<path d="M26 8h12v8l6 8v32a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V24l6-8z" fill="#bfe6ff" ${O}/><rect x="25" y="2" width="14" height="7" rx="2" fill="#3a6ee8" ${O}/><rect x="20" y="32" width="24" height="10" fill="#fff"/><path d="M24 22v30" stroke="#fff" stroke-width="3" opacity=".7"/>`,
+ cha:`<path d="M8 28h48q-2 24-24 24T8 28z" fill="#fff" ${O}/><ellipse cx="32" cy="28" rx="24" ry="5" fill="#b9cf63" ${O}/><path d="M16 40q16 6 32 0" stroke="#3a6ee8" stroke-width="2.5" fill="none"/><path d="M24 20q-4-6 0-12M36 20q-4-6 0-12" stroke="#c9b9c2" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ kafei:`<ellipse cx="32" cy="54" rx="24" ry="6" fill="#fff" ${O}/><path d="M14 26h34v14a13 13 0 0 1-13 13h-8a13 13 0 0 1-13-13z" fill="#fff" ${O}/><ellipse cx="31" cy="26" rx="17" ry="4" fill="#6b3b1f"/><path d="M48 30a7 7 0 0 1 0 14" stroke="#3b1a2e" stroke-width="3" fill="none"/><path d="M25 18q-4-5 0-10M35 18q-4-5 0-10" stroke="#c9b9c2" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ niunai:`<path d="M18 22l6-12h16l6 12v36H18z" fill="#fff" ${O}/><path d="M18 22h28" stroke="#3b1a2e" stroke-width="2.5"/><rect x="18" y="32" width="28" height="16" fill="#3a6ee8"/><path d="M22 44q4-8 10-4t10-2" stroke="#fff" stroke-width="2.5" fill="none"/>`,
+ jidan:`<ellipse cx="24" cy="38" rx="13" ry="16" fill="#fff3e0" ${O}/><ellipse cx="42" cy="40" rx="13" ry="16" fill="#f7dcc0" ${O}/><path d="M18 30q3-4 6-4" stroke="#fff" stroke-width="3" fill="none"/>`,
+ pingguo:`<path d="M32 20q-14-8-22 4t2 28q8 10 20 4 12 6 20-4 10-16 2-28t-22-4z" fill="#ec3b46" ${O}/><path d="M32 20q0-8 4-12" stroke="#5a2f18" stroke-width="3" fill="none"/><path d="M36 12q8-6 14 0-8 6-14 0z" fill="#22b573" ${O}/><path d="M18 30q2-6 8-6" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`
+};
+const icon=id=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[id]}</svg>`;
+const CLOP={
+ maoyi:c=>`<path d="M20 22L32 14Q40 21 48 14L60 22L70 42L60 46L58 38V70H22V38L20 46L10 42Z" fill="${c}"/><rect x="22" y="63" width="36" height="7" fill="${shade(c,-.25)}" stroke="none"/><path d="M30 30v30M40 26v34M50 30v30" stroke="${shade(c,-.18)}" stroke-width="2.5"/>`,
+ txu:c=>`<path d="M18 20L32 14Q40 21 48 14L62 20L71 32L61 37L58 32V70H22V32L19 37L9 32Z" fill="${c}"/><path d="M40 36l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ff4f9a" stroke="none"/>`,
+ dayi:c=>`<path d="M22 12L34 8L40 20L46 8L58 12L67 32L62 74H18L13 32Z" fill="${c}"/><path d="M40 20V74" stroke="${shade(c,-.3)}" stroke-width="2"/><circle cx="44" cy="36" r="2.5" fill="#3b1a2e"/><circle cx="44" cy="50" r="2.5" fill="#3b1a2e"/><circle cx="44" cy="64" r="2.5" fill="#3b1a2e"/>`,
+ qunzi:c=>`<path d="M27 16H53L67 68H13Z" fill="${c}"/><rect x="27" y="16" width="26" height="7" fill="${shade(c,-.25)}" stroke="none"/><path d="M34 24L28 68M46 24L52 68M40 24V68" stroke="${shade(c,-.2)}" stroke-width="2"/>`,
+ kuzi:c=>`<path d="M24 10H56L61 72H45L40 32L35 72H19Z" fill="${c}"/><rect x="24" y="10" width="32" height="6" fill="${shade(c,-.25)}" stroke="none"/>`,
+ weijin:c=>`<path d="M18 18H62V30H18Z" fill="${c}"/><path d="M44 30H55V66H44Z" fill="${c}"/><path d="M45 66V74M48 66V74M51 66V74M54 66V74" stroke-width="2"/><path d="M18 24H62" stroke="${shade(c,.4)}" stroke-width="3"/>`,
+ xie:c=>`<path d="M6 54Q8 38 20 38L26 46Q38 50 42 58V64H6Z" fill="${c}"/><path d="M38 44Q40 28 52 28L58 36Q70 40 74 48V54H38Z" fill="${c}"/><rect x="6" y="60" width="36" height="4" fill="#3b1a2e" stroke="none"/><rect x="38" y="50" width="36" height="4" fill="#3b1a2e" stroke="none"/>`
+};
+const cicon=(id,c)=>`<svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#3b1a2e" stroke-width="2.5" stroke-linejoin="round" fill="none">${CLOP[id](c)}</g></svg>`;
+
+/* ================= PERSON ================= */
+const SKINS=[['#ffe6d6','#f6c4a8'],['#ffdcc4','#f0b393'],['#f3c49c','#d99a6c'],['#d99a6c','#b8774a'],['#a8693f','#87502b']];
+const HS={
+ long:{n:'Длинные',b:'M24 70Q20 22 70 20Q120 22 116 70L122 170Q96 180 70 172Q44 180 18 170Z',f:'M28 78Q24 26 70 26Q116 26 112 78Q106 50 92 46Q84 60 72 54Q66 42 56 52Q46 58 40 48Q30 56 28 78Z'},
+ wavy:{n:'Волнистые',b:'M24 70Q20 22 70 20Q120 22 116 70Q126 100 118 122Q128 148 112 172Q92 182 70 174Q48 182 28 172Q12 148 22 122Q14 100 24 70Z',f:'M28 78Q24 26 70 26Q116 26 112 78Q108 54 96 48Q90 60 78 52Q70 42 60 52Q50 60 42 50Q32 58 28 78Z'},
+ bob:{n:'Каре',b:'M22 76Q18 20 70 20Q122 20 118 76L120 116Q106 124 98 108H42Q34 124 20 116Z',f:'M28 70Q26 26 70 26Q114 26 112 70L108 62Q90 54 70 56Q50 54 32 62Z'},
+ buns:{n:'Пучки',b:'M24 76Q20 22 70 22Q120 22 116 76L116 100Q104 108 98 96H42Q36 108 24 100Z',f:'M28 70Q26 26 70 26Q114 26 112 70L108 62Q90 54 70 56Q50 54 32 62Z',x:c=>`<circle cx="34" cy="28" r="17" fill="${c}"/><circle cx="106" cy="28" r="17" fill="${c}"/>`},
+ pony:{n:'Хвост',b:'M26 78Q22 22 70 22Q118 22 114 78Q112 60 104 54L36 54Q28 60 26 78Z',f:'M28 74Q26 24 72 26Q112 28 112 64Q96 44 74 50Q50 46 28 74Z',x:c=>`<path d="M100 34Q142 42 136 108Q132 142 114 152Q126 104 98 62Z" fill="${c}"/>`},
+ twin:{n:'Хвостики',b:'M26 78Q22 22 70 22Q118 22 114 78Q112 60 104 54L36 54Q28 60 26 78Z',f:'M28 78Q24 26 70 26Q116 26 112 78Q106 50 92 46Q84 60 72 54Q66 42 56 52Q46 58 40 48Q30 56 28 78Z',x:c=>`<path d="M32 46Q0 64 8 128Q12 150 26 156Q16 110 40 68Z" fill="${c}"/><path d="M108 46Q140 64 132 128Q128 150 114 156Q124 110 100 68Z" fill="${c}"/>`},
+ short:{n:'Короткие',b:'M28 74Q24 20 70 20Q116 20 112 74Q112 56 104 50L36 50Q28 56 28 74Z',f:'M28 68Q30 24 70 24Q110 24 112 68Q104 46 88 44L84 54L76 44L66 54L58 44Q40 46 28 68Z'},
+ spiky:{n:'Ёжик',b:'M28 74Q24 20 70 20Q116 20 112 74Q112 56 104 50L36 50Q28 56 28 74Z',f:'M26 70Q22 30 38 24L44 8L56 20L66 4L76 18L90 6L96 24Q118 30 114 70Q108 48 92 46L84 58L76 46L64 58L56 46Q40 48 26 70Z'},
+ side:{n:'Пробор',b:'M26 74Q22 20 70 20Q118 20 114 74Q112 56 104 50L36 50Q28 56 26 74Z',f:'M26 70Q24 24 66 22Q112 22 114 66Q106 44 88 40Q70 40 52 50Q36 54 26 70Z'},
+ messy:{n:'Лохматые',b:'M26 74Q22 20 70 20Q118 20 114 74Q112 56 104 50L36 50Q28 56 26 74Z',f:'M26 70Q22 34 34 28L30 16L46 24L50 10L62 22L72 8L80 22L94 12L94 28Q118 34 114 70Q108 50 94 46L88 56L80 46L70 58L60 46L50 56L44 46Q32 50 26 70Z'},
+ curly:{n:'Кудри',b:'M22 80Q16 20 70 18Q124 20 118 80Q130 96 118 112Q108 122 96 112H44Q32 122 22 112Q10 96 22 80Z',f:'M28 70Q30 30 50 28Q56 20 70 22Q84 20 90 28Q110 30 112 70Q104 54 94 54Q88 46 80 52Q72 44 64 52Q56 46 48 54Q36 52 28 70Z'}
+};
+const TOPS={hoodie:'Худи',tee:'Футболка',dress:'Платье',uniform:'Матроска',jacket:'Жакет',overalls:'Комбинезон',qipao:'Ципао',maoyi:'毛衣 свитер',txu:'T恤 футболка',dayi:'大衣 пальто'};
+const BOTS={pants:'Брюки',skirt:'Юбка',shorts:'Шорты',qunzi:'裙子 юбка',kuzi:'裤子 джинсы'};
+const ACCS={none:'Нет',star:'Звёздочка',bow:'Бант',glasses:'Очки',cap:'Кепка',phones:'Наушники',flower:'Цветок',weijin:'围巾 шарф'};
+const SHOES={basic:'Туфли',xie:'鞋 кроссовки'};
+const HAIRC=['#2a1d28','#6b3b2a','#a8642f','#e8b04a','#f2e0b6','#ff6fae','#9b6ee8','#3a8fe8','#2fbf8f','#ec3b46'];
+const TOPC=['#19b9cc','#ff4f9a','#ffd34d','#9b6ee8','#22b573','#ec3b46','#3a6ee8','#ff8a3d','#f7f3f5','#33333d'];
+const BOTC=['#3b4f8f','#33333d','#f7f3f5','#ff4f9a','#9b6ee8','#a8642f','#22b573','#ffd34d'];
+const EYEC=['#6b3b1f','#2a1d28','#3a7fd0','#22a57a','#9b5de5'];
+let UID=0;
+function person(l,o={}){
+  const u='u'+(UID++),sk=SKINS[l.sk]||SKINS[1],hc=l.hc,hd=shade(hc,-.3),hl=shade(hc,.3);
+  const tc=l.tc,td=shade(tc,-.22),bc=l.bc,bd=shade(bc,-.25),top=l.top,bot=l.bot;
+  const hs=HS[l.hs]||HS.long;
+  const ward=o.ward||{};
+  let out=`<svg viewBox="0 0 140 250" aria-hidden="true"><defs><linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hl}"/><stop offset=".45" stop-color="${hc}"/><stop offset="1" stop-color="${hd}"/></linearGradient><radialGradient id="${u}f" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="${shade(sk[0],.35)}"/><stop offset=".7" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></radialGradient><linearGradient id="${u}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(l.ey,-.5)}"/><stop offset=".6" stop-color="${l.ey}"/><stop offset="1" stop-color="${shade(l.ey,.45)}"/></linearGradient><linearGradient id="${u}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(tc,.2)}"/><stop offset=".6" stop-color="${tc}"/><stop offset="1" stop-color="${td}"/></linearGradient><linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(bc,.15)}"/><stop offset="1" stop-color="${bd}"/></linearGradient></defs>`;
+  out+=`<ellipse cx="70" cy="244" rx="40" ry="6" fill="rgba(59,26,46,.18)"/>`;
+  out+=`<g stroke="#3b1a2e" stroke-width="3" stroke-linejoin="round">`;
+  out+=`<path d="${hs.b}" fill="url(#${u}h)"/>`+(hs.x?`<g>${hs.x(`url(#${u}h)`)}</g>`:'');
+  const long=['dress','qipao','dayi'].includes(top);
+  const shoeC=l.sh,sneaker=l.shoe==='xie';
+  const legs=(y1,c)=>`<path d="M50 ${y1}h16v${234-y1}h-16z" fill="${c}"/><path d="M74 ${y1}h16v${234-y1}h-16z" fill="${c}"/>`;
+  if(!long){
+    if(bot==='pants'||bot==='kuzi'){out+=legs(190,`url(#${u}b)`);if(bot==='kuzi')out+=`<path d="M58 196v34M82 196v34" stroke="${shade(bc,.35)}" stroke-width="1.5" stroke-dasharray="3 3"/>`}
+    else if(bot==='shorts'){out+=legs(208,sk[0])+`<path d="M40 190H100L102 214H74L70 204L66 214H38Z" fill="url(#${u}b)"/>`}
+    else{out+=legs(214,sk[0])+`<path d="M40 190H100L114 222H26Z" fill="url(#${u}b)"/>`+(bot==='qunzi'?`<path d="M54 192L46 222M70 192V222M86 192L94 222" stroke="${bd}" stroke-width="2"/>`:'')}
+  }else out+=legs(214,top==='dayi'?`url(#${u}b)`:sk[0]);
+  out+=sneaker?`<path d="M44 230h24q4 0 4 6v6H40v-6q0-6 4-6z" fill="${shoeC}"/><path d="M72 230h24q4 0 4 6v6H68v-6q0-6 4-6z" fill="${shoeC}"/><path d="M40 240h32M68 240h32" stroke="#fff" stroke-width="2.5"/>`:`<ellipse cx="57" cy="238" rx="13" ry="7" fill="${shoeC}"/><ellipse cx="83" cy="238" rx="13" ry="7" fill="${shoeC}"/>`;
+  // torso
+  const T0='M38 124Q70 112 102 124L106 196H34Z';
+  if(top==='hoodie')out+=`<path d="${T0}" fill="url(#${u}t)"/><path d="M50 120Q70 138 90 120" fill="none" stroke="${td}" stroke-width="6"/><path d="M62 128v16M78 128v16" stroke="#fff" stroke-width="2.5"/><path d="M52 168h36v18H52z" fill="${td}"/>`;
+  else if(top==='tee')out+=`<path d="${T0}" fill="url(#${u}t)"/><path d="M58 120Q70 132 82 120" fill="none"/><circle cx="70" cy="156" r="9" fill="#fff" stroke-width="2"/>`;
+  else if(top==='txu')out+=`<path d="${T0}" fill="url(#${u}t)"/><path d="M58 120Q70 132 82 120" fill="none"/><path d="M70 142l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ff4f9a" stroke-width="1.5"/>`;
+  else if(top==='maoyi')out+=`<path d="${T0}" fill="url(#${u}t)"/><path d="M34 186H106V196H34Z" fill="${td}"/><path d="M58 120Q70 128 82 120" fill="none" stroke="${td}" stroke-width="5"/><path d="M56 136v48M70 134v50M84 136v48" stroke="${td}" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+  else if(top==='dress')out+=`<path d="M40 124Q70 112 100 124L118 222H22Z" fill="url(#${u}t)"/><path d="M40 160H100" stroke="${td}" stroke-width="5"/><path d="M58 120Q70 132 82 120" fill="#fff"/>`;
+  else if(top==='qipao')out+=`<path d="M42 124Q70 112 98 124L106 224H34Z" fill="url(#${u}t)"/><path d="M60 116H80V124H60Z" fill="${td}"/><path d="M70 124Q84 136 92 134" stroke="#ffd34d" stroke-width="2.5" fill="none"/><circle cx="86" cy="146" r="2.5" fill="#ffd34d"/><circle cx="86" cy="158" r="2.5" fill="#ffd34d"/><path d="M98 200L94 224" stroke="${td}"/><path d="M50 150q6-8 12 0t12 0" stroke="${shade(tc,.4)}" fill="none" stroke-width="2"/>`;
+  else if(top==='dayi')out+=`<path d="M36 122Q70 110 104 122L112 226H28Z" fill="url(#${u}t)"/><path d="M70 126V226" stroke="${td}" stroke-width="2.5"/><path d="M56 118L70 138L84 118" fill="${shade(tc,.2)}"/><circle cx="76" cy="152" r="3" fill="#3b1a2e"/><circle cx="76" cy="172" r="3" fill="#3b1a2e"/><circle cx="76" cy="192" r="3" fill="#3b1a2e"/><path d="M36 190H104" stroke="${td}" stroke-width="2"/>`;
+  else if(top==='uniform')out+=`<path d="${T0}" fill="#fbf7f9"/><path d="M44 122L70 150L96 122L104 134L70 162L36 134Z" fill="url(#${u}t)"/><path d="M62 156l8 6 8-6-8 12z" fill="#ec3b46"/>`;
+  else if(top==='jacket')out+=`<path d="${T0}" fill="#fbf7f9"/><path d="M38 124Q52 116 62 120L64 196H34Z" fill="url(#${u}t)"/><path d="M102 124Q88 116 78 120L76 196H106Z" fill="url(#${u}t)"/><path d="M62 120L54 146M78 120L86 146" stroke="${td}" stroke-width="3"/>`;
+  else if(top==='overalls')out+=`<path d="${T0}" fill="url(#${u}t)"/><path d="M52 142H88V196H52Z" fill="url(#${u}b)"/><path d="M52 142L44 124M88 142L96 124" stroke="${bd}" stroke-width="5"/><circle cx="56" cy="148" r="2.5" fill="#ffd34d"/><circle cx="84" cy="148" r="2.5" fill="#ffd34d"/>`;
+  else if(top==='apron')out+=`<path d="${T0}" fill="url(#${u}t)"/><path d="M48 130H92L98 204H42Z" fill="#3a6ee8"/><path d="M56 160H84V176H56Z" fill="#7fa6ff"/>`;
+  else if(top==='waiter')out+=`<path d="${T0}" fill="#fbf7f9"/><path d="M42 124L70 162L98 124L104 196H36Z" fill="#2b2b33"/><path d="M58 122l12 6-12 6zM82 122l-12 6 12 6z" fill="#ec3b46"/>`;
+  else if(top==='seller')out+=`<path d="${T0}" fill="url(#${u}t)"/><path d="M60 120L70 140L80 120" fill="#fff"/><rect x="78" y="140" width="18" height="10" rx="2" fill="#ffd34d" stroke-width="2"/>`;
+  // arms
+  const sl=['dress','qipao','tee','txu','uniform'].includes(top)?sk[0]:(top==='waiter'?'#fbf7f9':(top==='jacket'||top==='dayi'||top==='maoyi'||top==='hoodie'||top==='seller'||top==='apron'||top==='overalls')?(top==='overalls'?tc:`url(#${u}t)`):`url(#${u}t)`);
+  const armSleeve=top==='tee'||top==='txu'||top==='uniform'||top==='dress'||top==='qipao';
+  out+=`<path d="M42 128Q26 154 32 182" fill="none" stroke="#3b1a2e" stroke-width="17" stroke-linecap="round"/><path d="M42 128Q26 154 32 182" fill="none" stroke="${armSleeve?sk[0]:sl}" stroke-width="11" stroke-linecap="round"/>`;
+  out+=`<path d="M98 128Q114 154 108 182" fill="none" stroke="#3b1a2e" stroke-width="17" stroke-linecap="round"/><path d="M98 128Q114 154 108 182" fill="none" stroke="${armSleeve?sk[0]:sl}" stroke-width="11" stroke-linecap="round"/>`;
+  if(armSleeve)out+=`<path d="M36 126Q42 122 50 124L46 146Q38 144 32 140Z" fill="url(#${u}t)" stroke-width="2.5"/><path d="M104 126Q98 122 90 124L94 146Q102 144 108 140Z" fill="url(#${u}t)" stroke-width="2.5"/>`;
+  out+=`<circle cx="32" cy="186" r="7" fill="${sk[0]}" stroke-width="2.5"/><circle cx="108" cy="186" r="7" fill="${sk[0]}" stroke-width="2.5"/>`;
+  if(o.bag)out+=`<path d="M98 186h22l-3 34h-16z" fill="#ff4f9a" stroke-width="2.5"/><path d="M104 186q5-12 10 0" fill="none" stroke-width="2.5"/>`;
+  if(o.pad)out+=`<rect x="100" y="166" width="22" height="28" rx="3" fill="#fffef0" stroke-width="2.5"/><path d="M104 175h14M104 181h14M104 187h9" stroke="#bbb" stroke-width="2"/>`;
+  // neck & head
+  out+=`<path d="M62 106h16v16q-8 5-16 0z" fill="${sk[1]}"/>`;
+  out+=`<circle cx="30" cy="78" r="8" fill="${sk[0]}"/><circle cx="110" cy="78" r="8" fill="${sk[0]}"/>`;
+  out+=`<path d="M30 70Q30 30 70 30Q110 30 110 70Q110 106 70 114Q30 106 30 70Z" fill="url(#${u}f)"/>`;
+  out+=`</g>`;
+  // face
+  const boy=l.g==='m';
+  const eye=x=>`<ellipse cx="${x}" cy="79" rx="${boy?7.5:8.5}" ry="${boy?10:11}" fill="url(#${u}e)"/><ellipse cx="${x}" cy="81" rx="3.6" ry="5" fill="#1b0f1a"/><circle cx="${x-3}" cy="75" r="3" fill="#fff"/><circle cx="${x+3}" cy="85" r="1.5" fill="#fff"/>`+(boy?`<path d="M${x-9} 70Q${x} 65 ${x+9} 70" stroke="#2a1520" stroke-width="2.6" fill="none" stroke-linecap="round"/>`:`<path d="M${x-11} 71Q${x} 61 ${x+11} 71" stroke="#2a1520" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M${x+(x<70?-11:11)} 71l${x<70?-4:4} -3" stroke="#2a1520" stroke-width="2.6" stroke-linecap="round"/>`);
+  out+=`<g class="eyes">${eye(53)}${eye(87)}</g>`;
+  out+=boy?`<path d="M43 61q9-3 19 0M78 61q10-3 19 0" stroke="${hd}" stroke-width="4.2" fill="none" stroke-linecap="round"/>`:`<path d="M44 60q9-5 18-1M78 59q9-4 18 1" stroke="${hd}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  out+=`<ellipse cx="42" cy="95" rx="7" ry="4" fill="#ff7eaa" opacity="${boy?.3:.55}"/><ellipse cx="98" cy="95" rx="7" ry="4" fill="#ff7eaa" opacity="${boy?.3:.55}"/><path d="M69 89q1.5 2 3 0" stroke="${sk[1]}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  out+=`<g class="mouth"><path d="M62 97Q70 106 78 97Q70 101 62 97Z" fill="#c8415f" stroke="#3b1a2e" stroke-width="1.6" stroke-linejoin="round"/></g>`;
+  // hair front
+  out+=`<path d="${hs.f}" fill="url(#${u}h)" stroke="#3b1a2e" stroke-width="3" stroke-linejoin="round"/>`;
+  out+=`<path d="M44 38Q58 30 76 32" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".38"/>`;
+  // accessories
+  const acc=l.acc;
+  if(acc==='star')out+=`<path d="M94 40l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#ffd34d" stroke="#3b1a2e" stroke-width="2"/>`;
+  if(acc==='bow')out+=`<g stroke="#3b1a2e" stroke-width="2.5"><path d="M94 32L114 20V44Z" fill="#ff4f9a"/><path d="M94 32L74 20V44Z" fill="#ff4f9a"/><circle cx="94" cy="32" r="5" fill="#ff8fc0"/></g>`;
+  if(acc==='glasses')out+=`<g stroke="#3b1a2e" stroke-width="2.8" fill="rgba(255,255,255,.18)"><circle cx="53" cy="80" r="13"/><circle cx="87" cy="80" r="13"/><path d="M66 79h8M40 78l-10-3M100 78l10-3" fill="none"/></g>`;
+  if(acc==='cap')out+=`<g stroke="#3b1a2e" stroke-width="3"><path d="M28 52Q30 18 70 18Q110 18 112 52Z" fill="#ec3b46"/><path d="M28 52Q70 44 126 56Q120 64 100 60Q70 54 28 58Z" fill="#c32631"/><circle cx="70" cy="20" r="4" fill="#fff"/></g>`;
+  if(acc==='phones')out+=`<g stroke="#3b1a2e" stroke-width="3"><path d="M26 76Q22 18 70 18Q118 18 114 76" fill="none" stroke-width="7"/><path d="M26 76Q22 18 70 18Q118 18 114 76" fill="none" stroke="#9b6ee8" stroke-width="3"/><rect x="16" y="66" width="16" height="24" rx="7" fill="#9b6ee8"/><rect x="108" y="66" width="16" height="24" rx="7" fill="#9b6ee8"/></g>`;
+  if(acc==='flower')out+=`<g stroke="#3b1a2e" stroke-width="2"><circle cx="100" cy="32" r="6" fill="#fff"/><circle cx="110" cy="38" r="6" fill="#fff"/><circle cx="106" cy="48" r="6" fill="#fff"/><circle cx="94" cy="46" r="6" fill="#fff"/><circle cx="92" cy="36" r="6" fill="#fff"/><circle cx="100" cy="40" r="5" fill="#ffd34d"/></g>`;
+  if(acc==='weijin'){const wc=l.ac||'#ec3b46';out+=`<g stroke="#3b1a2e" stroke-width="2.5"><path d="M44 112Q70 130 96 112L98 126Q70 142 42 126Z" fill="${wc}"/><path d="M80 128h12l2 34h-12z" fill="${wc}"/><path d="M84 162v6M88 162v6" /></g>`}
+  if(o.hat)out+=o.hat;
+  return out+'</svg>';
+}
+const NPC={
+ aunt:{hs:'buns',hc:'#3b2f33',sk:1,ey:'#5a3a22',top:'apron',tc:'#ff8fbf',bot:'pants',bc:'#4a4a58',sh:'#3b1a2e',acc:'none'},
+ seller:{hs:'wavy',hc:'#a8642f',sk:0,ey:'#22a57a',top:'seller',tc:'#9b6ee8',bot:'skirt',bc:'#33333d',sh:'#ff4f9a',acc:'none'},
+ waiter:{g:'m',hs:'short',hc:'#2a1d28',sk:2,ey:'#3b2a1e',top:'waiter',tc:'#fbf7f9',bot:'pants',bc:'#2b2b33',sh:'#2b2b33',acc:'none'},
+ friend:{hs:'pony',hc:'#1d1a2e',sk:1,ey:'#6b3b1f',top:'tee',tc:'#ffd34d',bot:'skirt',bc:'#3a6ee8',sh:'#ffffff',acc:'flower'}
+};
+const meSvg=(o={},ov)=>person(Object.assign({},P.look,ov||{}),o);
+const G=(f,m)=>P.look.g==='m'?m:f;
+
+/* ================= UI helpers ================= */
+const DOGIMG={love:'img/love.webp',dolly:'img/dolly.webp'},DOGN={love:'Лав',dolly:'Долли'};
+function guide(id,dog,html,mood){
+  const g=$(id);g.classList.remove('bad','good');void g.offsetWidth;if(mood)g.classList.add(mood);
+  g.querySelector('img').src=DOGIMG[dog];g.querySelector('img').alt=DOGN[dog];
+  g.querySelector('p').innerHTML=`<span class="nm">${DOGN[dog]}:</span> ${html}`;
+}
+function floatText(x,y,t,col){if(RM)return;const f=mk('div','float',t);f.style.left=x+'%';f.style.top=y+'%';if(col)f.style.color=col;(($('#stage .scn'))||$('#stage')).appendChild(f);setTimeout(()=>f.remove(),1400)}
+function confetti(){if(RM)return;const cols=['#ff4f9a','#ffd34d','#19b9cc','#22b573','#9b6ee8','#fff'];for(let i=0;i<70;i++){const c=mk('div','conf');c.style.left=Math.random()*100+'vw';c.style.background=pick(cols);c.style.borderRadius=Math.random()<.5?'50%':'2px';document.body.appendChild(c);const a=c.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+40}px) rotate(${Math.random()*720}deg)`}],{duration:1600+Math.random()*1500,delay:Math.random()*400,easing:'ease-in'});a.onfinish=()=>c.remove()}}
+const EMO={
+ heart:'<svg viewBox="0 0 40 40"><path d="M20 35C8 26 3 19 3 12a8 8 0 0 1 17-4 8 8 0 0 1 17 4c0 7-5 14-17 23z" fill="#ff4f9a" stroke="#3b1a2e" stroke-width="3"/><path d="M9 11a4 4 0 0 1 5-3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+ sweat:'<svg viewBox="0 0 40 40"><path d="M20 4C26 14 32 20 32 27a12 12 0 0 1-24 0C8 20 14 14 20 4z" fill="#8fd0fa" stroke="#3b1a2e" stroke-width="3"/><path d="M14 27a6 6 0 0 0 4 6" stroke="#fff" stroke-width="3" fill="none"/></svg>',
+ q:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#3b1a2e" stroke-width="3"/><text x="20" y="28" text-anchor="middle" font-size="24" font-weight="900" font-family="Nunito" fill="#ff4f9a">?</text></svg>',
+ note:'<svg viewBox="0 0 40 40"><path d="M14 30V8l18-4v22" fill="none" stroke="#3b1a2e" stroke-width="4"/><ellipse cx="10" cy="30" rx="6" ry="5" fill="#9b6ee8" stroke="#3b1a2e" stroke-width="3"/><ellipse cx="28" cy="26" rx="6" ry="5" fill="#9b6ee8" stroke="#3b1a2e" stroke-width="3"/></svg>',
+ star:'<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd34d" stroke="#3b1a2e" stroke-width="3"/></svg>'
+};
+function emote(el,type){if(!el)return;const st=$('#stage .scn')||$('#stage'),r=el.getBoundingClientRect(),s=st.getBoundingClientRect();const e=mk('div','emote');e.innerHTML=EMO[type];e.style.left=((r.left+r.width*.55-s.left)/s.width*100)+'%';e.style.top=((r.top-s.top)/s.height*100-2)+'%';st.appendChild(e);setTimeout(()=>e.remove(),1700)}
+function sparkle(x,y){if(RM)return;for(let i=0;i<6;i++){const e=mk('div','spark');e.innerHTML=EMO.star;e.style.left=(x+Math.random()*16-8)+'%';e.style.top=(y+Math.random()*30-15)+'%';e.style.animationDelay=i*.08+'s';($('#stage .scn')||$('#stage')).appendChild(e);setTimeout(()=>e.remove(),1400)}}
+function flyCoins(n){if(RM)return;const a=$('.wallet')||$('#mbar'),b=$('#stage');if(!a||!b)return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();for(let i=0;i<n;i++){const c=mk('span','coin','¥');Object.assign(c.style,{position:'fixed',left:ra.left+ra.width/2+'px',top:ra.top+ra.height/2+'px',zIndex:99,pointerEvents:'none'});document.body.appendChild(c);const dx=rb.left+rb.width*.7-ra.left-ra.width/2,dy=rb.top+rb.height*.5-ra.top-ra.height/2;const an=c.animate([{transform:'translate(0,0)'},{transform:`translate(${dx/2}px,${dy/2-70}px) scale(1.3)`},{transform:`translate(${dx}px,${dy}px) scale(.6)`}],{duration:750,delay:i*80,easing:'ease-in-out',fill:'forwards'});an.onfinish=()=>c.remove()}}
+
+/* ================= scene engine ================= */
+const SPK='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+const SC={q:[],busy:false,sp:{},last:null};
+function scRun(){const f=SC.q.shift();if(!f){SC.busy=false;$('#pCtl').classList.remove('wait');return}SC.busy=true;$('#pCtl').classList.add('wait');f(()=>setTimeout(scRun,150))}
+function push(f){SC.q.push(f);if(!SC.busy)scRun()}
+function say(who,l){push(done=>{
+  const s=SC.sp[who],bub=$('#bub');if(!bub)return done();
+  bub.className='bubble '+s.tail;bub.removeAttribute('style');Object.assign(bub.style,s.pos);
+  bub.innerHTML='';const w=mk('div','who');w.innerHTML=SPK;w.append(s.name);bub.append(w,mk('div','zh',l.zh),mk('div','py',l.py),mk('div','ru',l.ru||''));
+  void bub.offsetWidth;bub.classList.add('show');
+  const v=who==='me'?meV():VO[s.voice];SC.last={t:l.say||l.zh,v};
+  const el=$(s.el);el&&el.classList.add('talk');if(who==='me')fx.pop();
+  speak(l.say||l.zh,v,()=>{el&&el.classList.remove('talk');done()});
+})}
+function act(fn,ms){push(done=>{fn();setTimeout(done,ms||0)})}
+function scReset(){SC.q.length=0;$('#pCtl').innerHTML='';$('#pCtl').classList.remove('wait')}
+function options(box,list,secs){
+  box.innerHTML='';const d=mk('div','opts');
+  list.forEach(x=>{const b=mk('button','opt'+(x.cls?' '+x.cls:''));const z=mk('span','zh');if(x.sw)z.innerHTML=`<i class="swc" style="background:${x.sw}"></i>`;z.append(x.zh);b.append(z);if(x.py)b.append(mk('span','py',x.py));if(x.ru)b.append(mk('span','ru',x.ru));b.onclick=()=>{ac();x.act(b);if(!b.classList.contains('wrong'))timerStop()};d.appendChild(b)});
+  box.appendChild(d);if(list.length&&!list.noTimer)timer(box,secs||15);
+}
+/* ---- current stop, timer (Мастер), shadowing ---- */
+let CUR={mist:[],capped:true};
+function beginStop(mist){CUR={mist,capped:P.mode!=='master'};timerStop()}
+function curGuide(){return cur==='words'?'#wGuide':cur==='nums'?'#nGuide':'#pGuide'}
+let TM=null;
+function timerStop(){if(TM){clearInterval(TM.iv);if(TM.el)TM.el.remove();TM=null}}
+function timeOut(){CUR.mist.push({txt:G('Не успела','Не успел')+' ответить вовремя',tag:'time'});guide(curGuide(),'dolly','Время вышло! Это засчитано как ошибка. Ответь сейчас и продолжай.','bad')}
+function timer(box,secs,onExpire){
+  timerStop();if(P.mode!=='master'||!box)return;
+  const el=mk('div','tmr');el.innerHTML='<i></i><b></b>';box.prepend(el);let t0=null;
+  TM={el,iv:setInterval(()=>{
+    if(!el.isConnected){timerStop();return}
+    if(cur==='play'&&SC.busy){t0=null;return}
+    if(t0==null)t0=Date.now();
+    const left=secs-(Date.now()-t0)/1000;el.querySelector('i').style.width=Math.max(0,left/secs*100)+'%';el.querySelector('b').textContent=Math.ceil(Math.max(0,left))+' с';el.classList.toggle('low',left<5);
+    if(left<=0){timerStop();fx.bad();(onExpire||timeOut)()}
+  },200)};
+}
+let REC=null;
+function shadow(box,line,v,next){
+  timerStop();box.innerHTML='';const w=mk('div','shadow');
+  w.innerHTML=`<div class="task">Скажи вслух за диктором</div><div class="sz zh"></div><div class="py"></div><div class="ru"></div><div class="cbar"><button class="btn white" data-a="play">▶ Ещё раз</button><button class="btn white" data-a="slow">Медленно</button><button class="btn green" data-a="ok">${G('Сказала','Сказал')} ✓</button></div>`;
+  w.querySelector('.sz').textContent=line.zh;w.querySelector('.py').textContent=line.py||'';w.querySelector('.ru').textContent=line.ru||'';
+  box.appendChild(w);
+  w.querySelector('.cbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;ac();const a=b.dataset.a;
+    if(a==='play')speak(line.zh,v);
+    if(a==='slow')speak(line.zh,v,null,.78);
+    if(a==='ok'){if(w.dataset.done)return;w.dataset.done=1;next()}};
+}
+function sayShadow(line){
+  say('me',line);
+  push(done=>{const c=$('#pCtl');c.classList.remove('wait');guide('#pGuide','dolly','Повтори фразу вслух за диктором — так запоминается произношение и тоны.');shadow(c,line,meV(),()=>{c.innerHTML='';c.classList.add('wait');done()})});
+}
+/* cubes */
+const TPY={'我们':'wǒmen','两杯':'liǎng bēi','两个':'liǎng ge','二杯':'èr bēi','都':'dōu','我':'wǒ','要':'yào','不':'bù','也':'yě','吃':'chī','喝':'hē','买':'mǎi','一个':'yí ge','一杯':'yì bēi','多少':'duōshao','钱':'qián','吗':'ma','什么':'shénme','几':'jǐ','呢':'ne','这':'zhè','件':'jiàn','条':'tiáo','双':'shuāng','有没有':'yǒu méiyǒu','的':'de','是':'shì','服务员':'fúwùyuán','买单':'mǎidān','你好':'nǐ hǎo','红色':'hóngsè','黑色':'hēisè','白色':'báisè','蓝色':'lánsè','T恤':'T xù','毛衣':'máoyī','大衣':'dàyī','裙子':'qúnzi','裤子':'kùzi','围巾':'wéijīn','鞋':'xié'};
+Object.values(VOC).forEach(v=>TPY[v.zh]=v.py);
+function whyAsk(a,t){
+  if(a.includes('吗'))return{m:'С вопросительным словом <b>多少</b> частица 吗 не нужна.',tag:'ma'};
+  if(a.includes('什么'))return{m:'Цену спрашивают через <b>多少钱</b> («сколько денег»), а не 什么.',tag:'ma'};
+  if(a.includes('几'))return{m:'<b>几</b> — для небольших чисел (几位?). Цена — <b>多少钱</b>.',tag:'ma'};
+  if(a.includes('不'))return{m:'不 здесь лишнее — мы просто спрашиваем цену.',tag:'ma'};
+  if(a.length<t.length)return{m:'Не хватает слов: предмет + <b>多少钱</b>.',tag:'ma'};
+  return{m:'Сначала предмет, потом вопрос: <b>предмет + 多少钱?</b>',tag:'ma'};
+}
+const MWTIP={'件':'件 — для кофт, пальто, футболок.','条':'条 — для длинного: брюки, юбки, шарфы.','双':'双 — пара: обувь.'};
+function whyMw(a,c){const m=['件','条','双'].find(x=>x!==c.mw&&a.includes(x));return m?{m:`Для <b>${c.zh}</b> счётное слово <b>${c.mw}</b>, а не ${m}. ${MWTIP[c.mw]}`,tag:'mw'}:null}
+function cubeWrong(mist,zh,npc){let first=true;return(ex,empty,final)=>{if(empty){guide('#pGuide','love',ex.m,'bad');return}if(first){first=false;mist.push({txt:`«${zh}»: ${ex.m}`,tag:ex.tag})}if(npc)emote($(npc),'q');guide('#pGuide','love',final?ex.m+' Вот правильная фраза.':ex.m+' Попробуй ещё!','bad')}}
+function explain(a,t){
+  if(a.includes('要不'))return{m:'不 ставится <b>перед</b> 要: <b>不要</b>, а не 要不.',tag:'buyao'};
+  if(/吃(水|茶|咖啡|牛奶)/.test(a)||/喝(米饭|面条|面包|鸡肉|牛肉|鸡蛋|苹果)/.test(a))return{m:'Еду <b>吃</b> (едим), напитки <b>喝</b> (пьём).',tag:'chihe'};
+  if(/买/.test(t)&&/吃|喝/.test(a))return{m:'Мы покупаем — нужен глагол <b>买</b>, а не 吃/喝.',tag:'order'};
+  if(a.includes('也')&&!t.includes('也'))return{m:'也 значит «тоже». Ты выбираешь <b>другое</b> — 也 не нужно.',tag:'ye'};
+  if(!a.includes('也')&&t.includes('也'))return{m:'Ты хочешь то же самое — добавь <b>也</b> («тоже»): 我也要…',tag:'ye'};
+  if(a.includes('不')&&!t.includes('不'))return{m:'不 значит «не». Здесь ты <b>хочешь</b> это — 不 не нужно.',tag:'buyao'};
+  if(!a.includes('不')&&t.includes('不'))return{m:'Ты <b>не</b> хочешь это — скажи <b>不要</b>, а потом, что хочешь.',tag:'buyao'};
+  if(/要也|也我/.test(a))return{m:'也 стоит после «я» и перед 要: <b>我也要…</b>',tag:'ye'};
+  if(/(买|吃|喝)要/.test(a))return{m:'要 ставится <b>перед</b> глаголом: 我<b>要</b>买 / 我<b>要</b>吃 / 我<b>要</b>喝.',tag:'order'};
+  if([...a].sort().join('')===[...t].sort().join(''))return{m:'Слова правильные, но порядок другой: <b>我 + (也/不) + 要 + действие + что</b>.',tag:'order'};
+  if(a.length<t.length)return{m:'Не хватает слов. Проверь: кто + 要 + действие + что.',tag:'order'};
+  return{m:'Порядок слов: <b>我 + (也/不) + 要 + действие + что</b>.',tag:'order'};
+}
+function cubes(box,{task,target,accept,tiles,onDone,onWrong,why}){
+  box.innerHTML='';
+  const w=mk('div','cubes');w.innerHTML=`<div class="task">${task}</div>`;
+  const ans=mk('div','ans'),pool=mk('div','pool'),bar=mk('div','cbar');
+  const chk=mk('button','btn pink','Проверить ✓'),clr=mk('button','btn white','Стереть');
+  bar.append(chk,clr);w.append(ans,pool,bar);box.appendChild(w);
+  let tries=0,locked=false;
+  const items=shuffle(tiles).map(t=>{const b=mk('button','tile');b.dataset.t=t;b.append(mk('span','zh',t),mk('span','py',TPY[t]||''));b.onclick=()=>{if(locked)return;fx.tile();b.classList.add('used');const c=b.cloneNode(true);c.classList.remove('used');c.classList.add('in');c.onclick=()=>{if(locked)return;c.remove();b.classList.remove('used')};ans.appendChild(c)};pool.appendChild(b);return b});
+  clr.onclick=()=>{if(locked)return;ans.innerHTML='';items.forEach(b=>b.classList.remove('used'))};
+  chk.onclick=()=>{
+    if(locked)return;ac();
+    const a=[...ans.children].map(c=>c.dataset.t).join('');
+    if(!a){onWrong({m:'Сначала нажми на кубики, чтобы собрать фразу.',tag:null},true);return}
+    if(accept.includes(a)){locked=true;timerStop();ans.classList.add('ok');fx.ok();onDone(tries===0);return}
+    tries++;fx.bad();const tt=accept.find(x=>x.length===a.length)||accept[0];const ex=(why||explain)(a,tt);
+    if(tries>=2){locked=true;ans.innerHTML='';
+      const toks=[];let s=target.replace(/[，。]/g,'');const pool2=tiles.slice().sort((x,y)=>y.length-x.length);
+      while(s.length){const t=pool2.find(x=>s.startsWith(x));if(!t)break;toks.push(t);s=s.slice(t.length)}
+      toks.forEach(t=>{const c=mk('div','tile in');c.append(mk('span','zh',t),mk('span','py',TPY[t]||''));ans.appendChild(c)});
+      timerStop();ans.classList.add('ok');onWrong(ex,false,true);setTimeout(()=>onDone(false),2600);return}
+    onWrong(ex,false,false);
+  };
+  timer(box,18+tiles.length*2);
+}
+/* money */
+function payTray(box,{total,wallet,onPay}){
+  box.innerHTML='';const w=mk('div','pay');
+  w.innerHTML=`<div class="sum">Плати купюрами: на прилавке <b class="ts">0</b> 块</div><div class="notes"></div><div class="tray"></div><div class="cbar" style="margin-top:6px"></div><div style="font-size:12px;color:var(--soft);font-weight:700;margin-top:4px">В кошельке ${wallet} 块</div>`;
+  box.appendChild(w);
+  const notes=w.querySelector('.notes'),tray=w.querySelector('.tray'),bar=w.querySelector('.cbar');let sum=0;const nb=[];
+  const upd=()=>{w.querySelector('.ts').textContent=sum;nb.forEach(([b,v])=>b.disabled=sum+v>wallet)};
+  [1,5,10,20,50,100].forEach(v=>{const b=mk('button','note c'+v);b.innerHTML=`¥${v}<small>${zhNum(v)}块</small>`;b.setAttribute('aria-label',v+' юаней');b.onclick=()=>{if(sum+v>wallet){fx.bad();return}sum+=v;fx.coin();const s=mk('span',null,'¥'+v);s.style.background=getComputedStyle(b).backgroundColor;tray.appendChild(s);upd()};nb.push([b,v]);notes.appendChild(b)});
+  const give=mk('button','btn pink');give.innerHTML='<span class="zh">给你！</span> Отдать';
+  const clr=mk('button','btn white','Забрать');
+  clr.onclick=()=>{sum=0;tray.innerHTML='';upd()};
+  give.onclick=()=>{if(!sum){fx.bad();return}const s=sum;onPay(s,()=>{sum=0;tray.innerHTML='';upd()})};
+  bar.append(give,clr);upd();timer(box,35);
+}
+function payFlow(who,total,wallet,mist,after){
+  let first=true;
+  payTray($('#pCtl'),{total,wallet,onPay:(paid,reset)=>{
+    if(paid<total){fx.bad();if(first){first=false;mist.push({txt:`Оплата: ${G('дала','дал')} ${paid}, а нужно ${total} (一共${zhNum(total)}块)`,tag:'pay'})}reset();say(who,T.notEnough());act(()=>{emote($(SC.sp[who].el),'q');guide('#pGuide','dolly',`Не хватает! Послушай ещё раз: «一共${zhNum(total)}块».`,'bad')});return}
+    if(paid-total>100){reset();say(who,T.tooMuch());act(()=>guide('#pGuide','dolly',`Слишком много денег! Сумма — ${P.hint?total+' 块':'послушай ещё раз'}. Дай поменьше.`,'bad'));return}
+    $('#pCtl').innerHTML='';
+    act(()=>{flyCoins(5);setTimeout(fx.coin,500);floatText(60,40,'-'+total+'块')});
+    if(paid>total)say(who,T.change(paid-total));
+    after();
+  }});
+}
+
+/* ================= results ================= */
+const TIPS={ma:'Вопрос о цене: 东西 + 多少钱? — без 吗',time:'Скорость: в «Мастере» отвечай, пока идёт таймер',liang:'两 перед 百/千/万 (两千, 两万); 二 — в десятках и единицах (二十二)',ling:'零 — когда внутри числа пустой разряд (一百零五, 两万零五百)',yishi:'10–19 — просто 十… (十二); внутри большого числа — 一十 (一百一十五)',buyao:'不要 — 不 ставится перед 要',ye:'也 «тоже»: 我也要…',dou:'都 «оба, все» — только про нескольких, перед 要: 我们都要…',chihe:'吃 — еда, 喝 — напитки',order:'Порядок слов: 我 + 要 + 买/吃/喝 + что',mw:'Счётные слова: 一杯 + напиток; 件/条/双 для одежды',num:'Числа и цены: 多少钱? … 块',pay:'一共 — «всего»: слушай сумму и плати точно',list:'Список покупок: купи всё, что нужно',color:'Цвета: 红色, 黑色, 白色, 蓝色'};
+const STOPS=[{id:'words',zh:'生词',ru:'Слова'},{id:'nums',zh:'数字',ru:'Собери число'},{id:'listen',zh:'多少钱',ru:'Цена на слух'},{id:'market',zh:'市场',ru:'Рынок'},{id:'cafe',zh:'餐厅',ru:'Кафе'},{id:'clothes',zh:'服装店',ru:'Магазин одежды',bonus:1}];
+function totalStars(){return Object.values(P.stars).reduce((a,r)=>a+(r.s||0),0)}
+function updHud(){$('#starsN').textContent=totalStars()}
+function results(stopId,mist,extra,wardHtml){
+  timerStop();const n=mist.length,raw=n<=1?3:n<=3?2:1,st=CUR.capped?Math.min(2,raw):raw,hard=st===3;
+  const prev=P.stars[stopId]||{s:0};P.stars[stopId]={s:Math.max(prev.s||0,st)};save();updHud();
+  $('#rTitle').textContent=st===3?'太棒了！':st===2?'很好！':'加油！';
+  $('#rStars').innerHTML=[0,1,2].map(i=>i<st?`<b style="animation-delay:${i*.2}s">★</b>`:'★').join('')+'';
+  $('#rText').textContent=(extra||'')+(CUR.capped&&raw===3?' Хочешь ★★★? Пройди эту остановку в режиме «Мастер»!':'')+(hard?' Мастер! 太棒了！':'');
+  $('#rWard').innerHTML=wardHtml||'';
+  const tags=[...new Set(mist.map(m=>m.tag).filter(Boolean))];
+  $('#rList').innerHTML=n?`<h4>Ошибки (${n}):</h4><ul>${mist.map(m=>`<li>${m.txt}</li>`).join('')}</ul>${tags.length?`<h4 style="margin-top:6px">Повторить:</h4><ul>${tags.map(t=>`<li>${TIPS[t]}</li>`).join('')}</ul>`:''}`:'<h4>Ни одной ошибки!</h4>Лав и Долли тобой гордятся.';
+  const stop=STOPS.find(s=>s.id===stopId),d=new Date();
+  $('#rTa').value=`Nihao Mickey · Улица (Урок 8)\nУченик: ${P.name||'—'}\nОстановка: ${stop.ru} ${stop.zh}\nЗвёзды: ${st}/3 (режим: ${CUR.capped?'Новичок':'Мастер'})\nОшибок: ${n}${n?'\n'+mist.map(m=>'• '+m.txt.replace(/<[^>]+>/g,'')).join('\n'):''}${tags.length?'\nПовторить: '+tags.map(t=>TIPS[t]).join('; '):''}\nДата: ${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}`;
+  $('#rTa').hidden=true;$('#rCopy').textContent='Итоги учителю';
+  const idx=STOPS.findIndex(s=>s.id===stopId);
+  $('#rNext').textContent=idx<STOPS.length-1?`Дальше: ${STOPS[idx+1].ru} →`:'На карту';
+  $('#rNext').onclick=()=>{$('#res').classList.remove('on');idx<STOPS.length-1?openStop(STOPS[idx+1].id):go('map')};
+  $('#rAgain').onclick=()=>{$('#res').classList.remove('on');openStop(stopId)};
+  $('#res').classList.add('on');
+  if(st===3){confetti();fx.win()}else fx.ok();
+}
+$('#rCopy').onclick=()=>{const t=$('#rTa').value;const fb=()=>{$('#rTa').hidden=false;$('#rTa').select();$('#rCopy').textContent='Выдели и скопируй'};try{navigator.clipboard.writeText(t).then(()=>{$('#rCopy').textContent='Скопировано ✓'},fb)}catch(e){fb()}};
+
+/* ================= router ================= */
+let cur='start';
+function hudTitle(zh,ru){$('#hudT').innerHTML=`${zh}<small>${ru}</small>`}
+function go(s){stopVoice();scReset();timerStop();['start','map','words','nums','play'].forEach(x=>$('#scr-'+x).classList.toggle('on',x===s));cur=s;document.body.classList.toggle('onmap',s==='map');document.body.classList.toggle('onstart',s==='start');
+  if(s==='map'){renderMap();hudTitle('街道','Улица')}if(s==='start')hudTitle('你好！','Создай героя')}
+function openStop(id){({words:startWords,nums:startNums,market:startMarket,cafe:startCafe,listen:startListen,clothes:startClothes})[id]()}
+$('#goMap').onclick=()=>{if(P.name)go('map')};
+
+/* ================= settings ================= */
+function applyHint(){P.hint=P.mode!=='master';document.body.classList.toggle('nohint',!P.hint);$('#hintSw').setAttribute('aria-checked',P.mode==='master');$('#hintT').textContent=P.mode==='master'?'Мастер':'Новичок';$('#hintTop').classList.toggle('off',P.mode==='master');document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===P.mode))}
+function setMode(m){if(m===P.mode)return;P.mode=m;save();applyHint();if(m!=='master')CUR.capped=true;else if(!['map','start'].includes(cur)){CUR.capped=true;guide(curGuide(),'love','Режим «Мастер» включён. ★★★ можно получить, если начать остановку заново в «Мастере».')}if(m!=='master')timerStop();fx.pop()}
+$('#hintTop').onclick=$('#hintSw').onclick=()=>setMode(P.mode==='master'?'novice':'master');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b){ac();setMode(b.dataset.mode)}});
+$('#setBtn').onclick=e=>{e.stopPropagation();$('#setPanel').classList.toggle('on')};
+document.addEventListener('click',e=>{if(!e.target.closest('#setPanel')&&!e.target.closest('#setBtn'))$('#setPanel').classList.remove('on')});
+$('#vol').value=P.vol;$('#rate').value=P.rate;$('#fxSw').setAttribute('aria-checked',P.fx);
+$('#vol').oninput=e=>{P.vol=+e.target.value;if(vGain)vGain.gain.value=P.vol;save()};
+$('#rate').oninput=e=>{P.rate=+e.target.value;save()};
+$('#fxSw').onclick=()=>{P.fx=!P.fx;$('#fxSw').setAttribute('aria-checked',P.fx);save()};
+$('#testVoice').onclick=()=>speak(T.hello_m().zh,VO.aunt);
+
+/* ================= hero builder ================= */
+const TABS=[
+ {id:'g',n:'Пол'},{id:'hs',n:'Причёска'},{id:'hc',n:'Волосы'},{id:'sk',n:'Кожа'},{id:'ey',n:'Глаза'},{id:'top',n:'Верх'},{id:'tc',n:'Цвет верха'},{id:'bot',n:'Низ'},{id:'bc',n:'Цвет низа'},{id:'shoe',n:'Обувь'},{id:'acc',n:'Аксессуар'},{id:'voice',n:'Голос'}];
+let tab='g';
+const HS_F=['long','wavy','bob','buns','pony','twin','curly'],HS_M=['short','side','spiky','messy','curly'];
+const GIRLY={top:['dress','qipao'],bot:['skirt','qunzi'],acc:['bow','flower']};
+function setG(g){const l=P.look;l.g=g;l.voice=g;if(g==='m'){if(l.sh==='#ff4f9a')l.sh='#3b1a2e';if(!HS_M.includes(l.hs))l.hs='short';if(GIRLY.top.includes(l.top))l.top='hoodie';if(GIRLY.bot.includes(l.bot))l.bot='pants';if(GIRLY.acc.includes(l.acc))l.acc='none'}else if(!HS_F.includes(l.hs))l.hs='long'}
+const LOCK={maoyi:'top',txu:'top',dayi:'top',qunzi:'bot',kuzi:'bot',weijin:'acc',xie:'shoe'};
+function owned(id){return !!P.ward[id]}
+function crop(l,vb){return person(l).replace('viewBox="0 0 140 250"',`viewBox="${vb}"`)}
+function renderBuilder(){
+  $('#heroPrev').innerHTML=meSvg();
+  $('#tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t.id}" aria-selected="${t.id===tab}">${t.n}</button>`).join('');
+  const L0=P.look;let h='';
+  const oc=(val,inner,pressed,lock,ownTag,lbl)=>`<button class="oc${lock?' lock':''}" data-v="${esc(val)}" aria-pressed="${pressed}" aria-label="${esc(lbl||val)}">${ownTag?'<span class="own">куплено</span>':''}${lock?'<svg class="lk" viewBox="0 0 20 20"><rect x="3" y="9" width="14" height="10" rx="2" fill="#3b1a2e"/><path d="M6 9V6a4 4 0 0 1 8 0v3" stroke="#3b1a2e" stroke-width="2.5" fill="none"/></svg>':''}${inner}</button>`;
+  if(tab==='g')h=['f','m'].map(g=>{const t={...L0};const sv=P.look;P.look=t;setG(g);P.look=sv;return oc(g,crop(t,'14 4 112 240')+(g==='f'?'Девочка':'Мальчик'),(L0.g||'f')===g)}).join('');
+  if(tab==='hs')h=(L0.g==='m'?HS_M:HS_F).map(k=>oc(k,crop({...L0,hs:k,acc:'none'},'14 4 112 124')+HS[k].n,L0.hs===k)).join('');
+  if(tab==='hc')h=HAIRC.map(c=>oc(c,`<span class="dot" style="background:${c}"></span>`,L0.hc===c)).join('');
+  if(tab==='sk')h=SKINS.map((c,i)=>oc(i,`<span class="dot" style="background:${c[0]}"></span>`,L0.sk===i)).join('');
+  if(tab==='ey')h=EYEC.map(c=>oc(c,`<span class="dot" style="background:radial-gradient(circle at 40% 35%,#fff 0 18%,${c} 20%)"></span>`,L0.ey===c)).join('');
+  if(tab==='top')h=Object.keys(TOPS).map(k=>{const lk=LOCK[k]&&!owned(k);return oc(k,crop({...L0,top:k,tc:LOCK[k]&&owned(k)?P.ward[k]:L0.tc},'16 100 108 140')+TOPS[k],L0.top===k,lk,LOCK[k]&&owned(k))}).join('');
+  if(tab==='tc')h=TOPC.map(c=>oc(c,`<span class="dot" style="background:${c}"></span>`,L0.tc===c)).join('');
+  if(tab==='bot')h=Object.keys(BOTS).map(k=>{const lk=LOCK[k]&&!owned(k);return oc(k,crop({...L0,bot:k,top:'tee',bc:LOCK[k]&&owned(k)?P.ward[k]:L0.bc},'16 176 108 74')+BOTS[k],L0.bot===k,lk,LOCK[k]&&owned(k))}).join('');
+  if(tab==='bc')h=BOTC.map(c=>oc(c,`<span class="dot" style="background:${c}"></span>`,L0.bc===c)).join('');
+  if(tab==='shoe')h=Object.keys(SHOES).map(k=>{const lk=k==='xie'&&!owned('xie');return oc(k,crop({...L0,shoe:k,sh:k==='xie'&&owned('xie')?P.ward.xie:L0.sh},'28 210 84 40')+SHOES[k],(L0.shoe||'basic')===k,lk,k==='xie'&&owned('xie'))}).join('')+['#ff4f9a','#3b1a2e','#f7f3f5','#19b9cc','#ffd34d','#ec3b46'].map(c=>oc('c'+c,`<span class="dot" style="background:${c}"></span>`,L0.sh===c,false,false,'цвет обуви')).join('');
+  if(tab==='acc')h=Object.keys(ACCS).map(k=>{const lk=k==='weijin'&&!owned('weijin');return oc(k,crop({...L0,acc:k,ac:P.ward.weijin},'14 4 112 170')+ACCS[k],L0.acc===k,lk,k==='weijin'&&owned('weijin'))}).join('');
+  if(tab==='voice')h=oc('f','<b style="font-size:30px">♀</b>Женский',L0.voice!=='m')+oc('m','<b style="font-size:30px">♂</b>Мужской',L0.voice==='m');
+  $('#optgrid').innerHTML=h;
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;fx.pop();renderBuilder()};
+$('#optgrid').onclick=e=>{const b=e.target.closest('.oc');if(!b)return;ac();const v=b.dataset.v,l=P.look;
+  if(b.classList.contains('lock')){fx.bad();guide('#scr-start .guide','dolly','Эту вещь можно купить в <b>服装店</b> — магазине одежды (остановка 6). Купленное появится здесь!','bad');return}
+  fx.pop();
+  if(tab==='g'){setG(v);speak(T.yummy().zh,v==='m'?VO.me_m:VO.me_f)}else if(tab==='sk')l.sk=+v;else if(tab==='shoe'){if(v.startsWith('c'))l.sh=v.slice(1);else{l.shoe=v;if(v==='xie')l.sh=P.ward.xie}}
+  else if(tab==='top'){l.top=v;if(LOCK[v])l.tc=P.ward[v]}
+  else if(tab==='bot'){l.bot=v;if(LOCK[v])l.bc=P.ward[v]}
+  else if(tab==='acc'){l.acc=v;if(v==='weijin')l.ac=P.ward.weijin}
+  else if(tab==='voice'){l.voice=v;speak(T.yummy().zh,v==='m'?VO.me_m:VO.me_f)}
+  else l[tab]=v;
+  save();renderBuilder();$('#heroPrev').firstChild&&$('#heroPrev').classList.add('hop');setTimeout(()=>$('#heroPrev').classList.remove('hop'),500)};
+$('#rndHero').onclick=()=>{ac();fx.sparkle();const l=P.look;const boy=l.g==='m';l.hs=pick(boy?HS_M:HS_F);l.hc=pick(HAIRC);l.sk=Math.floor(Math.random()*SKINS.length);l.ey=pick(EYEC);l.top=pick(boy?['hoodie','tee','uniform','jacket','overalls']:['hoodie','tee','dress','uniform','jacket','overalls','qipao']);l.tc=pick(TOPC);l.bot=pick(boy?['pants','shorts']:['pants','skirt','shorts']);l.bc=pick(BOTC);l.acc=pick(boy?['none','star','glasses','cap','phones']:['none','star','bow','glasses','cap','phones','flower']);l.shoe='basic';l.sh=pick(['#ff4f9a','#3b1a2e','#f7f3f5','#19b9cc']);save();renderBuilder()};
+$('#startGo').onclick=()=>{const n=$('#nameIn').value.trim();if(!n){$('#nameIn').focus();$('#nameIn').style.borderColor='#ec3b46';fx.bad();return}P.name=n;save();ac();fx.ok();go('map')};
+$('#editHero').onclick=$('#mapAv').onclick=()=>{$('#nameIn').value=P.name;tab='g';renderBuilder();go('start')};
+
+/* ================= map ================= */
+const ILL={
+ words:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0ff"/><stop offset="1" stop-color="#d9f6ff"/></linearGradient></defs><rect width="200" height="140" fill="url(#sk1)"/><circle cx="170" cy="22" r="12" fill="#fff3a8"/><rect y="110" width="200" height="30" fill="#8fd17f"/><path d="M30 60L100 14L170 60Z" fill="#ff4f9a" stroke="#3b1a2e" stroke-width="4"/><rect x="40" y="58" width="120" height="66" fill="#fff3d6" stroke="#3b1a2e" stroke-width="4"/><rect x="88" y="86" width="26" height="38" fill="#a0603a" stroke="#3b1a2e" stroke-width="3"/><rect x="58" y="30" width="84" height="26" rx="6" fill="#ffd34d" stroke="#3b1a2e" stroke-width="3"/><text x="100" y="50" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="20" fill="#3b1a2e">生词</text><rect x="48" y="70" width="30" height="26" fill="#bfe6ff" stroke="#3b1a2e" stroke-width="3"/><rect x="124" y="70" width="30" height="26" fill="#bfe6ff" stroke="#3b1a2e" stroke-width="3"/><circle cx="24" cy="104" r="12" fill="#22b573" stroke="#3b1a2e" stroke-width="3"/></svg>`,
+ nums:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><rect width="200" height="140" fill="#2b2a6b"/><circle cx="30" cy="20" r="2" fill="#fff"/><circle cx="170" cy="30" r="2" fill="#fff"/><rect y="112" width="200" height="28" fill="#5d4a8a"/><rect x="30" y="22" width="140" height="56" rx="10" fill="#0f1a14" stroke="#3b1a2e" stroke-width="4"/><text x="100" y="64" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="38" fill="#7dff9e">345</text><g stroke="#3b1a2e" stroke-width="3"><rect x="22" y="86" width="44" height="34" rx="7" fill="#ffd34d"/><rect x="78" y="86" width="44" height="34" rx="7" fill="#ffd34d"/><rect x="134" y="86" width="44" height="34" rx="7" fill="#8fdcf2"/></g><text x="44" y="112" text-anchor="middle" font-family="Noto Sans SC" font-weight="700" font-size="22">三</text><text x="100" y="112" text-anchor="middle" font-family="Noto Sans SC" font-weight="700" font-size="22">百</text><text x="156" y="112" text-anchor="middle" font-family="Noto Sans SC" font-weight="700" font-size="22">四</text></svg>`,
+ market:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb26b"/><stop offset="1" stop-color="#ffe2b8"/></linearGradient></defs><rect width="200" height="140" fill="url(#sk2)"/><rect y="110" width="200" height="30" fill="#c9a37a"/><rect x="60" y="8" width="80" height="24" rx="6" fill="#ec3b46" stroke="#3b1a2e" stroke-width="3"/><text x="100" y="27" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="18" fill="#ffe08a">市场</text><g stroke="#3b1a2e" stroke-width="3"><path d="M20 38H180V58H20Z" fill="#fff"/><path d="M20 38h32v20H20zM84 38h32v20H84zM148 38h32v20h-32z" fill="#ec3b46"/></g><path d="M20 58q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0" fill="#fff" stroke="#3b1a2e" stroke-width="3"/><rect x="26" y="90" width="148" height="34" fill="#b8703f" stroke="#3b1a2e" stroke-width="3"/><circle cx="54" cy="84" r="10" fill="#ec3b46" stroke="#3b1a2e" stroke-width="2.5"/><ellipse cx="82" cy="84" rx="8" ry="10" fill="#fff3e0" stroke="#3b1a2e" stroke-width="2.5"/><path d="M104 92q0-18 18-18t18 18z" fill="#e0a458" stroke="#3b1a2e" stroke-width="2.5"/><rect x="148" y="70" width="16" height="22" fill="#fff" stroke="#3b1a2e" stroke-width="2.5"/><rect x="148" y="78" width="16" height="7" fill="#3a6ee8"/></svg>`,
+ cafe:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a6b"/><stop offset="1" stop-color="#6b5bc9"/></linearGradient></defs><rect width="200" height="140" fill="url(#sk3)"/><circle cx="30" cy="20" r="2" fill="#fff"/><circle cx="160" cy="14" r="2" fill="#fff"/><circle cx="176" cy="30" r="10" fill="#fff3b0"/><rect y="110" width="200" height="30" fill="#5d4a8a"/><rect x="30" y="34" width="140" height="90" fill="#c8283a" stroke="#3b1a2e" stroke-width="4"/><path d="M22 36L100 10L178 36Z" fill="#ffd34d" stroke="#3b1a2e" stroke-width="4"/><rect x="62" y="40" width="76" height="24" rx="5" fill="#2a1a12" stroke="#ffd34d" stroke-width="3"/><text x="100" y="58" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="18" fill="#ffd34d">餐厅</text><rect x="86" y="82" width="28" height="42" fill="#5a2f18" stroke="#3b1a2e" stroke-width="3"/><rect x="42" y="76" width="30" height="24" fill="#ffd98a" stroke="#3b1a2e" stroke-width="3"/><rect x="128" y="76" width="30" height="24" fill="#ffd98a" stroke="#3b1a2e" stroke-width="3"/><ellipse cx="40" cy="48" rx="9" ry="11" fill="#ff4747" stroke="#3b1a2e" stroke-width="2.5"/><ellipse cx="160" cy="48" rx="9" ry="11" fill="#ff4747" stroke="#3b1a2e" stroke-width="2.5"/></svg>`,
+ listen:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><rect width="200" height="140" fill="#19b9cc"/><path d="M0 0h40v140H0zM160 0h40v140h-40z" fill="#ec3b46"/><path d="M40 0q-10 70 0 140M160 0q10 70 0 140" stroke="#3b1a2e" stroke-width="3" fill="none"/><rect y="110" width="200" height="30" fill="#ffd34d"/><text x="100" y="44" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="28" fill="#fff" stroke="#3b1a2e" stroke-width="1.5">多少钱？</text><g transform="translate(56 62) rotate(-8)"><rect width="50" height="30" rx="5" fill="#ffd34d" stroke="#3b1a2e" stroke-width="3"/><circle cx="9" cy="15" r="3" fill="#3b1a2e"/><text x="31" y="22" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="16">¥?</text></g><g transform="translate(110 66) rotate(8)"><rect width="50" height="30" rx="5" fill="#fff" stroke="#3b1a2e" stroke-width="3"/><circle cx="9" cy="15" r="3" fill="#3b1a2e"/><text x="31" y="22" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="16">¥?</text></g></svg>`,
+ clothes:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><rect width="200" height="140" fill="#e9d9ff"/><rect y="110" width="200" height="30" fill="#ffc4df"/><rect x="24" y="30" width="152" height="94" fill="#fff" stroke="#3b1a2e" stroke-width="4"/><rect x="50" y="8" width="100" height="24" rx="6" fill="#9b6ee8" stroke="#3b1a2e" stroke-width="3"/><text x="100" y="27" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="18" fill="#fff">服装店</text><path d="M36 50H164" stroke="#3b1a2e" stroke-width="4"/><g stroke="#3b1a2e" stroke-width="2.5"><path d="M48 54L58 50L64 56L70 50L80 54L84 66L78 68V96H50V68L44 66Z" fill="#ff4f9a"/><path d="M96 54H118L126 96H88Z" fill="#3a6ee8"/><path d="M134 54L144 50L150 58L156 50L166 54L170 72L164 104H136L130 72Z" fill="#ffd34d"/></g><rect x="30" y="100" width="140" height="10" fill="#c48fe8" stroke="#3b1a2e" stroke-width="3"/></svg>`
+};
+function renderMap(){
+  $('#mapAv').innerHTML=crop(P.look,'14 4 112 124');$('#mapHi').textContent=`${P.name}, куда идём?`;
+  const nextIdx=STOPS.findIndex(s=>!(P.stars[s.id]&&P.stars[s.id].s));
+  $('#mapW').querySelectorAll('.stop').forEach(e=>e.remove());
+  $('#mapW').insertAdjacentHTML('beforeend',STOPS.map((s,i)=>{const r=P.stars[s.id]||{s:0,h:false};return `<button class="stop${i===nextIdx?' next':''}" data-stop="${s.id}"><span class="n">${i+1}</span>${s.bonus?'<span class="bonus">бонус</span>':''}<div class="ill">${ILL[s.id]}</div><div class="t">${s.zh}</div><div class="tr">${s.ru}</div><div class="st">${[0,1,2].map(k=>k<r.s?'<b>★</b>':'★').join('')}</div></button>`}).join(''));
+}
+$('#mapW').onclick=e=>{const b=e.target.closest('[data-stop]');if(!b)return;ac();fx.pop();openStop(b.dataset.stop)};
+
+/* ================= STOP 1: WORDS ================= */
+let W={};
+function wSteps(i){$('#wSteps').querySelectorAll('span').forEach((s,k)=>s.className=k<i?'done':k===i?'on':'')}
+function startWords(){
+  go('words');hudTitle('生词','Остановка 1 · Слова');W={mist:[],seen:new Set()};beginStop(W.mist);wSteps(0);
+  $('#wBody').innerHTML=`<div class="cards">${WORDS.map(id=>{const v=VOC[id];return `<button class="wcard keep" data-id="${id}">${v.nw?'<span class="newb">новое</span>':''}${icon(id)}<span class="zh">${v.zh}</span><span class="py">${v.py}</span><span class="ru">${v.ru}</span></button>`}).join('')}</div>`;
+  $('#wCtl').innerHTML=`<button class="btn pink" id="wNext1" style="width:100%" disabled>Дальше → (0/${WORDS.length})</button>`;
+  guide('#wGuide','love',`Привет, ${esc(P.name)}! Нажми на <b>каждую</b> карточку и послушай слово. 鸡蛋 и 苹果 — новые.`);
+  $('#wBody').querySelector('.cards').onclick=e=>{const c=e.target.closest('.wcard');if(!c)return;ac();const id=c.dataset.id;speak(VOC[id].zh+'。',VO.teacher);c.classList.add('seen');W.seen.add(id);const b=$('#wNext1');b.textContent=W.seen.size<WORDS.length?`Дальше → (${W.seen.size}/${WORDS.length})`:'Дальше →';b.disabled=W.seen.size<WORDS.length;if(W.seen.size===WORDS.length)guide('#wGuide','dolly',`Все слова ${G('послушала','послушал')}! Жми «Дальше».`,'good')};
+  $('#wNext1').onclick=wChiHe;
+}
+function wChiHe(){
+  wSteps(1);const order=shuffle(WORDS);let i=0;$('#wCtl').innerHTML='';
+  guide('#wGuide','love','Это <b>едят</b> или <b>пьют</b>? Нажми 吃 (есть) или 喝 (пить).');
+  const show=()=>{
+    if(i>=order.length){wListen();return}
+    const id=order[i],v=VOC[id];
+    $('#wBody').innerHTML=`<div class="prog"><i style="width:${i/order.length*100}%"></i></div><div class="bigq">${icon(id)}<span class="zh">${v.zh}</span><span class="py">${v.py}</span><span class="ru" style="font-weight:800">${v.ru}</span></div><div class="two"><button class="vbtn chi" data-v="吃"><span class="zh">吃</span>chī · есть</button><button class="vbtn he" data-v="喝"><span class="zh">喝</span>hē · пить</button></div>`;
+    speak(v.zh+'。',VO.teacher);let wrongOnce=false,lock=false;$('#wCtl').innerHTML='';timer($('#wCtl'),10);
+    $('#wBody').querySelector('.two').onclick=e=>{const b=e.target.closest('.vbtn');if(!b||lock)return;ac();
+      if(b.dataset.v===v.v){lock=true;timerStop();fx.ok();guide('#wGuide','dolly',`Да! <b>${v.v}${v.zh}</b> — ${v.v==='吃'?'едим':'пьём'} ${v.a}.`,'good');speak(v.v+v.zh+'。',VO.teacher);i++;setTimeout(show,1500)}
+      else{fx.bad();b.classList.add('wrong');if(!wrongOnce){wrongOnce=true;W.mist.push({txt:`${v.zh} — нужно ${v.v}, а не ${b.dataset.v}`,tag:'chihe'})}guide('#wGuide','love',`${v.ru} — это ${v.v==='吃'?'еда, её <b>吃</b>':'напиток, его <b>喝</b>'}. Попробуй ещё!`,'bad')}};
+  };show();
+}
+function wListen(){
+  wSteps(2);const order=shuffle(WORDS).slice(0,6);let i=0;
+  guide('#wGuide','love','Слушай слово и нажми на правильную картинку.');
+  $('#wCtl').innerHTML=`<button class="btn pink" id="wPlay" style="width:100%">▶ Послушать ещё раз</button>`;
+  let id=null;$('#wPlay').onclick=()=>id&&speak(VOC[id].zh+'。',VO.teacher);
+  const show=()=>{
+    if(i>=order.length){results('words',W.mist,'Слова урока пройдены!');return}
+    id=order[i];const opts=shuffle([id,...shuffle(WORDS.filter(x=>x!==id)).slice(0,3)]);
+    $('#wBody').innerHTML=`<div class="prog"><i style="width:${i/order.length*100}%"></i></div><div class="pics" style="margin-top:8px">${opts.map(o=>`<button class="pic" data-id="${o}" aria-label="${VOC[o].ru}">${icon(o)}</button>`).join('')}</div>`;
+    setTimeout(()=>speak(VOC[id].zh+'。',VO.teacher),300);let wrongOnce=false,lock=false;timer($('#wCtl'),12);
+    $('#wBody').querySelector('.pics').onclick=e=>{const b=e.target.closest('.pic');if(!b||lock)return;ac();
+      if(b.dataset.id===id){lock=true;timerStop();fx.ok();b.classList.add('right');guide('#wGuide','dolly',`Верно! <b>${VOC[id].zh}</b> ${VOC[id].py} — ${VOC[id].ru}.`,'good');i++;setTimeout(show,1300)}
+      else{fx.bad();b.classList.add('wrong');if(!wrongOnce){wrongOnce=true;W.mist.push({txt:`На слух: ${VOC[id].zh} (${VOC[id].ru}) — ${G('выбрала','выбрал')} ${VOC[b.dataset.id].a}`,tag:null})}guide('#wGuide','love','Не то. Послушай ещё раз!','bad');speak(VOC[id].zh+'。',VO.teacher)}};
+  };show();
+}
+
+/* ================= STOP: NUMS (собери число) ================= */
+function zh4(n,alone){let s='';const k=Math.floor(n/1000),h=Math.floor(n/100)%10,t=Math.floor(n/10)%10,u=n%10;
+ const z=()=>{if(s&&!s.endsWith('零'))s+='零'};
+ if(k)s+=(k===2?'两':D[k])+'千';
+ if(h)s+=(h===2?'两':D[h])+'百';else if(k&&(t||u))z();
+ if(t)s+=(t===1&&!s&&alone?'':D[t])+'十';else if((k||h)&&u)z();
+ if(u)s+=D[u];
+ return s||D[0]}
+function zhBig(n){if(n<10000)return zh4(n,true);const w=Math.floor(n/10000),r=n%10000;let s=(w===2?'两':zh4(w,true))+'万';if(!r)return s;if(r<1000)s+='零';return s+zh4(r,false)}
+const NPY={'零':'líng','一':'yī','二':'èr','两':'liǎng','三':'sān','四':'sì','五':'wǔ','六':'liù','七':'qī','八':'bā','九':'jiǔ','十':'shí','百':'bǎi','千':'qiān','万':'wàn'};
+const pyOf=(s,i)=>s[i]==='一'&&'百千万'.includes(s[i+1]||'')?'yì':NPY[s[i]];
+const NLV=[[13,12,15,19,20,32,27,34,40,48,56,63,70,85,99],[100,105,110,115,200,222,250,301,345,408,520,666,709,890,999],[1100,1005,1010,1200,2000,2018,2222,3050,3456,5008,6600,7090,8888,9999,4321],[10000,10005,10050,12345,20000,20500,22222,30303,45678,50001,60060,77777,80900,99999,11011]];
+const NLVN=['до 100','сотни 百','тысячи 千','десятки тысяч 万'];
+let N={};
+function numWhy(a,n,c){
+  if(/二[千万]/.test(a)&&/两[千万]/.test(c))return{m:'Перед <b>千</b> и <b>万</b> двойка — это <b>两</b>: 两千, 两万.',tag:'liang'};
+  if(/两(十|$)/.test(a)||/两[一二三四五六七八九]?$/.test(a)&&!/两$/.test(c))return{m:'В десятках и единицах двойка — <b>二</b>: 二十二, 一百零二.',tag:'liang'};
+  if(c.includes('零')&&!a.includes('零'))return{m:'Внутри числа пустой разряд — нужно <b>零</b>: 一百<b>零</b>五, 两万<b>零</b>五百.',tag:'ling'};
+  if(!c.includes('零')&&a.includes('零'))return{m:'<b>零</b> нужен только если внутри числа пустой разряд. В конце числа 零 не говорят.',tag:'ling'};
+  if(n<20&&a.startsWith('一十'))return{m:'Числа 10–19 начинаются просто с <b>十</b>: 十二, 十五 (без 一).',tag:'yishi'};
+  if(c.includes('一十')&&!a.includes('一十'))return{m:'Внутри большого числа «10» — это <b>一十</b>: 一百<b>一十</b>五.',tag:'yishi'};
+  return{m:'Читай по разрядам: <b>万 → 千 → 百 → 十 → единицы</b>, после каждой цифры — её разряд.',tag:'num'};
+}
+function startNums(){
+  go('nums');hudTitle('数字','Остановка 2 · Собери число');
+  const pool=[...shuffle(NLV[0]).slice(0,3),...shuffle(NLV[1]).slice(0,3),...shuffle(NLV[2]).slice(0,2),...shuffle(NLV[3]).slice(0,2)];
+  N={pool,i:0,mist:[],ans:[]};beginStop(N.mist);
+  nRound();
+}
+function nPad(){
+  const keys='一二三四五六七八九零两十百千万';
+  $('#nCtl').innerHTML=`<div class="kpad">${[...keys].map(k=>`<button class="k${'十百千万'.includes(k)?' u':''}" data-k="${k}"><span class="zh">${k}</span><span class="py">${NPY[k]}</span></button>`).join('')}</div><div class="rowb"><button class="btn white" id="nBack">⌫ Стереть</button><button class="btn pink" id="nChk">Проверить ✓</button></div>`;
+  $('#nCtl').querySelector('.kpad').onclick=e=>{const b=e.target.closest('.k');if(!b||N.lock)return;ac();fx.tile();if(N.ans.length>=14)return;N.ans.push(b.dataset.k);nDraw()};
+  $('#nBack').onclick=()=>{if(N.lock)return;N.ans.pop();nDraw()};
+  $('#nChk').onclick=nCheck;
+}
+function nDraw(ok){const a=N.ans.join('');$('#nAns').className='nans'+(ok?' ok':'');$('#nAns').innerHTML=N.ans.map((c,i)=>`<span><b class="zh">${c}</b><i class="py" style="font-style:normal">${pyOf(a,i)}</i></span>`).join('')}
+function nRound(){
+  if(N.i>=N.pool.length){results('nums',N.mist,'Все 10 чисел собраны!');return}
+  const n=N.pool[N.i],lv=N.i<3?0:N.i<6?1:N.i<8?2:3;
+  N.n=n;N.c=zhBig(n);N.ans=[];N.tries=0;N.lock=false;
+  $('#nLed').textContent=n.toLocaleString('ru-RU');$('#nLv').textContent=`${N.i+1}/10 · ${NLVN[lv]}`;$('#nProg').style.width=N.i*10+'%';$('#nCor').innerHTML='';nDraw();
+  nPad();timer($('#nCtl'),16+N.c.length*3);
+  guide('#nGuide','love',N.i?'Набери число иероглифами.':'Набери число иероглифами: цифра + разряд. Например, 345 = 三百四十五.'+(P.hint?' Под каждой кнопкой — пиньинь.':''));
+}
+function nSay(){
+  const c=N.c,py=[...c].map((x,i)=>pyOf(c,i)).join(' ');
+  setTimeout(()=>{guide('#nGuide','dolly','Скажи число вслух за диктором.');shadow($('#nCtl'),{zh:c,py,ru:N.n.toLocaleString('ru-RU')},VO.teacher,()=>{N.i++;nRound()})},1100);
+}
+function nCheck(){
+  if(N.lock)return;ac();const a=N.ans.join(''),c=N.c,alt=c.replace(/两百/g,'二百');
+  if(!a){guide('#nGuide','love','Сначала набери число кнопками.','bad');fx.bad();return}
+  const py=[...c].map((x,i)=>pyOf(c,i)).join(' ');
+  if(a===c||a===alt){N.lock=true;timerStop();nDraw(true);fx.ok();
+    $('#nCor').innerHTML=`<span class="zh">${c}</span> · ${py}`;speak(c+'。',VO.teacher);
+    guide('#nGuide','dolly',N.tries?'Теперь правильно!':pick(['Верно! 太棒了！','Отлично! 很好！','Да! 对！']),'good');nSay();return}
+  N.tries++;fx.bad();const ex=numWhy(a,N.n,c);$('#nAns').classList.add('bad');setTimeout(()=>$('#nAns').classList.remove('bad'),450);
+  if(N.tries===1)N.mist.push({txt:`${N.n}: набрано ${a}, правильно ${c}`,tag:ex.tag});
+  if(N.tries>=2){N.lock=true;timerStop();N.ans=[...c];nDraw(true);$('#nCor').innerHTML=`Правильно: <span class="zh">${c}</span> · ${py}`;speak(c+'。',VO.teacher);guide('#nGuide','love',ex.m+' Запомни правильный вариант.','bad');setTimeout(nSay,1600);return}
+  guide('#nGuide','love',ex.m+' Исправь и проверь ещё раз.','bad');
+}
+/* ================= play screen setup ================= */
+function setupPlay(zh,ru,mbar,stageHtml,sp){
+  go('play');hudTitle(zh,ru);SC.sp=sp;SC.recheck=null;
+  $('#mbar').innerHTML=mbar;$('#stage').style.setProperty('--sky',({'市场':'linear-gradient(#ff7f57,#ff9e6b)','餐厅':'linear-gradient(#2b2350,#3d3170)','多少钱？':'linear-gradient(#8c1520,#b81f2a)','服装店':'linear-gradient(#d9b8ff,#f4e6ff)'})[zh]||'#ffe9c7');$('#stage').innerHTML='<div class="scn">'+stageHtml+'</div><div class="bubble" id="bub"></div>';$('#pNote').hidden=true;
+  $('#bub').addEventListener('click',e=>{if(e.target.closest('.who svg')&&SC.last){ac();speak(SC.last.t,SC.last.v)}});
+}
+const chDiv=(id,style,svg,z)=>`<div class="ch" id="${id}" style="${style};aspect-ratio:140/250;${z?'z-index:'+z:''}">${svg}</div>`;
+
+/* ================= STOP 2: MARKET ================= */
+const MK=[{id:'niunai',p:6,x:28,y:24},{id:'shui',p:2,x:41,y:24},{id:'jidan',p:2,x:54,y:24},{id:'mianbao',p:8,x:26,y:51},{id:'pingguo',p:5,x:38,y:51},{id:'jirou',p:25,x:50,y:51},{id:'niurou',p:45,x:62,y:51}];
+const mkp=id=>MK.find(m=>m.id===id);
+const disc=p=>p<=3?p:Math.round(p*.85);
+let M={};
+const BG_MARKET=`<svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e6b"/><stop offset=".5" stop-color="#ffc98f"/><stop offset="1" stop-color="#ffe7c2"/></linearGradient><pattern id="mbr" width="60" height="30" patternUnits="userSpaceOnUse"><rect width="60" height="30" fill="#ffe0b3"/><path d="M0 29.5H60M30 0V15M0 15H60M0 15V30M60 15V30" stroke="#f0c48a" stroke-width="2"/></pattern><radialGradient id="glow"><stop offset="0" stop-color="#fff6b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="600" fill="url(#msky)"/>
+<g fill="#e88a6a" stroke="#3b1a2e" stroke-width="3"><path d="M0 120h90V40h60v80h40V70h70v50"/></g><g fill="#d9735a" stroke="#3b1a2e" stroke-width="3"><path d="M560 120V60h80v60h40V30h70v90h50"/></g>
+<rect y="118" width="800" height="482" fill="url(#mbr)"/>
+<g><rect x="270" y="12" width="260" height="66" rx="14" fill="#ec3b46" stroke="#3b1a2e" stroke-width="5"/><rect x="282" y="22" width="236" height="46" rx="8" fill="none" stroke="#ffd34d" stroke-width="3"/><text x="400" y="62" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="44" fill="#ffe08a">市场</text></g>
+<path d="M0 36Q120 66 240 36M560 36Q680 66 800 36" stroke="#3b1a2e" stroke-width="3" fill="none"/>
+<g><circle cx="60" cy="48" r="20" fill="url(#glow)"/><circle cx="120" cy="54" r="20" fill="url(#glow)"/><circle cx="180" cy="48" r="20" fill="url(#glow)"/><circle cx="620" cy="48" r="20" fill="url(#glow)"/><circle cx="680" cy="54" r="20" fill="url(#glow)"/><circle cx="740" cy="48" r="20" fill="url(#glow)"/></g>
+<g fill="#ffd34d" stroke="#3b1a2e" stroke-width="2"><circle cx="60" cy="48" r="8"/><circle cx="120" cy="54" r="8"/><circle cx="180" cy="48" r="8"/><circle cx="620" cy="48" r="8"/><circle cx="680" cy="54" r="8"/><circle cx="740" cy="48" r="8"/></g>
+<g stroke="#3b1a2e" stroke-width="4"><path d="M0 96H800V146H0Z" fill="#fff"/><path d="M0 96h80v50H0zM160 96h80v50h-80zM320 96h80v50h-80zM480 96h80v50h-80zM640 96h80v50h-80z" fill="#ec3b46"/></g>
+<path d="M0 146q40 30 80 0q40 30 80 0q40 30 80 0q40 30 80 0q40 30 80 0q40 30 80 0q40 30 80 0q40 30 80 0q40 30 80 0q40 30 80 0" fill="#fff" stroke="#3b1a2e" stroke-width="4"/>
+<path d="M0 176q40 0 80 -14 40 14 80 0" fill="none"/>
+<rect x="150" y="280" width="420" height="16" rx="3" fill="#a0603a" stroke="#3b1a2e" stroke-width="4"/><path d="M162 296v30M558 296v30" stroke="#3b1a2e" stroke-width="6"/>
+<g transform="translate(18 176) rotate(-6)"><rect width="124" height="76" rx="10" fill="#fff" stroke="#3b1a2e" stroke-width="4"/><text x="62" y="38" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="30" fill="#ec3b46">新鲜!</text><text x="62" y="64" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="17" fill="#8a5a76">свежее!</text></g>
+<g transform="translate(640 330)" stroke="#3b1a2e" stroke-width="3"><rect width="120" height="80" fill="#c98a52"/><path d="M0 26H120M0 54H120" stroke="#a8692c"/><circle cx="24" cy="-6" r="14" fill="#ec3b46"/><circle cx="52" cy="-8" r="14" fill="#ff7a3a"/><circle cx="80" cy="-6" r="14" fill="#ec3b46"/><circle cx="104" cy="-4" r="12" fill="#22b573"/></g>
+</svg>`;
+function startMarket(){
+  const big=pick(['jirou','niurou']),rest=shuffle(['niunai','jidan','mianbao','pingguo']).slice(0,2),list=shuffle([big,...rest]);
+  const full=list.reduce((a,id)=>a+mkp(id).p,0),need=list.reduce((a,id)=>a+disc(mkp(id).p),0);
+  const bm={};MK.forEach(m=>bm[m.id]=m.p<=3?'never':pick(['easy','second']));
+  const ls=list.filter(id=>bm[id]!=='never');if(ls.length&&!ls.some(id=>bm[id]==='second'))bm[pick(ls)]='second';
+  const need2=list.reduce((a,id)=>a+(bm[id]==='never'?mkp(id).p:disc(mkp(id).p)),0);
+  M={list,bm,basket:{},price:{},asked:{},cur:null,wallet:need2+pick([0,1,2]),full,mist:[],tries:0};beginStop(M.mist);
+  MK.forEach(m=>M.price[m.id]=m.p);
+  setupPlay('市场','Остановка 4 · Рынок','',BG_MARKET+'<div id="mItems"></div>'+chDiv('cVendor','left:75%;top:20%;height:58%',person(NPC.aunt))+`<svg style="position:absolute;left:0;top:72%;width:100%;height:28%;z-index:8" viewBox="0 0 800 168" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cnt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d48b55"/><stop offset="1" stop-color="#9a5a30"/></linearGradient></defs><rect x="-5" y="0" width="810" height="22" fill="#e8a46c" stroke="#3b1a2e" stroke-width="5"/><rect x="-5" y="22" width="810" height="160" fill="url(#cnt)" stroke="#3b1a2e" stroke-width="5"/><path d="M0 70H800M0 120H800" stroke="#86491f" stroke-width="5"/></svg>`+chDiv('cMe','left:1%;top:40%;height:60%',meSvg({bag:1}),10)+'<div class="cnt" id="mBasket"></div>',
+    {aunt:{el:'#cVendor',name:'阿姨 · продавщица',voice:'aunt',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'12%'}}});
+  $('#pNote').hidden=false;$('#pNote').textContent='Заметка: торгуются на рынке (市场). В супермаркете (超市) цены фиксированные — там не торгуются.';
+  renderMk();
+  say('aunt',T.hello_m());
+  act(()=>{guide('#pGuide','love',`Купи всё из списка. В кошельке <b>${M.wallet} 块</b>, а по ценникам выходит ${full}. Придётся торговаться! Нажми на продукт на прилавке.`);idleCtl()});
+}
+function renderMk(){
+  const bsum=Object.values(M.basket).reduce((a,b)=>a+b,0);
+  $('#mbar').innerHTML=`<b class="lbl">任务</b><span>Купи:</span>${M.list.map(id=>`<span class="mi${M.basket[id]!=null?' ok':''}">${icon(id)}<span class="zh">${VOC[id].zh}</span><span class="ru">&nbsp;${VOC[id].ru}</span></span>`).join('')}<span class="wallet"><span class="coin">¥</span><b>${M.wallet}</b>块</span>`;
+  $('#mItems').innerHTML=MK.map(m=>{const p=M.price[m.id],cut=p<m.p;return `<button class="item${M.cur===m.id?' sel':''}${M.basket[m.id]!=null?' got':''}" data-id="${m.id}" ${M.basket[m.id]!=null?'disabled':''} style="left:${m.x}%;top:${m.y}%;width:12.5%;height:19%" aria-label="${VOC[m.id].ru}, ${p} юаней">${icon(m.id)}<span class="tag${cut?' cut':''}">¥${p}${cut?`<s>${m.p}</s>`:''}</span></button>`}).join('');
+  $('#mBasket').textContent=`Корзина: ${Object.keys(M.basket).length} · ${bsum}块`;
+}
+function idleCtl(){
+  const done=M.list.every(id=>M.basket[id]!=null),has=Object.keys(M.basket).length>0;
+  $('#pCtl').innerHTML='';
+  if(has)options($('#pCtl'),[{...T.done(),ru:'Больше не надо, спасибо (к оплате)',cls:done?'main':'alt',act:finishMk}]);
+  if(done)guide('#pGuide','dolly','Всё из списка в корзине! Скажи «不要了，谢谢。» и заплати.','good');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#mItems .item');if(!b||b.disabled||SC.busy||M.cur)return;ac();
+  const id=b.dataset.id,v=VOC[id];M.cur=id;renderMk();fx.pop();
+  const line=T.ask(id),target=line.zh.replace('？','');
+  guide('#pGuide','love',(M.list.includes(id)?'':'Этого нет в списке, но спросить можно. ')+`Спроси цену: «Сколько стоит ${v.ru}?»`);
+  cubes($('#pCtl'),{task:`Спроси: «Сколько стоит ${v.ru}?»`,target,accept:[target],tiles:[v.zh,'多少','钱',...shuffle(['吗','什么','几','不']).slice(0,3)],why:whyAsk,onWrong:cubeWrong(M.mist,line.zh,'#cVendor'),
+    onDone:()=>{sayShadow(line);say('aunt',T.price(M.price[id]));act(itemCtl)}});
+});
+function itemCtl(){
+  const id=M.cur;
+  if(M.list.includes(id))guide('#pGuide','love',M.asked[id]==='done'?'Можно взять или поискать другое.':M.asked[id]==='once'?'Продавщица упирается. Попроси ещё раз — или бери.':'Дорого? Скажи «太贵了！». Если цена ок — нажми «我要买…» и собери фразу.');
+  options($('#pCtl'),[
+    {...T.tooExp(),act:bargain},
+    {zh:'我要买…',py:'Wǒ yào mǎi…',ru:'Беру! (собери фразу)',cls:'main',act:buyStart},
+    {...T.noThx(),cls:'alt',act:()=>{say('me',T.noThx());say('aunt',T.ok());act(()=>{M.cur=null;renderMk();idleCtl();guide('#pGuide','love','Выбери другой продукт на прилавке.')})}}
+  ]);
+}
+function bargain(){
+  const id=M.cur,p=M.price[id],m=mkp(id),md=M.bm[id];$('#pCtl').innerHTML='';
+  say('me',T.tooExp());
+  if(md==='never'||M.asked[id]==='done'){M.asked[id]='done';say('aunt',T.noCheaper());act(()=>{emote($('#cVendor'),'q');guide('#pGuide','dolly',p<=3?'Это и так очень дёшево — тут не поторгуешься.':'Дешевле не будет. Берём или нет?')})}
+  else if(md==='second'&&!M.asked[id]){M.asked[id]='once';say('aunt',T.notExp());act(()=>{emote($('#cVendor'),'note');guide('#pGuide','dolly','Продавщица упирается: «Это хорошее, недорого!» Попробуй попросить ещё раз.')})}
+  else{M.asked[id]='done';const n=disc(m.p);act(()=>{M.price[id]=n;renderMk();fx.swish();floatText(m.x+3,m.y,'¥'+n);emote($('#cVendor'),'sweat')});say('aunt',T.okPrice(n))}
+  act(itemCtl);
+}
+function buyStart(){
+  const id=M.cur,v=VOC[id];
+  const target=T.buy(id).zh.replace('。','');
+  const tiles=['我','要','买',v.zh,'不',v.v,'吗'].concat(v.mw?['一个']:[]);
+  guide('#pGuide','love',`Собери фразу: «Я куплю ${v.a}»${v.mw?' — для '+v.zh+' добавь <b>一个</b>':''}.`);
+  cubes($('#pCtl'),{task:'Скажи продавщице: «Я куплю '+v.a+'»',target,accept:v.mw?[target,'我要买'+v.zh]:[target],tiles,why:(a,t)=>a.includes('吗')?{m:'Это просьба, а не вопрос — 吗 не нужен.',tag:'order'}:explain(a,t),onWrong:cubeWrong(M.mist,T.buy(id).zh,'#cVendor'),
+    onDone:()=>{
+      sayShadow(T.buy(id));
+      const bsum=Object.values(M.basket).reduce((a,b)=>a+b,0);
+      if(bsum+M.price[id]>M.wallet){act(()=>{fx.bad();emote($('#cMe'),'sweat');guide('#pGuide','dolly',`Ой! Денег не хватит: в кошельке ${M.wallet} 块, в корзине уже ${bsum}. Поторгуйся или купи другое.`,'bad');itemCtl()});return}
+      act(()=>{M.basket[id]=M.price[id];fx.coin();emote($('#cVendor'),'heart');floatText(10,36,'+'+v.zh);M.cur=null;renderMk()});
+      say('aunt',T.whatElse());
+      act(()=>{idleCtl();if(!M.list.every(x=>M.basket[x]!=null))guide('#pGuide','love','Отлично! Выбери следующий продукт из списка.','good')});
+    }});
+}
+function finishMk(){
+  const total=Object.values(M.basket).reduce((a,b)=>a+b,0);
+  M.list.forEach(id=>{if(M.basket[id]==null)M.mist.push({txt:`Не ${G('купила','купил')} ${VOC[id].zh} (${VOC[id].ru}) из списка`,tag:'list'})});
+  Object.keys(M.basket).forEach(id=>{if(!M.list.includes(id))M.mist.push({txt:`${G('Купила','Купил')} лишнее: ${VOC[id].zh}`,tag:'list'})});
+  $('#pCtl').innerHTML='';
+  say('me',T.done());say('aunt',T.total(total));
+  act(()=>{guide('#pGuide','love',P.hint?`«一共${zhNum(total)}块» — всего ${total} 块. Заплати!`:'Сколько сказала продавщица? Заплати (можно больше — дадут сдачу).');
+    payFlow('aunt',total,M.wallet,M.mist,()=>{say('aunt',T.byeN());say('me',T.byeMe());act(()=>results('market',M.mist,`Покупки за ${total} 块 вместо ${M.full}.`),300)})});
+}
+
+/* ================= STOP 3: CAFE ================= */
+const CP={mifan:3,miantiao:18,mianbao:6,jirou:28,niurou:35,shui:2,cha:10,kafei:22,niunai:8};
+let C={};
+const BG_CAFE=`<svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d93847"/><stop offset="1" stop-color="#a51f2c"/></linearGradient><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8784a"/><stop offset="1" stop-color="#8a5230"/></linearGradient><radialGradient id="lg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="nt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2156"/><stop offset="1" stop-color="#4b3f9c"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#cw)"/><rect y="300" width="800" height="150" fill="#7e1622"/>
+<g fill="none" stroke="#ffd34d" stroke-width="5" opacity=".55"><path d="M0 330H800M0 420H800"/><path d="M60 330V420M180 330V420M300 330V420M420 330V420M540 330V420M660 330V420M780 330V420"/></g>
+<rect y="450" width="800" height="150" fill="url(#cf)"/><path d="M0 500H800M0 555H800M120 450v50M330 500v55M560 450v50M700 500v55" stroke="#6e3c20" stroke-width="4"/>
+<g transform="translate(26 76)"><rect width="176" height="156" rx="88" fill="url(#nt)" stroke="#3b1a2e" stroke-width="6"/><circle cx="124" cy="52" r="20" fill="#fff3b0"/><circle cx="50" cy="40" r="3" fill="#fff"/><circle cx="80" cy="96" r="2" fill="#fff"/><circle cx="140" cy="110" r="2.5" fill="#fff"/><path d="M88 0V156M0 78H176" stroke="#6a1420" stroke-width="6"/></g>
+<g transform="translate(290 64)"><rect width="220" height="124" rx="14" fill="#2a1a12" stroke="#ffd34d" stroke-width="6"/><text x="110" y="54" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="42" fill="#ffd34d">餐厅</text><text x="110" y="98" text-anchor="middle" font-family="Noto Sans SC" font-weight="700" font-size="24" fill="#fff">欢迎光临</text></g>
+<g transform="translate(596 74)"><rect width="176" height="136" fill="#3b1a2e"/><rect x="8" y="8" width="160" height="120" fill="#ffcf8a"/><circle cx="88" cy="76" r="26" fill="#ffe0cc" stroke="#3b1a2e" stroke-width="3"/><path d="M58 54Q58 18 88 20Q118 18 118 54Z" fill="#fff" stroke="#3b1a2e" stroke-width="3"/><circle cx="79" cy="78" r="3"/><circle cx="97" cy="78" r="3"/><path d="M80 90Q88 96 96 90" stroke="#3b1a2e" stroke-width="3" fill="none"/><text x="88" y="-8" text-anchor="middle" font-family="Noto Sans SC" font-weight="700" font-size="20" fill="#ffd34d">厨房</text></g>
+<circle cx="250" cy="48" r="60" fill="url(#lg)"/><circle cx="555" cy="48" r="60" fill="url(#lg)"/>
+<g class="lant" style="animation:sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0"><line x1="250" y1="0" x2="250" y2="20" stroke="#3b1a2e" stroke-width="3"/><ellipse cx="250" cy="46" rx="26" ry="28" fill="#ff4747" stroke="#3b1a2e" stroke-width="3"/><path d="M236 46h28" stroke="#ffd34d" stroke-width="3"/><rect x="239" y="72" width="22" height="9" fill="#ffd34d"/></g>
+<g style="animation:sway 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0"><line x1="555" y1="0" x2="555" y2="20" stroke="#3b1a2e" stroke-width="3"/><ellipse cx="555" cy="46" rx="26" ry="28" fill="#ff4747" stroke="#3b1a2e" stroke-width="3"/><path d="M541 46h28" stroke="#ffd34d" stroke-width="3"/><rect x="544" y="72" width="22" height="9" fill="#ffd34d"/></g>
+<g transform="translate(20 380)"><rect x="10" y="40" width="40" height="40" rx="6" fill="#c98a52" stroke="#3b1a2e" stroke-width="3"/><circle cx="30" cy="30" r="22" fill="#22b573" stroke="#3b1a2e" stroke-width="3"/><circle cx="18" cy="16" r="12" fill="#3fcf8a" stroke="#3b1a2e" stroke-width="3"/></g>
+</svg><style>@keyframes sway{50%{transform:rotate(6deg)}}</style>`;
+const TABLE=`<svg style="position:absolute;left:20%;top:63%;width:60%;height:37%;z-index:12" viewBox="0 0 480 222" preserveAspectRatio="none" aria-hidden="true"><g stroke="#3b1a2e" stroke-width="5"><rect x="50" y="40" width="22" height="190" fill="#5a2f18"/><rect x="408" y="40" width="22" height="190" fill="#5a2f18"/><ellipse cx="240" cy="40" rx="236" ry="36" fill="#f7f1e8"/><path d="M6 44Q240 130 474 44" fill="#ec3b46"/></g><path d="M60 30Q240 10 420 30" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/></svg>`;
+function startCafe(){
+  const ff=pick(FOODS),fd=pick(DRINKS),sameF=Math.random()<.5,sameD=!sameF;
+  const mf=sameF?ff:pick(FOODS.filter(x=>x!==ff)),md=sameD?fd:pick(DRINKS.filter(x=>x!==fd));
+  C={ff,fd,mf,md,mist:[],tries:0,wallet:150};beginStop(C.mist);
+  setupPlay('餐厅','Остановка 5 · Кафе',`<b class="lbl">任务</b><span>Ты хочешь:</span>${[mf,md].map(id=>`<span class="mi">${icon(id)}<span class="zh">${VOC[id].zh}</span><span class="ru">&nbsp;${VOC[id].ru}</span></span>`).join('')}<span class="wallet"><span class="coin">¥</span><b id="cW">150</b>块</span>`,
+    BG_CAFE+chDiv('cFriend','left:39%;top:22%;height:52%',person(NPC.friend))+TABLE+'<div class="food-on" id="cFood" style="left:27%;top:56%;width:46%;height:16%"></div>'+chDiv('cMe','left:1%;top:38%;height:62%',meSvg(),13)+chDiv('cWaiter','left:73%;top:32%;height:68%',person(NPC.waiter,{pad:1}),13)+'<div class="receipt" id="cRec"></div>',
+    {waiter:{el:'#cWaiter',name:'服务员 · официант',voice:'waiter',tail:'tr',pos:{right:'2%',top:'2%'}},friend:{el:'#cFriend',name:'小月 · подруга',voice:'friend',tail:'tc',pos:{left:'24%',right:'24%',top:'2%',maxWidth:'none',textAlign:'center'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'8%'}}});
+  say('waiter',T.hello_c());
+  act(()=>{guide('#pGuide','love',`Ты ${G('пришла','пришёл')} в кафе с подругой 小月. Официант спрашивает, <b>сколько вас</b>.`);
+    options($('#pCtl'),shuffle([
+      {zh:'一位。',py:'Yí wèi.',ru:'Один человек.',act:b=>{b.classList.add('wrong');fx.bad();if(!C.w1){C.w1=1;C.mist.push({txt:'几位? — вас двое: 两位',tag:'num'})}guide('#pGuide','dolly','Вас <b>двое</b>: ты и 小月. «Двое» = 两位.','bad')}},
+      {...T.two(),act:()=>{$('#pCtl').innerHTML='';say('me',T.two());act(()=>emote($('#cWaiter'),'heart'));say('waiter',T.sitEat());say('friend',T.fr('吃',ff));act(()=>answerFriend('吃'))}},
+      {zh:'二位。',py:'Èr wèi.',ru:'',act:b=>{b.classList.add('wrong');fx.bad();if(!C.w1){C.w1=1;C.mist.push({txt:'几位? — перед счётным словом «два» = 两: 两位',tag:'num'})}guide('#pGuide','dolly','Перед счётным словом «два» — это <b>两</b>, а не 二: <b>两位</b>.','bad')}}
+    ]))});
+}
+function answerFriend(vb){
+  const fr=vb==='吃'?C.ff:C.fd,mine=vb==='吃'?C.mf:C.md,same=fr===mine,F=VOC[fr],Mv=VOC[mine];
+  const line=same?T.also(vb,fr):T.notBut(vb,fr,mine),target=line.zh.replace(/[，。]/g,'');
+  const other=vb==='吃'?'喝':'吃';
+  const tiles=same?['我','也','要',vb,F.zh,'不',other,'呢']:['我','不','要',vb,F.zh,'我','要',vb,Mv.zh,'也',other,'吗'];
+  guide('#pGuide','love',same?`小月 хочет ${F.a}. Ты <b>тоже</b> хочешь ${F.a}! Ответь ей.`:`小月 хочет ${F.a}, а ты — <b>${Mv.a}</b>. Скажи, что ${F.a} <b>не</b> хочешь, а хочешь ${Mv.a}.`);
+  cubes($('#pCtl'),{task:same?`Скажи: «Я тоже хочу ${vb==='吃'?'есть':'пить'} ${F.a}»`:`Скажи: «Я не хочу ${F.a}, я хочу ${Mv.a}»`,target,accept:[target],tiles,
+    why:(a,t)=>a.includes('呢')?{m:'你呢 спрашивает подруга. Ты отвечаешь — 呢 не нужен.',tag:'order'}:a.includes('吗')?{m:'Ты отвечаешь, а не спрашиваешь — 吗 не нужен.',tag:'order'}:explain(a,t),onWrong:cubeWrong(C.mist,line.zh,'#cFriend'),
+    onDone:()=>{sayShadow(line);act(()=>{emote($('#cFriend'),'heart');$('#cFriend').classList.add('hop');setTimeout(()=>$('#cFriend').classList.remove('hop'),500)});say('friend',T.hao());
+      const next=vb==='吃'?()=>{say('waiter',T.drink());say('friend',T.fr('喝',C.fd));act(()=>answerFriend('喝'))}:cupCheck;
+      if(same)act(()=>douStep(vb,fr,next));else act(next)}});
+}
+function douStep(vb,id,next){
+  const line=T.dou(vb,id),target=line.zh.replace('。',''),F=VOC[id];
+  guide('#pGuide','love',`Вы с 小月 хотите одно и то же! Скажи официанту за вас ${G('обеих','обоих')}. <b>都</b> dōu = «оба, все» — только когда вас несколько, и стоит перед 要.`);
+  cubes($('#pCtl'),{task:`Скажи официанту: «${line.ru}»`,target,accept:[target],tiles:['我们','都','要',vb,F.zh,'也','我','吗'],
+    why:(a,t)=>a.includes('也')?{m:'也 — «тоже», когда говоришь про себя после другого. Про вас двоих сразу — <b>都</b>: 我们都要…',tag:'dou'}:(a.startsWith('我')&&!a.startsWith('我们'))?{m:'都 нужен, когда людей несколько. Ты говоришь за двоих — <b>我们</b>.',tag:'dou'}:a.includes('吗')?{m:'Ты сообщаешь, а не спрашиваешь — 吗 не нужен.',tag:'order'}:a.indexOf('都')>a.indexOf('要')?{m:'都 стоит <b>перед</b> 要: 我们<b>都</b>要…',tag:'dou'}:explain(a,t),
+    onWrong:cubeWrong(C.mist,line.zh,'#cWaiter'),
+    onDone:()=>{sayShadow(line);act(()=>emote($('#cWaiter'),'heart'));act(next)}});
+}
+function cupCheck(){
+  if(C.fd===C.md)return cup2Check();
+  const d=VOC[C.md],line=T.cup(C.md),target=line.zh.replace('。','');
+  guide('#pGuide','love','Официант записывает. Скажи ему свой напиток — не забудь счётное слово!');
+  cubes($('#pCtl'),{task:`Скажи официанту: «${line.ru}»`,target,accept:[target],tiles:['我','要','一杯',d.zh,'一个','不','吗'],
+    why:(a,t)=>a.includes('一个')?{m:`Для напитков счётное слово <b>杯</b>: 一杯${d.zh}. 个 — для 面包, 苹果, 鸡蛋.`,tag:'mw'}:a.includes('吗')?{m:'Это просьба, а не вопрос — 吗 не нужен.',tag:'order'}:a.includes('不')?{m:'不 значит «не» — а ты хочешь этот напиток.',tag:'buyao'}:explain(a,t),
+    onWrong:cubeWrong(C.mist,line.zh,'#cWaiter'),
+    onDone:()=>{sayShadow(line);act(()=>emote($('#cWaiter'),'heart'));say('waiter',T.wait());act(serve,300)}});
+}
+function cup2Check(){
+  const d=VOC[C.md],line=T.cup2(C.md),target=line.zh.replace('。','');
+  guide('#pGuide','love','Официант записывает. Вам нужно <b>два</b> напитка — скажи, сколько чашек. Перед счётным словом «два» = <b>两</b>.');
+  cubes($('#pCtl'),{task:`Скажи официанту: «${line.ru}»`,target,accept:[target],tiles:['我们','要','两杯',d.zh,'两个','二杯','吗'],
+    why:(a,t)=>a.includes('两个')?{m:`Для напитков счётное слово <b>杯</b>: 两杯${d.zh}. 个 — для 面包, 苹果, 鸡蛋.`,tag:'mw'}:a.includes('二杯')?{m:'Перед счётным словом «два» — <b>两</b>, а не 二: 两杯.',tag:'num'}:a.includes('吗')?{m:'Это просьба, а не вопрос — 吗 не нужен.',tag:'order'}:explain(a,t),
+    onWrong:cubeWrong(C.mist,line.zh,'#cWaiter'),
+    onDone:()=>{sayShadow(line);act(()=>emote($('#cWaiter'),'heart'));say('waiter',T.wait());act(serve,300)}});
+}
+function serve(){
+  const all=[C.ff,C.mf,C.fd,C.md],cnt={};all.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+  $('#cFood').innerHTML=Object.entries(cnt).map(([id,n],i)=>`<div style="animation-delay:${i*.15}s">${icon(id)}${n>1?`<b>×${n}</b>`:''}</div>`).join('');fx.sparkle();sparkle(50,60);
+  say('waiter',T.served());
+  act(()=>{guide('#pGuide','love','Попробуй еду и попроси счёт.');
+    options($('#pCtl'),[
+      {...T.yummy(),act:b=>{b.disabled=true;say('me',T.yummy());act(()=>emote($('#cFriend'),'heart'));say('friend',T.yummy2());act(()=>{})}},
+      {...T.bill(),ru:'Попросить счёт (собери фразу)',cls:'main',act:billCube}
+    ])});
+}
+function billCube(){
+  const line=T.bill(),target='服务员买单';guide('#pGuide','love','Позови официанта и попроси счёт.');
+  cubes($('#pCtl'),{task:'Скажи: «Официант, счёт!»',target,accept:[target],tiles:['服务员','买单','你好','多少钱','吗'],
+    why:a=>a.includes('多少钱')?{m:'多少钱 — «сколько стоит?». Счёт просят словом <b>买单</b>.',tag:'order'}:a.includes('你好')?{m:'你好 здесь лишнее. Обращение + просьба: <b>服务员，买单！</b>',tag:'order'}:a.includes('吗')?{m:'Это просьба, а не вопрос — 吗 не нужен.',tag:'order'}:{m:'Сначала обращение (服务员), потом просьба (买单).',tag:'order'},
+    onWrong:cubeWrong(C.mist,line.zh,'#cWaiter'),onDone:bill});
+}
+function bill(){
+  $('#pCtl').innerHTML='';
+  const all=[C.ff,C.mf,C.fd,C.md],cnt={};all.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+  const total=all.reduce((a,id)=>a+CP[id],0);
+  sayShadow(T.bill());
+  act(()=>{$('#cRec').innerHTML=`<h4>小票 <span class="ru" style="font:700 11px Nunito">чек</span></h4>${Object.entries(cnt).map(([id,n])=>`<div class="r"><span class="zh">${VOC[id].zh}${n>1?' ×'+n:''}</span><span>${CP[id]*n}</span></div>`).join('')}<div class="r t"><span class="zh">一共</span><span>${P.hint?total:'?'}</span></div>`;$('#cRec').classList.add('on');fx.swish()},400);
+  say('waiter',T.totalW(total));
+  act(()=>{guide('#pGuide','love',P.hint?`Всего ${total} 块 (一共${zhNum(total)}块). Плати!`:'Сколько сказал официант? Заплати (можно больше — дадут сдачу).');
+    payFlow('waiter',total,150,C.mist,()=>{act(()=>{$('#cW').textContent=150-total;$('#cRec').classList.remove('on')});say('waiter',T.byeN());say('me',T.byeMe2());act(()=>results('cafe',C.mist,`Обед на двоих — ${total} 块.`),300)})});
+}
+
+/* ================= STOP 4: LISTEN ================= */
+const LNUM=[2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,19,20,24,25,28,30,36,40,41,45,47,48,50,54,60,63,66,70,74,78,80,88,90,99,100,105,110,120,150,180,200,250,280,360,450,520];
+let Lg={};
+const BG_LISTEN=`<svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="ls" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#5fe3f2"/><stop offset="1" stop-color="#0f8fa1"/></radialGradient></defs><rect width="800" height="600" fill="url(#ls)"/><g fill="#fff" opacity=".18"><path d="M400 0L300 460H500Z"/><path d="M120 0L60 460H200Z"/><path d="M680 0L600 460H740Z"/></g><path d="M0 0h110v600H0zM690 0h110v600H690z" fill="#ec3b46"/><path d="M110 0q-26 300 0 600M690 0q26 300 0 600M40 0q-20 300 0 600M760 0q20 300 0 600" stroke="#b81f2a" stroke-width="6" fill="none"/><rect y="0" width="800" height="40" fill="#b81f2a"/><path d="M0 40q50 26 100 0q50 26 100 0q50 26 100 0q50 26 100 0q50 26 100 0q50 26 100 0q50 26 100 0q50 26 100 0" fill="#ec3b46" stroke="#3b1a2e" stroke-width="3"/><rect y="470" width="800" height="130" fill="#ffd34d"/><path d="M0 470H800" stroke="#3b1a2e" stroke-width="6"/><ellipse cx="450" cy="470" rx="130" ry="26" fill="#ff4f9a" stroke="#3b1a2e" stroke-width="5"/><rect x="320" y="470" width="260" height="60" fill="#ff4f9a" stroke="#3b1a2e" stroke-width="5"/><g fill="#fff3a8" stroke="#3b1a2e" stroke-width="2">${[150,210,270,330,390,450,510,570,630].map(x=>`<circle cx="${x}" cy="455" r="6"/>`).join('')}</g></svg>`;
+function startListen(){
+  Lg={i:0,score:0,streak:0,mist:[]};beginStop(Lg.mist);
+  setupPlay('多少钱？','Остановка 3 · Цена на слух',`<b class="lbl">听一听</b><span>Раунд <b id="lR">1</b>/10</span><span class="wallet">Серия <b id="lS">0</b></span>`,BG_LISTEN+'<div class="podium" id="lPod"></div>'+chDiv('cHost','left:14%;top:28%;height:68%',person(NPC.aunt)),
+    {aunt:{el:'#cHost',name:'阿姨',voice:'aunt',tail:'tl',pos:{left:'30%',top:'6%',maxWidth:'52%'}}});
+  guide('#pGuide','love','Слушай вопрос и ответ. Нажми на ценник с правильной ценой. 10 раундов!');
+  lRound();
+}
+function trap(n){const s=String(n),d=new Set();if(n>10&&n<20)d.add((n-10)*10);if(n%10===0&&n>=20&&n<100)d.add(10+n/10);if(s.length===2&&s[0]!==s[1]&&s[1]!=='0')d.add(+(s[1]+s[0]));if(n===4)d.add(10);if(n===10)d.add(4);if(n===7)d.add(1);if(n>=100&&n%100&&n%10)d.add(n-n%100+(n%10)*10);[n+10,n-1,n+2,n*2].forEach(x=>{if(d.size<6&&x>0&&x!==n&&x<1000)d.add(x)});d.delete(n);return shuffle([...d]).slice(0,3)}
+function lRound(){
+  if(Lg.i>=10){results('listen',Lg.mist,`Верно ${Lg.score} из 10.`);return}
+  $('#lR').textContent=Lg.i+1;
+  const id=pick(WORDS),n=pick(LNUM);Lg.cur={id,n,done:false};
+  if(Lg.i)guide('#pGuide','love',`Раунд ${Lg.i+1}: слушай и выбирай ценник.`);
+  $('#lPod').innerHTML=icon(id)+`<div class="nm">${VOC[id].zh}</div>`;
+  $('#bub').classList.remove('show');
+  $('#pCtl').innerHTML=`<div class="tags4">${shuffle([n,...trap(n)]).map(x=>`<button class="bigtag" data-n="${x}">¥${x}</button>`).join('')}</div><div class="rowb"><button class="btn pink" id="lPlay">▶ Ещё раз</button><button class="btn white" id="lSlow">Медленно</button></div>`;
+  const q=T.ask(id),a=T.price(n);
+  say('aunt',{zh:q.zh,py:q.py,ru:'',say:q.zh+'……'+a.zh});
+  $('#lPlay').onclick=()=>speak(q.zh+'……'+a.zh,VO.aunt);$('#lSlow').onclick=()=>speak(q.zh+'……'+a.zh,VO.aunt,null,.8);
+  timer($('#pCtl'),14,()=>lAns(null));
+  $('#pCtl').querySelector('.tags4').onclick=e=>{const b=e.target.closest('.bigtag');if(!b||Lg.cur.done||SC.busy)return;ac();lAns(b)};
+  function lAns(b){
+    timerStop();const x=b?+b.dataset.n:null,c=Lg.cur;if(c.done)return;c.done=true;
+    if(b&&x===c.n){Lg.score++;Lg.streak++;b.classList.add('right');fx.ok();floatText(44,14,Lg.streak>2?Lg.streak+' подряд!':'对!');emote($('#cHost'),'heart');guide('#pGuide','dolly',`Верно! ${kuai(c.n).zh} = ${c.n}.`,'good');if(Lg.streak%5===0)confetti()}
+    else{Lg.streak=0;if(b)b.classList.add('wrong');fx.bad();emote($('#cHost'),'sweat');$('#pCtl').querySelector(`[data-n="${c.n}"]`).classList.add('right');Lg.mist.push({txt:b?`${G('Слышала','Слышал')} «${kuai(c.n).zh}» (${c.n}) — ${G('выбрала','выбрал')} ${x}`:`«${kuai(c.n).zh}» (${c.n}) — ${G('не успела','не успел')} ответить`,tag:b?'num':'time'});guide('#pGuide','love',`Это было <b>${kuai(c.n).zh}</b> — ${c.n}.`,'bad');speak(a.zh,VO.aunt)}
+    $('#lS').textContent=Lg.streak;
+    const bb=$('#bub');bb.innerHTML='';const w=mk('div','who');w.innerHTML=SPK;w.append('阿姨');bb.append(w,mk('div','zh',q.zh+' '+a.zh),mk('div','py',q.py+' '+a.py),mk('div','ru',c.n+' юаней'));bb.classList.add('show');
+    Lg.i++;setTimeout(lRound,2700)}
+}
+
+/* ================= STOP 5: CLOTHES ================= */
+const RACK=[{id:'maoyi',x:15,y:14},{id:'txu',x:27,y:14},{id:'dayi',x:39,y:14},{id:'qunzi',x:51,y:14},{id:'kuzi',x:27,y:51},{id:'weijin',x:39,y:51},{id:'xie',x:51,y:51}];
+let K={};
+const BG_CLO=`<svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e6ff"/><stop offset="1" stop-color="#e0c8ff"/></linearGradient><pattern id="kfl" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="80" height="40" fill="#ffc4df"/><rect width="40" height="20" fill="#ffd6e8"/><rect x="40" y="20" width="40" height="20" fill="#ffd6e8"/></pattern><radialGradient id="spot" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="600" fill="url(#kw)"/><g fill="#d9bdfc" opacity=".6">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${i*90} 0l20 30-20 30-20-30z" transform="translate(30 60)"/>`).join('')}</g>
+<rect y="470" width="800" height="130" fill="url(#kfl)"/><path d="M0 470H800" stroke="#3b1a2e" stroke-width="5"/>
+<g><rect x="250" y="10" width="300" height="60" rx="14" fill="#9b6ee8" stroke="#3b1a2e" stroke-width="5"/><text x="400" y="56" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="42" fill="#fff">服装店</text></g>
+<path d="M90 0L40 470H260Z" fill="url(#spot)"/><path d="M330 0L280 470H500Z" fill="url(#spot)"/>
+<path d="M110 92H520" stroke="#3b1a2e" stroke-width="8" stroke-linecap="round"/><path d="M110 92V300M520 92V300" stroke="#3b1a2e" stroke-width="6"/>
+<rect x="110" y="388" width="420" height="18" rx="4" fill="#c48fe8" stroke="#3b1a2e" stroke-width="4"/><path d="M122 406v60M518 406v60" stroke="#3b1a2e" stroke-width="6"/>
+<g transform="translate(14 120)"><rect width="74" height="200" rx="37" fill="#fff" stroke="#3b1a2e" stroke-width="5"/><rect x="10" y="10" width="54" height="180" rx="27" fill="#cfeaff"/><path d="M22 40l20-18M22 70l30-28" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+<rect x="636" y="96" width="156" height="380" rx="10" fill="#6a35b5" stroke="#3b1a2e" stroke-width="5"/><rect x="650" y="68" width="128" height="32" rx="8" fill="#ffd34d" stroke="#3b1a2e" stroke-width="3"/><text x="714" y="92" text-anchor="middle" font-family="Noto Sans SC" font-weight="700" font-size="20" fill="#3b1a2e">试衣间</text>
+</svg>`;
+function startClothes(){
+  const intro=$('#intro');
+  $('#introL').innerHTML=Object.entries(CLO).map(([id,c])=>`<button data-id="${id}">${cicon(id,pick(Object.values(COLORS)).c)}<span class="zh">${c.zh}</span><span class="py">一${c.mw} · ${c.py}</span><span class="ru">${c.ru}</span></button>`).join('')+Object.entries(COLORS).map(([cn,c])=>`<button data-c="${cn}"><span style="display:block;width:40px;height:40px;margin:6px auto;border-radius:50%;border:3px solid var(--ink);background:${c.c}"></span><span class="zh">${cn}</span><span class="py">${c.py}</span><span class="ru">${c.ru}</span></button>`).join('');
+  $('#introL').onclick=e=>{const b=e.target.closest('button');if(!b)return;ac();const t=b.dataset.id?CLO[b.dataset.id].zh:b.dataset.c;speak(t+'。',VO.seller)};
+  intro.classList.add('on');
+  $('#introGo').onclick=()=>{intro.classList.remove('on');ac();playClothes()};
+}
+function playClothes(){
+  const ids=shuffle(Object.keys(CLO)).slice(0,2),cols=Object.keys(COLORS);
+  const want=ids.map(id=>({id,cn:pick(cols)}));
+  const full=want.reduce((a,w)=>a+CLO[w.id].p,0),need=want.reduce((a,w)=>a+Math.round(CLO[w.id].p*.8/10)*10,0);
+  const bm={};Object.keys(CLO).forEach(id=>bm[id]=pick(['easy','second']));
+  K={want,bm,bag:{},price:{},col:{},disc:{},cur:null,wallet:need+pick([0,10,20]),full,mist:[],tries:0};beginStop(K.mist);
+  Object.keys(CLO).forEach(id=>{K.price[id]=CLO[id].p;K.col[id]=pick(cols.filter(c=>!want.some(w=>w.id===id&&w.cn===c)))});
+  setupPlay('服装店','Остановка 6 · Магазин одежды','',BG_CLO+'<div id="kItems"></div><div class="curtain" id="kCur" style="left:80%;top:16.5%;width:18%;height:62.5%"><i></i><span></span><i></i></div>'+chDiv('cSeller','left:64%;top:32%;height:58%',person(NPC.seller),9)+chDiv('cMe','left:1%;top:40%;height:58%',meSvg({bag:1}),10)+'<div class="cnt" id="kBag"></div>',
+    {seller:{el:'#cSeller',name:'小美 · продавщица',voice:'seller',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'8%'}}});
+  renderK();
+  say('seller',T.hello_s());
+  act(()=>{guide('#pGuide','love',`Купи вещи из задания <b>нужного цвета</b>. В кошельке ${K.wallet} 块 — без скидки не хватит! Нажми на вещь.`);kIdle()});
+}
+function renderK(){
+  const bsum=Object.values(K.bag).reduce((a,b)=>a+b.p,0);
+  $('#mbar').innerHTML=`<b class="lbl">任务</b><span>Купи:</span>${K.want.map(w=>`<span class="mi${K.bag[w.id]&&K.bag[w.id].cn===w.cn?' ok':''}">${cicon(w.id,COLORS[w.cn].c)}<span class="zh">${w.cn}的${CLO[w.id].zh}</span><span class="ru">&nbsp;${COLORS[w.cn].a[CLO[w.id].g]} ${CLO[w.id].ru}</span></span>`).join('')}<span class="wallet"><span class="coin">¥</span><b>${K.wallet}</b>块</span>`;
+  $('#kItems').innerHTML=RACK.map(r=>{const id=r.id,p=K.price[id],cut=p<CLO[id].p,got=!!K.bag[id];return `<button class="item${K.cur===id?' sel':''}${got?' got':''}" data-id="${id}" ${got?'disabled':''} style="left:${r.x}%;top:${r.y}%;width:11.5%;height:${r.y<30?'24%':'17%'}" aria-label="${CLO[id].ru}, ${p} юаней">${cicon(id,COLORS[K.col[id]].c)}<span class="tag${cut?' cut':''}">¥${p}${cut?`<s>${CLO[id].p}</s>`:''}</span></button>`}).join('');
+  $('#kBag').textContent=`Пакет: ${Object.keys(K.bag).length} · ${bsum}块`;
+}
+function kIdle(){
+  $('#pCtl').innerHTML='';const has=Object.keys(K.bag).length>0,done=K.want.every(w=>K.bag[w.id]);
+  if(has)options($('#pCtl'),[{...T.done(),ru:'Больше не надо (к оплате)',cls:done?'main':'alt',act:kFinish}]);
+  if(done)guide('#pGuide','dolly',`Всё ${G('купила','купил')}! Скажи «不要了，谢谢。» и заплати.`,'good');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#kItems .item');if(!b||b.disabled||SC.busy||K.cur)return;ac();
+  const id=b.dataset.id,c=CLO[id];K.cur=id;renderK();fx.pop();
+  const line=T.askC(id),target=line.zh.replace('？',''),others=['件','条','双'].filter(m=>m!==c.mw);
+  guide('#pGuide','love',(K.want.some(w=>w.id===id)?'':'Этой вещи нет в задании, но спросить можно. ')+`Спроси цену. Какое счётное слово у <b>${c.zh}</b>?`);
+  cubes($('#pCtl'),{task:`Спроси: «${line.ru}»`,target,accept:[target],tiles:['这',c.mw,c.zh,'多少','钱',...others,'吗'],why:(a,t)=>whyMw(a,c)||whyAsk(a,t),onWrong:cubeWrong(K.mist,line.zh,'#cSeller'),
+    onDone:()=>{sayShadow(line);say('seller',T.price(K.price[id]));act(kItem)}});
+});
+function kItem(){
+  const id=K.cur,c=CLO[id],w=K.want.find(x=>x.id===id);
+  guide('#pGuide','love',w?(K.col[id]!==w.cn?`Цвет не тот! Нужен <b>${w.cn} — ${COLORS[w.cn].ru}</b> — спроси «有没有…的？»`:'Цвет тот! Можно примерить, попросить скидку или купить.'):'Можно примерить или купить.');
+  const o=[];
+  o.push({zh:'有没有…的？',py:'Yǒu méiyǒu … de?',ru:'Спросить другой цвет',act:()=>{
+    if(w&&K.col[id]!==w.cn){const cn=w.cn,line=T.color(cn),target=line.zh.replace('？',''),oc=pick(Object.keys(COLORS).filter(x=>x!==cn));
+      guide('#pGuide','love',`Спроси, есть ли <b>${COLORS[cn].ru}</b> цвет (${cn}).`);
+      cubes($('#pCtl'),{task:`Спроси: «${line.ru}»`,target,accept:[target],tiles:['有没有',cn,'的','吗','是',oc],
+        why:a=>a.includes('吗')?{m:'有没有 — уже вопрос («есть или нет?»), 吗 не нужен.',tag:'ma'}:a.includes('是')?{m:'Здесь «есть, имеется» — <b>有</b>, а не 是.',tag:'order'}:a.includes(oc)?{m:`Нужен цвет <b>${cn}</b> — ${COLORS[cn].ru}.`,tag:'color'}:{m:'Порядок: <b>有没有 + цвет + 的?</b>',tag:'order'},
+        onWrong:cubeWrong(K.mist,line.zh,'#cSeller'),
+        onDone:()=>{sayShadow(line);say('seller',T.have());act(()=>{K.col[id]=cn;renderK();fx.sparkle();sparkle(RACK.find(r=>r.id===id).x+5,RACK.find(r=>r.id===id).y+8)});act(kItem)}});return}
+    guide('#pGuide','love','Какой цвет спросить?');options($('#pCtl'),Object.keys(COLORS).map(cn=>({...T.color(cn),sw:COLORS[cn].c,act:()=>{$('#pCtl').innerHTML='';say('me',T.color(cn));say('seller',T.have());act(()=>{K.col[id]=cn;renderK();fx.sparkle();sparkle(RACK.find(r=>r.id===id).x+5,RACK.find(r=>r.id===id).y+8)});act(kItem)}})))}});
+  o.push({...T.tryOn(),act:()=>{$('#pCtl').innerHTML='';say('me',T.tryOn());say('seller',T.tryOk());
+    const me=$('#cMe');
+    act(()=>{me.style.left='78%';fx.swish()},800);act(()=>{me.classList.add('gone');$('#kCur').classList.add('closed')},700);
+    act(()=>{const ov={};const col=COLORS[K.col[id]].c;if(c.slot==='top'){ov.top=id;ov.tc=col}else if(c.slot==='bot'){ov.bot=id;ov.bc=col}else if(c.slot==='acc'){ov.acc='weijin';ov.ac=col}else{ov.shoe='xie';ov.sh=col}me.innerHTML=meSvg({bag:1},ov);fx.sparkle()},900);
+    act(()=>{$('#kCur').classList.remove('closed');me.classList.remove('gone');sparkle(88,40)},600);
+    act(()=>{me.style.left='1%'},900);
+    say('seller',T.howLook());act(()=>emote($('#cSeller'),'heart'));act(kItem)}});
+  o.push({...T.disc(),act:()=>{$('#pCtl').innerHTML='';say('me',T.disc());
+    if(K.disc[id]==='done'){say('seller',T.noCheaper());act(()=>emote($('#cSeller'),'q'))}
+    else if(K.bm[id]==='second'&&!K.disc[id]){K.disc[id]='once';say('seller',T.notExp());act(()=>{emote($('#cSeller'),'note');guide('#pGuide','dolly','Продавщица упирается: «Это хорошее, недорого!» Попробуй попросить ещё раз.')})}
+    else{K.disc[id]='done';const n=Math.round(CLO[id].p*.8/10)*10;act(()=>{K.price[id]=n;renderK();fx.swish();emote($('#cSeller'),'sweat')});say('seller',T.discOk(n))}
+    act(kItem)}});
+  o.push({zh:`我要这…`,py:'Wǒ yào zhè…',ru:'Беру! (собери фразу)',cls:'main',act:()=>{
+    const line=T.takeC(id),target=line.zh.replace('。',''),others=['件','条','双'].filter(m=>m!==c.mw);
+    guide('#pGuide','love',`Скажи «Я беру это» — со счётным словом для ${c.zh}.`);
+    cubes($('#pCtl'),{task:'Скажи: «Я беру это»',target,accept:[target],tiles:['我','要','这',c.mw,...others,'不'],why:(a,t)=>whyMw(a,c)||explain(a,t),onWrong:cubeWrong(K.mist,line.zh,'#cSeller'),onDone:()=>kTake(line)});
+  }});
+  function kTake(line){
+    const bsum=Object.values(K.bag).reduce((a,b)=>a+b.p,0);
+    $('#pCtl').innerHTML='';sayShadow(line);
+    if(bsum+K.price[id]>K.wallet){act(()=>{fx.bad();emote($('#cMe'),'sweat');guide('#pGuide','dolly',`Денег не хватит: в кошельке ${K.wallet} 块, в пакете уже ${bsum}. Попроси скидку!`,'bad');kItem()});return}
+    if(w&&K.col[id]!==w.cn)K.mist.push({txt:`${c.zh}: ${G('купила','купил')} цвет ${K.col[id]}, а нужен ${w.cn} (${COLORS[w.cn].ru})`,tag:'color'});
+    act(()=>{K.bag[id]={p:K.price[id],cn:K.col[id]};fx.coin();emote($('#cSeller'),'heart');K.cur=null;$('#cMe').innerHTML=meSvg({bag:1});renderK()});
+    say('seller',T.elseS());act(()=>{kIdle();if(!K.want.every(x=>K.bag[x.id]))guide('#pGuide','love','Выбери следующую вещь из задания.','good')})}
+  o.push({...T.noThx(),cls:'alt',act:()=>{$('#pCtl').innerHTML='';say('me',T.noThx());say('seller',T.ok());act(()=>{K.cur=null;$('#cMe').innerHTML=meSvg({bag:1});renderK();kIdle();guide('#pGuide','love','Выбери другую вещь.')})}});
+  options($('#pCtl'),o);
+}
+function kFinish(){
+  const total=Object.values(K.bag).reduce((a,b)=>a+b.p,0);
+  K.want.forEach(w=>{if(!K.bag[w.id])K.mist.push({txt:`Не ${G('купила','купил')} ${CLO[w.id].zh} (${CLO[w.id].ru})`,tag:'list'})});
+  Object.keys(K.bag).forEach(id=>{if(!K.want.some(w=>w.id===id))K.mist.push({txt:`${G('Купила','Купил')} лишнее: ${CLO[id].zh}`,tag:'list'})});
+  $('#pCtl').innerHTML='';say('me',T.done());say('seller',T.total(total));
+  act(()=>{guide('#pGuide','love',P.hint?`«一共${zhNum(total)}块» — всего ${total} 块. Заплати!`:'Сколько сказала продавщица? Заплати.');
+    payFlow('seller',total,K.wallet,K.mist,()=>{say('seller',T.byeS());say('me',T.byeMe());act(()=>{
+      Object.entries(K.bag).forEach(([id,b])=>{P.ward[id]=COLORS[b.cn].c});save();
+      const wh=Object.keys(K.bag).length?`<div style="font-weight:900">В гардероб добавлено:</div><div class="ward">${Object.entries(K.bag).map(([id,b])=>`<div>${cicon(id,COLORS[b.cn].c)}${CLO[id].zh}</div>`).join('')}</div><div style="font-size:13px;font-weight:700;color:var(--soft)">Надень в «Герой» на карте!</div>`:'';
+      results('clothes',K.mist,`Покупки за ${total} 块 вместо ${K.want.reduce((a,w)=>a+CLO[w.id].p,0)}.`,wh)},300)})});
+}
+
+/* ================= enumerate all spoken lines (for audio build & tests) ================= */
+function enumerate(){
+  const out=new Set(),add=(v,l)=>out.add(v+'|'+(typeof l==='string'?l:l.zh));
+  const nums=(v,arr)=>arr.forEach(n=>add(v,kuai(n).zh+'。'));
+  const r=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+  [VO.me_f,VO.me_m].forEach(v=>{
+    WORDS.forEach(id=>{add(v,T.ask(id));add(v,T.buy(id))});
+    [T.tooExp,T.noThx,T.done,T.byeMe,T.byeMe2,T.two,T.yummy,T.bill,T.tryOn,T.disc].forEach(f=>add(v,f()));
+    FOODS.forEach(a=>{add(v,T.also('吃',a));FOODS.forEach(b=>{if(a!==b)add(v,T.notBut('吃',a,b))})});
+    FOODS.forEach(a=>add(v,T.dou('吃',a)));DRINKS.forEach(a=>{add(v,T.also('喝',a));add(v,T.cup(a));add(v,T.cup2(a));add(v,T.dou('喝',a));DRINKS.forEach(b=>{if(a!==b)add(v,T.notBut('喝',a,b))})});
+    Object.keys(CLO).forEach(id=>{add(v,T.askC(id));add(v,T.takeC(id))});Object.keys(COLORS).forEach(cn=>add(v,T.color(cn)));
+  });
+  const A=VO.aunt;[T.notExp,T.hello_m,T.noCheaper,T.whatElse,T.ok,T.notEnough,T.tooMuch,T.byeN].forEach(f=>add(A,f()));WORDS.forEach(id=>add(A,T.ask(id)));
+  ['好吧，','一共','找你'].forEach(x=>add(A,x));nums(A,[...new Set([...r(1,200),...LNUM])]);
+  const Wt=VO.waiter;[T.hello_c,T.sitEat,T.drink,T.wait,T.served,T.notEnough,T.tooMuch,T.byeN].forEach(f=>add(Wt,f()));['好的。一共','找你'].forEach(x=>add(Wt,x));nums(Wt,r(1,200));
+  const F=VO.friend;[T.hao,T.yummy2].forEach(f=>add(F,f()));FOODS.forEach(id=>add(F,T.fr('吃',id)));DRINKS.forEach(id=>add(F,T.fr('喝',id)));
+  const S=VO.seller;[T.notExp,T.hello_s,T.have,T.tryOk,T.howLook,T.noCheaper,T.elseS,T.ok,T.notEnough,T.tooMuch,T.byeS].forEach(f=>add(S,f()));['好吧，打八折，','一共','找你'].forEach(x=>add(S,x));
+  const cp=new Set(r(1,200));Object.values(CLO).forEach(c=>{cp.add(c.p);cp.add(Math.round(c.p*.8/10)*10)});const pr=[...cp].filter(x=>x>=50&&x%10===0);
+  Object.keys(CLO).forEach(a=>Object.keys(CLO).forEach(b=>{if(a<b)[[CLO[a].p,Math.round(CLO[a].p*.8/10)*10]].flat().forEach(x=>[CLO[b].p,Math.round(CLO[b].p*.8/10)*10].forEach(y=>cp.add(x+y)))}));
+  Object.values(CLO).forEach(c=>{cp.add(c.p);});for(let x=10;x<=990;x+=10)cp.add(x);nums(S,[...cp]);Object.values(CLO).forEach(c=>add(S,c.zh+'。'));Object.keys(COLORS).forEach(cn=>add(S,cn+'。'));
+  const Te=VO.teacher;WORDS.forEach(id=>{add(Te,VOC[id].zh+'。');add(Te,VOC[id].v+VOC[id].zh+'。')});
+  NLV.flat().forEach(n=>add(Te,zhBig(n)+'。'));
+  return [...out];
+}
+
+/* ================= boot ================= */
+applyHint();updHud();
+if(P.name){go('map')}else{renderBuilder();go('start')}
+window.NM={P,go,openStop,enumerate,zhBig,resolve:(t,v)=>resolve(t,v)};
+}
+</script>
+</body>
+</html>
