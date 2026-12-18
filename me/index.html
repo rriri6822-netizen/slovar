@@ -698,8 +698,8 @@ function home(){
     ${nextHw?`<div class="hcard"><div class="row2"><span class="lab">Домашка</span>${nextHw.due?`<span class="badge due">${esc(nextHw.due)}</span>`:`<span class="badge ${badgeCls(nextHw.status)}">${esc(nextHw.status||"Задано")}</span>`}</div>
       <div class="hwrow"><div class="ic48 zh">课</div><div><b>${esc(nextHw.lesson)}</b><div class="hint" style="font-size:14px">${esc(nextHw.task)}</div></div></div>
       ${hwButtons(nextHw)}<button class="btn alt" data-go="les" style="justify-self:start">Все задания →</button></div>`:""}
-    ${(n>0||ST.games.street)?`<button class="hcard" data-go="games" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="row2"><span class="lab">Игры</span><span aria-hidden="true" style="color:var(--mute)">→</span></div>
-      <div class="hgames"><div class="gi">${ST.games.street?'<span class="zh" style="background:#ff5fa2">街</span>':''}</div><div style="margin-left:8px"><b>${(n>0)+(!!ST.games.street)} ${(n>0)+(!!ST.games.street)===1?'игра доступна':'игры доступны'}</b><div class="hint" style="font-size:14px">${ST.games.street&&!(ST.gres.street||{}).best?'Новая: «Улица» — рынок и кафе':'Продолжай собирать звёзды'}</div></div></div></button>`:""}
+    ${(ST.games.trip1||ST.games.street)?`<button class="hcard" data-go="games" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="row2"><span class="lab">Игры</span><span aria-hidden="true" style="color:var(--mute)">→</span></div>
+      <div class="hgames"><div class="gi">${ST.games.trip1?'<span class="zh" style="background:#19b9cc">沪</span>':''}${ST.games.street?'<span class="zh" style="background:#ff5fa2">街</span>':''}</div><div style="margin-left:8px"><b>${(!!ST.games.trip1)+(!!ST.games.street)} ${(!!ST.games.trip1)+(!!ST.games.street)===1?'игра доступна':'игры доступны'}</b><div class="hint" style="font-size:14px">${ST.games.street&&!(ST.gres.street||{}).best?'Новая: «Улица» — рынок и кафе':'Продолжай собирать звёзды'}</div></div></div></button>`:""}
     ${W.length?`<button class="hcard" data-go="list" style="text-align:left;font:inherit;color:inherit;cursor:pointer">
       <div class="row2"><span class="lab">Мой словарь</span><span aria-hidden="true" style="color:var(--mute)">→</span></div>
       <div style="display:flex;align-items:baseline;gap:8px"><span class="big2">${k}</span><span style="color:var(--mute)">выучено из ${W.length} ${wordsWord(W.length)}</span></div>
@@ -771,7 +771,12 @@ function gamesList(){
     <div class="gbody"><div class="gtl"><div><div class="zh">街道</div><small>Улица: рынок, кафе и цены</small></div><span class="gtag">Уроки 8–9</span></div>
     ${st?`<div class="gst">${STOPS_ST.map(([id,ru])=>`<span>${ru} ${starStr(best[id]||0)}</span>`).join("")}</div>
     <a class="gplay2" href="/street/">${tot?`Играть дальше · ${tot} из 18 ★`:"Играть →"}</a>`:`<div class="glk">🔒 Откроется после уроков 8–9 — учитель откроет игру</div>`}</div></div>`;
-  $("gamesList").innerHTML=street;
+  const t1=!!ST.games.trip1,b1=(ST.gres.trip1||{}).best||{},T1=[["airport","Аэропорт"],["taxi","Такси"],["gate","Школа"],["class","Класс"],["evening","Вечер"]],tot1=T1.reduce((a,[id])=>a+(b1[id]||0),0);
+  const trip=`<div class="gc${t1?"":" lock"}"><a class="gart" ${t1?'href="/trip1/"':''} aria-label="Путь в Китай: Прилёт"><svg viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#79d0ff"/><g fill="#fff"><ellipse cx="70" cy="30" rx="34" ry="10"/><ellipse cx="320" cy="22" rx="40" ry="11"/></g><g stroke="#3a1f2b" stroke-width="3"><path d="M40 132V80h30v52M90 132V60l14-14 14 14v72M240 132V50q14-40 28 0v82M290 132V36l20-20 20 20v96" fill="#b6c8f0"/><path d="M180 132L188 60M196 132L188 60" fill="none"/><circle cx="188" cy="100" r="16" fill="#ff5fa2"/><circle cx="188" cy="66" r="10" fill="#ff5fa2"/></g><g transform="translate(120 34) rotate(-10)" stroke="#3a1f2b" stroke-width="3"><path d="M0 14Q6 4 26 5H90Q104 6 106 14Q104 22 90 23H26Q6 24 0 14Z" fill="#fff"/><path d="M40 14L60 -8H70L62 14Z" fill="#ff5fa2"/></g><rect y="118" width="400" height="14" fill="#6f6c80"/></svg></a>
+    <div class="gbody"><div class="gtl"><div><div class="zh">上海</div><small>Путь в Китай · глава 1 «Прилёт»</small></div><span class="gtag">Уроки 1–3</span></div>
+    ${t1?`<div class="gst">${T1.map(([id,ru])=>`<span>${ru} ${starStr(b1[id]||0)}</span>`).join("")}</div>
+    <a class="gplay2" href="/trip1/">${tot1?`Играть дальше · ${tot1} из 15 ★`:"Играть →"}</a>`:`<div class="glk">🔒 Откроется после уроков 1–3 — учитель откроет игру</div>`}</div></div>`;
+  $("gamesList").innerHTML=(t1&&!st?trip+street:st&&!t1?street+trip:trip+street);
 }
 function list(){
   const q=plain($("q").value);

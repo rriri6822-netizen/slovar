@@ -346,22 +346,25 @@ function card(s){
     ${gm(s)}${acc(s)}</article>`;
 }
 /* ===== игры ===== */
-const GSTOPS=[["words","Слова"],["nums","Числа"],["listen","На слух"],["market","Рынок"],["cafe","Кафе"],["clothes","Одежда"]];
+const GAMES=[
+ {id:"trip1",zh:"上海",ru:"«Прилёт» · уроки 1–3",max:15,stops:[["airport","Аэропорт"],["taxi","Такси"],["gate","Ворота школы"],["class","Класс"],["evening","Вечер"]]},
+ {id:"street",zh:"街道",ru:"«Улица» · уроки 8–9",max:18,stops:[["words","Слова"],["nums","Числа"],["listen","На слух"],["market","Рынок"],["cafe","Кафе"],["clothes","Одежда"]]}];
 const gstar=k=>`<b>${"★".repeat(k)}</b><i>${"★".repeat(3-k)}</i>`;
 const GDISM="nm-gdism";
 function gDism(){try{return JSON.parse(localStorage.getItem(GDISM)||"{}")}catch(e){return {}}}
-function gm(s){
-  const open=!!(s.games||{}).street,best=((s.gbest||{}).street||{}).best||{},hist=(s.ghist||{}).street||{};
-  const nm=esc(String(s.name||"").split(" ")[0]);
+function gm(s){return GAMES.map(g=>gm1(s,g)).join("")}
+function gm1(s,g){
+  const open=!!(s.games||{})[g.id],best=((s.gbest||{})[g.id]||{}).best||{},hist=(s.ghist||{})[g.id]||{};
+  const nm=esc(String(s.name||"").split(" ")[0]),K=esc(s.key);
   if(!open){
-    if(s.l8&&!gDism()[s.key])return `<div class="gm"><div class="ghint">🎮 ${nm}: урок 8 пройден — открыть игру «Улица»?<div class="bt"><button class="btn sm" data-gopen="${esc(s.key)}">Открыть</button><button class="btn sm ghostg" data-gdism="${esc(s.key)}">Пока нет</button></div></div></div>`;
-    return `<div class="gm"><div class="gh"><span class="gn"><span class="zh">街道</span>«Улица» · закрыта</span><button class="btn sm alt" data-gopen="${esc(s.key)}">Открыть</button></div></div>`;
+    if(g.id==="street"&&s.l8&&!gDism()[s.key])return `<div class="gm"><div class="ghint">🎮 ${nm}: урок 8 пройден — открыть игру «Улица»?<div class="bt"><button class="btn sm" data-gopen="${K}" data-game="street">Открыть</button><button class="btn sm ghostg" data-gdism="${K}">Пока нет</button></div></div></div>`;
+    return `<div class="gm"><div class="gh"><span class="gn"><span class="zh">${g.zh}</span>${g.ru} · закрыта</span><button class="btn sm alt" data-gopen="${K}" data-game="${g.id}">Открыть</button></div></div>`;
   }
-  const tot=GSTOPS.reduce((a,[id])=>a+(best[id]||0),0);
-  const tries=[];GSTOPS.forEach(([id,ru])=>(hist[id]||[]).forEach(h=>tries.push({...h,ru})));tries.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+  const tot=g.stops.reduce((a,[id])=>a+(best[id]||0),0);
+  const tries=[];g.stops.forEach(([id,ru])=>(hist[id]||[]).forEach(h=>tries.push({...h,ru})));tries.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
   const fd=d=>{try{return new Date(d).toLocaleDateString("ru-RU",{day:"numeric",month:"short"})}catch(e){return ""}};
-  return `<div class="gm"><div class="gh"><span class="gn"><span class="zh">街道</span>«Улица» · ${tot?`${tot} из 18 ★`:"пока без результатов"}</span><button class="btn sm ghostg" data-gclose="${esc(s.key)}">Закрыть</button></div>
-    ${tot?`<div class="gs">${GSTOPS.map(([id,ru])=>`<span>${ru} ${gstar(best[id]||0)}</span>`).join("")}</div>`:""}
+  return `<div class="gm"><div class="gh"><span class="gn"><span class="zh">${g.zh}</span>${g.ru} · ${tot?`${tot} из ${g.max} ★`:"пока без результатов"}</span><button class="btn sm ghostg" data-gclose="${K}" data-game="${g.id}">Закрыть</button></div>
+    ${tot?`<div class="gs">${g.stops.map(([id,ru])=>`<span>${ru} ${gstar(best[id]||0)}</span>`).join("")}</div>`:""}
     ${tries.length?`<details><summary>Попытки и ошибки (${tries.length})</summary><div class="gtry">${tries.slice(0,12).map(t=>`<div><b>${esc(t.ru)}</b> ${gstar(t.s||0)} <small>${esc(fd(t.d))} · ${t.m==="master"?"Мастер":"Новичок"}</small>${(t.e||[]).length?`<ul>${t.e.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`).join("")}</div></details>`:""}</div>`;
 }
 function acc(s){
@@ -421,9 +424,9 @@ $("stats").onclick=e=>{const b=e.target.closest("[data-f]");if(b)setFilter(b.dat
 $("flabel").onclick=e=>{const b=e.target.closest("[data-f]");if(b)setFilter(b.dataset.f)};
 $("grid").onsubmit=e=>{const f=e.target.closest("[data-create]");if(!f)return;e.preventDefault();setLogin(f.dataset.create,f.login.value.trim().toLowerCase(),f.querySelector("button"))};
 $("grid").onclick=async e=>{
-  const go=e.target.closest("[data-gopen],[data-gclose]");if(go){const k=go.dataset.gopen||go.dataset.gclose,on=!!go.dataset.gopen,s=LIST.find(x=>x.key===k);if(!s)return;
-    if(!on&&!await ask(`Закрыть «Улицу» для «${s.name}»?`,"Результаты сохранятся. Игра пропадёт из кабинета ученика, пока вы не откроете её снова.","Закрыть",true))return;
-    go.disabled=true;api("admin.setGame",{key:k,game:"street",open:on}).then(r=>{if(r.error==="auth"){needLogin("Войдите заново.");return}if(!r.ok)throw 0;s.games=Object.assign({},s.games,{street:on});render()}).catch(()=>{go.disabled=false;alert("Не получилось. Проверьте интернет.")});return}
+  const go=e.target.closest("[data-gopen],[data-gclose]");if(go){const k=go.dataset.gopen||go.dataset.gclose,on=!!go.dataset.gopen,s=LIST.find(x=>x.key===k),gid=go.dataset.game||"street",gname=gid==="trip1"?"«Прилёт»":"«Улицу»";if(!s)return;
+    if(!on&&!await ask(`Закрыть ${gname} для «${s.name}»?`,"Результаты сохранятся. Игра пропадёт из кабинета ученика, пока вы не откроете её снова.","Закрыть",true))return;
+    go.disabled=true;api("admin.setGame",{key:k,game:gid,open:on}).then(r=>{if(r.error==="auth"){needLogin("Войдите заново.");return}if(!r.ok)throw 0;s.games=Object.assign({},s.games,{[gid]:on});render()}).catch(()=>{go.disabled=false;alert("Не получилось. Проверьте интернет.")});return}
   const gd=e.target.closest("[data-gdism]");if(gd){const d=gDism();d[gd.dataset.gdism]=1;try{localStorage.setItem(GDISM,JSON.stringify(d))}catch(e){}render();return}
   const c=e.target.closest("[data-copy]");if(c){copy(credText(CRED[c.dataset.copy]),"Скопировано");return}
   const h=e.target.closest("[data-hide]");if(h){delete CRED[h.dataset.hide];render();return}
