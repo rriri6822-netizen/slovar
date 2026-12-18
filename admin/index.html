@@ -348,7 +348,7 @@ function card(s){
 /* ===== игры ===== */
 const GAMES=[
  {id:"trip1",zh:"上海",ru:"«Прилёт» · уроки 1–3",max:15,stops:[["airport","Аэропорт"],["taxi","Такси"],["gate","Ворота школы"],["class","Класс"],["evening","Вечер"]]},
- {id:"street",zh:"街道",ru:"«Улица» · уроки 8–9",max:18,stops:[["words","Слова"],["nums","Числа"],["listen","На слух"],["market","Рынок"],["cafe","Кафе"],["clothes","Одежда"]]}];
+ {id:"street",zh:"南京路",ru:"«Улица» (глава 5) · уроки 8–9",max:18,stops:[["words","Слова"],["nums","Числа"],["listen","На слух"],["market","Рынок"],["cafe","Кафе"],["clothes","Одежда"]]}];
 const gstar=k=>`<b>${"★".repeat(k)}</b><i>${"★".repeat(3-k)}</i>`;
 const GDISM="nm-gdism";
 function gDism(){try{return JSON.parse(localStorage.getItem(GDISM)||"{}")}catch(e){return {}}}
