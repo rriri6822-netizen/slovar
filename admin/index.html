@@ -232,7 +232,7 @@ html.ny .trow .btn,html.ny .btn.pink{background:#e63946;color:#fff}
     <div class="tools"><input type="search" id="q" placeholder="Найти ученика" aria-label="Найти ученика"></div>
     <div class="flabel" id="flabel" hidden></div>
     <div class="grid" id="grid"></div>
-    <p class="hint">Ученики входят на <b>nihaomickey.com/me</b>. Учеников, домашку, острова и «Осталось уроков» меняйте в таблице «Кабинеты учеников», историю — на листе «Уроки», слова — в словаре ученика.</p>
+    <p class="hint">Ученики входят на <b>nihaomickey.com/me</b>. Учеников, домашку и «Осталось уроков» меняйте в таблице «Кабинеты учеников», историю — на листе «Уроки», слова — в словаре ученика.</p>
   </section>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -342,7 +342,7 @@ function card(s){
       <a class="btn sm alt" href="/me/?as=${encodeURIComponent(s.key)}" target="_blank" rel="noopener" aria-label="Кабинет: ${esc(s.name)}">Кабинет ↗</a>${menu}</div>
     <div class="pills">${pills}</div>
     <div class="prog"><div class="row2"><span class="lab">Слова</span><span>${s.words==null?"таблица недоступна":`${s.known||0} из ${s.words} · ${pct}%`}</span></div><div class="meter"><i style="width:${pct}%"></i></div></div>
-    <dl class="mini"><div><dt>Домашка</dt><dd>${s.hwAll?`${s.hwOpen} / ${s.hwAll}`:"—"}</dd></div><div><dt>Уроков</dt><dd>${s.lessons||0}</dd></div><div><dt>Острова</dt><dd>${s.islands>0?`${Math.min(5,s.islands)} / 5`:"—"}</dd></div></dl>
+    <dl class="mini"><div><dt>Домашка</dt><dd>${s.hwAll?`${s.hwOpen} / ${s.hwAll}`:"—"}</dd></div><div><dt>Уроков</dt><dd>${s.lessons||0}</dd></div></dl>
     ${gm(s)}${acc(s)}</article>`;
 }
 /* ===== игры ===== */

@@ -894,7 +894,7 @@ function results(stopId,mist,extra,wardHtml){
   const tags=[...new Set(mist.map(m=>m.tag).filter(Boolean))];
   $('#rList').innerHTML=n?`<h4>Ошибки (${n}):</h4><ul>${mist.map(m=>`<li>${m.txt}</li>`).join('')}</ul>${tags.length?`<h4 style="margin-top:6px">Повторить:</h4><ul>${tags.map(t=>`<li>${TIPS[t]}</li>`).join('')}</ul>`:''}`:'<h4>Ни одной ошибки!</h4>Лав и Долли тобой гордятся.';
   const stop=STOPS.find(s=>s.id===stopId),d=new Date();
-  $('#rTa').value=`Nihao Mickey · Улица (Урок 8)\nУченик: ${P.name||'—'}\nОстановка: ${stop.ru} ${stop.zh}\nЗвёзды: ${st}/3 (режим: ${CUR.capped?'Новичок':'Мастер'})\nОшибок: ${n}${n?'\n'+mist.map(m=>'• '+m.txt.replace(/<[^>]+>/g,'')).join('\n'):''}${tags.length?'\nПовторить: '+tags.map(t=>TIPS[t]).join('; '):''}\nДата: ${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}`;
+  $('#rTa').value=`Nihao Mickey · Улица (Уроки 8–9)\nУченик: ${P.name||'—'}\nОстановка: ${stop.ru} ${stop.zh}\nЗвёзды: ${st}/3 (режим: ${CUR.capped?'Новичок':'Мастер'})\nОшибок: ${n}${n?'\n'+mist.map(m=>'• '+m.txt.replace(/<[^>]+>/g,'')).join('\n'):''}${tags.length?'\nПовторить: '+tags.map(t=>TIPS[t]).join('; '):''}\nДата: ${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}`;
   $('#rTa').hidden=true;$('#rCopy').textContent='Итоги учителю';
   const idx=STOPS.findIndex(s=>s.id===stopId);
   $('#rNext').textContent=idx<STOPS.length-1?`Дальше: ${STOPS[idx+1].ru} →`:'На карту';
