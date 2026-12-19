@@ -260,6 +260,27 @@ body.nohint .py,body.nohint .ru{display:none!important}
 .tlab small{display:block;font-weight:700;font-size:11px;color:var(--soft)}
 .stop[data-stop=airport] .ill{background:#bfe6ff}.stop[data-stop=taxi] .ill{background:#9fdcf5}.stop[data-stop=gate] .ill{background:#a9e9ff}.stop[data-stop=class] .ill{background:#fff3dc}.stop[data-stop=evening] .ill{background:#151a4a}
 @media (prefers-reduced-motion:reduce){.trip{display:none!important}}
+/* ---- «Прилёт» v2 ---- */
+#bub.ear .zh{filter:blur(8px);cursor:pointer}
+#bub.ear::before{content:"👂 слушай · нажми, чтобы увидеть";position:absolute;left:50%;bottom:-1.6em;transform:translateX(-50%);font:800 11px Nunito;color:var(--soft);white-space:nowrap}
+.pass{position:absolute;z-index:12;left:24%;top:5%;width:30%;min-width:150px;background:#7a1f3d;color:#ffd34d;border:4px solid var(--ink);border-radius:12px;padding:.6cqh 1cqw;box-shadow:0 5px 0 var(--ink);display:grid;grid-template-columns:34% 1fr;gap:0 6px;align-items:center;transform:rotate(-3deg)}
+.pass small{grid-column:1/-1;font-weight:900;font-size:max(10px,1.8cqw)}
+.pass .pph{background:#ffe9f2;border:2px solid var(--ink);border-radius:6px;aspect-ratio:1;overflow:hidden}.pass .pph svg{width:100%;height:100%;display:block}
+.pass dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 6px;font-weight:900;font-size:max(11px,2.2cqw)}.pass dt{color:#ffb8d6}.pass dd{margin:0;color:#fff}.pass dd.sm{font-size:.85em;color:#ffd34d}
+.pass .stamp{position:absolute;right:6%;bottom:6%;border:3px solid #ec3b46;color:#ec3b46;background:rgba(255,255,255,.85);border-radius:50%;width:32%;aspect-ratio:1;display:grid;place-items:center;text-align:center;font:900 max(11px,2cqw)/1.1 "Noto Sans SC";transform:rotate(-14deg);animation:popin .35s cubic-bezier(.3,1.8,.5,1)}
+.sms{position:absolute;z-index:12;left:3%;top:4%;width:44%;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:.6cqh 1.4cqw;box-shadow:0 5px 0 var(--ink)}
+.sms small{display:block;color:var(--soft);font-weight:800;font-size:max(10px,1.8cqw)}
+.sms b{display:block;font-size:max(12px,2.4cqw)}.sms b .zh{color:var(--pink-d);font-size:1.25em;letter-spacing:.04em}
+.car .plate{position:absolute;left:50%;bottom:30%;transform:translateX(-50%);background:#1f4fbf;color:#fff;border:3px solid var(--ink);border-radius:6px;padding:0 8px;font:900 max(13px,2.6cqw) Nunito;white-space:nowrap}
+.car .plate i{font-style:normal;letter-spacing:.06em}
+.kpad .kdisp{display:flex;justify-content:center;gap:4px;margin-bottom:8px;font:900 24px Nunito}
+.kpad .kdisp span{min-width:22px;text-align:center;border-bottom:3px solid #ccc;color:#bbb}.kpad .kdisp span.on{color:var(--ink);border-color:var(--pink)}
+.kpad .kkeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.kpad .kkeys .btn{min-height:48px;font-size:22px;padding:4px}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.kboard{position:absolute;z-index:8;left:9%;top:9%;width:47%;color:#fff;font-family:"Noto Sans SC"}
+.kboard small{display:block;color:#ffd34d;font-weight:700;font-size:max(11px,2.2cqw);margin-bottom:.4cqh}
+.kboard .kr{display:flex;justify-content:space-between;gap:8px;border-bottom:2px dashed rgba(255,255,255,.4);padding:.3cqh 0;font-size:max(12px,2.6cqw)}
+.kboard .kr b{font-size:1.3em;color:#fff}.kboard .kr.pop b{animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
 /* ---- глава 2 ---- */
 .flag{width:100%;height:auto;display:block;border-radius:3px}
 .board.fb{left:30%;width:40%}
@@ -275,6 +296,19 @@ body.nohint .py,body.nohint .ru{display:none!important}
 .pin.pop{animation:popin .5s cubic-bezier(.3,1.6,.5,1) both}
 .pin.hot i{background:#ffd34d;animation:nudge .8s ease-in-out infinite}
 .stop[data-stop=dorm] .ill{background:#dff5ea}.stop[data-stop=hall] .ill{background:#fff3dc}.stop[data-stop=party] .ill{background:#7c5cc9}.stop[data-stop=map] .ill{background:#8fd6f5}.stop[data-stop=friend] .ill{background:#3d2a6b}
+.form2{position:absolute;z-index:12;left:26%;top:22%;width:30%;min-width:150px;background:#fffdf5;border:4px solid var(--ink);border-radius:12px;padding:.6cqh 1.2cqw;box-shadow:0 5px 0 var(--ink);transform:rotate(-2deg)}
+.form2 small{display:block;font-weight:900;color:var(--pink-d);font-size:max(10px,1.9cqw)}
+.form2 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:max(12px,2.4cqw);font-family:"Noto Sans SC"}.form2 dt{color:var(--soft)}.form2 dd{margin:0;font-weight:700;border-bottom:2px dotted #ccc}
+.env{position:absolute;z-index:12;left:36%;top:56%;width:22%;background:#fff;border:3px solid var(--ink);border-radius:8px;padding:6px;box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;justify-content:space-between;gap:6px;animation:popin .4s cubic-bezier(.3,1.6,.5,1);font:700 max(12px,2.2cqw) "Noto Sans SC"}
+.env .flag{width:34%}
+.cupf{position:absolute;right:-4%;top:30%;width:26%;transform:rotate(8deg);filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}
+body.nohint .cupf{display:none}
+.rlist{position:absolute;z-index:9;left:25%;top:30%;width:47%;background:#fff;border:4px solid var(--ink);border-radius:14px;padding:.6cqh 1.2cqw;box-shadow:0 5px 0 var(--ink)}
+.rlist small{display:block;font-weight:900;color:var(--pink-d);font-size:max(10px,1.9cqw)}
+.rlist>div{display:grid;grid-template-columns:1.2fr .5fr 1.3fr .7fr;align-items:center;gap:6px;border-bottom:2px dashed #eee;padding:.2cqh 0;font-size:max(12px,2.3cqw)}
+.rlist>div.me{background:#ffe9f2;border-radius:6px}
+.rlist .flag{width:100%;max-width:32px}.rlist i{font:900 1.05em Nunito;font-style:normal;text-align:right}
+.stop[data-stop=rooms] .ill{background:#fff3dc}
 </style>
 
 <!-- side / guide / controls -->
@@ -357,7 +391,7 @@ body.nohint .keep .py,body.nohint .keep .ru{display:block!important}
   .bigtag{font-size:22px;padding:6px 4px 5px 18px}
   .steps span{font-size:11px;padding:1px}
 }
-@media (max-height:520px) and (min-aspect-ratio:1/1){#scr-start .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)!important;grid-template-rows:minmax(0,1fr)!important}.bld h1,.bld>.guide{display:none}.optgrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.oc svg{height:44px}#scr-map .wrap{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:auto minmax(0,1fr)!important}.play{grid-template-columns:minmax(0,1fr) clamp(250px,42vw,360px)!important;grid-template-rows:minmax(0,1fr)!important}.side{max-height:none!important}.hud .ttl{display:none}.cnote{display:none}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){#scr-start .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)!important;grid-template-rows:minmax(0,1fr)!important}.bld h1,.bld>.guide{display:none}.optgrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.oc svg{height:44px}#scr-map .wrap{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:auto minmax(0,1fr)!important}.play{grid-template-columns:minmax(0,1fr) clamp(250px,42vw,360px)!important;grid-template-rows:minmax(0,1fr)!important}.side{max-height:none!important}.hud .ttl{display:none}.cnote{display:none}}
 @media (max-width:820px),(max-aspect-ratio:1/1){.guide img{width:46px;height:38px}.guide p{font-size:14px}.opt{min-height:44px;padding:3px 10px}.opt .zh{font-size:16px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:46px;min-width:42px}.tile .zh{font-size:19px}.cnote{display:none}}
 </style>
 
@@ -403,7 +437,7 @@ body.nohint .keep .py,body.nohint .keep .ru{display:block!important}
 
 <!-- ================= MAP ================= -->
 <style>
-#scr-map .wrap{height:100%;width:100%;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
+#scr-map .wrap{height:100%;width:100%;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
 .mhead{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px 12px;box-shadow:0 3px 0 var(--ink)}
 .mhead .av{width:52px;height:52px}
 .mhead h2{margin:0;font-family:"ZCOOL KuaiLe";font-weight:400;font-size:clamp(20px,3vw,30px);line-height:1.05}
@@ -587,6 +621,8 @@ const T={
  bye:L('再见！','Zàijiàn!','До свидания!'),
  thx:L('谢谢！','Xièxie!','Спасибо!'),
  bkq:L('不客气。','Bú kèqi.','Не за что.'),
+ sorry:L('对不起。','Duìbuqǐ.','Извините.'),
+ mgx:L('没关系！','Méi guānxi!','Ничего страшного!'),
  nameQ:L('你叫什么名字？','Nǐ jiào shénme míngzi?','Как тебя зовут?'),
  myName:()=>L('我叫'+P.name+'。','Wǒ jiào '+P.name+'.','Меня зовут '+P.name+'.'),
  hen:L('我很好。','Wǒ hěn hǎo.','У меня всё хорошо.'),
@@ -774,7 +810,7 @@ function scRun(){const f=SC.q.shift();if(!f){SC.busy=false;$('#pCtl').classList.
 function push(f){SC.q.push(f);if(!SC.busy)scRun()}
 function say(who,l){push(done=>{
   const s=SC.sp[who],bub=$('#bub');if(!bub)return done();
-  bub.className='bubble '+s.tail;bub.removeAttribute('style');Object.assign(bub.style,s.pos);
+  bub.className='bubble '+s.tail+(who!=='me'&&P.mode==='master'?' ear':'');bub.removeAttribute('style');Object.assign(bub.style,s.pos);
   bub.innerHTML='';const w=mk('div','who');w.innerHTML=SPK;w.append(s.name);bub.append(w,mk('div','zh',l.zh),mk('div','py',l.py),mk('div','ru',l.ru||''));
   void bub.offsetWidth;bub.classList.add('show');
   const v=who==='me'?meV():VO[s.voice];SC.last={t:l.say||l.zh,v};
@@ -898,8 +934,8 @@ function payFlow(who,total,wallet,mist,after){
 }
 
 /* ================= results ================= */
-const TIPS={time:'Скорость: в «Мастере» отвечай, пока идёт таймер',greet:'Приветствия: 你好！ 再见！ 认识你很高兴！',name:'Знакомство: 你叫什么名字？ — 我叫…',ren:'Национальность = страна + 人: 俄罗斯人, 中国人, 日本人',flag:'Страны: 中国 俄罗斯 美国 英国 法国 德国 日本 韩国 加拿大 澳大利亚',guo:'Вопрос о стране: 你是哪国人？',nali:'哪里 — «где»: 你住在哪里？; 哪国人 — из какой страны; 哪里人 — из какого места',ye:'也 «тоже» — перед глаголом: 我也是…, 我也住在…',bu:'不 — перед глаголом: 不是, 不住在',ma:'吗 — только в вопросе «да/нет»; с 哪 / 哪里 吗 не нужен',zhu:'Жить в — 住在: 我住在上海 (не 是)',zai:'在 — находиться: 伦敦在英国',bzd:'Не знаю — 我不知道 (без 是)',de:'的 — «чей»: 我的朋友 = мой друг',ta:'他 — он, 她 — она',shi:'是 / 不是: 我是学生'};
-const STOPS=[{id:'dorm',zh:'宿舍',ru:'Вахта'},{id:'hall',zh:'国旗',ru:'Флаги'},{id:'party',zh:'派对',ru:'Вечеринка'},{id:'map',zh:'住在哪里',ru:'Карта мира'},{id:'friend',zh:'朋友',ru:'Новый друг',bonus:1}];
+const TIPS={time:'Скорость: в «Мастере» отвечай, пока идёт таймер',greet:'你好 — при встрече, 再见 — при прощании',polite:'谢谢 → 不客气; 对不起 → 没关系',ren:'Национальность = страна + 人: 俄罗斯人, 中国人, 韩国人 (и через 是, не 住在)',guo:'Откуда ты? — 你是哪国人？ (без 吗)',nali:'哪里人 — откуда родом; 住在哪里 — где живёшь сейчас',ye:'也 «тоже» — перед глаголом: 我也是…, 我也住在…',bu:'不 — перед глаголом: 我不是美国人',ma:'吗 — только в вопросе «да/нет»; с 哪 / 哪里 吗 не нужен',zhu:'Жить в — 住在: 我住在三二五 (не 是)',bzd:'Не знаю — 我不知道 (без 是)',de:'的 — «чей»: 我的朋友 = мой друг',ta:'他 — он, 她 — она',num:'Номера комнат цифра за цифрой: 三四七 = 347'};
+const STOPS=[{id:'dorm',zh:'宿舍',ru:'Ключ'},{id:'party',zh:'派对',ru:'Найди Ивана'},{id:'rooms',zh:'房间',ru:'Соседи'},{id:'friend',zh:'阳台',ru:'Друзья',bonus:1}];
 function totalStars(){return Object.values(P.stars).reduce((a,r)=>a+(r.s||0),0)}
 function updHud(){$('#starsN').textContent=totalStars()}
 function results(stopId,mist,extra,wardHtml){
@@ -1008,7 +1044,7 @@ $('#mapW').onclick=e=>{const b=e.target.closest('[data-stop]');if(!b)return;ac()
 /* ================= play screen setup ================= */
 function setupPlay(zh,ru,mbar,stageHtml,sp){
   go('play');hudTitle(zh,ru);SC.sp=sp;SC.recheck=null;
-  $('#mbar').innerHTML=mbar;$('#stage').style.setProperty('--sky',({'宿舍':'#dff5ea','国旗':'#fff3dc','派对':'#7c5cc9','住在哪里':'#ffe9d1','朋友':'#3d2a6b'})[zh]||'#ffe9c7');$('#stage').innerHTML='<div class="scn">'+stageHtml+'</div><div class="bubble" id="bub"></div>';$('#pNote').hidden=true;
+  $('#mbar').innerHTML=mbar;$('#stage').style.setProperty('--sky',({'宿舍':'#dff5ea','派对':'#7c5cc9','住在哪里':'#fff3dc','朋友':'#3d2a6b'})[zh]||'#ffe9c7');$('#stage').innerHTML='<div class="scn">'+stageHtml+'</div><div class="bubble" id="bub"></div>';$('#pNote').hidden=true;
   $('#bub').addEventListener('click',e=>{if(e.target.closest('.who svg')&&SC.last){ac();speak(SC.last.t,SC.last.v)}});
 }
 const chDiv=(id,style,svg,z)=>`<div class="ch" id="${id}" style="${style};aspect-ratio:140/250;${z?'z-index:'+z:''}">${svg}</div>`;
@@ -1041,6 +1077,7 @@ function build(o){
   guide('#pGuide','love',o.hint);
   cubes($('#pCtl'),{task:o.task,target:o.target,accept:o.accept||[o.target],tiles:o.tiles,why:o.why,onWrong:cubeWrong(o.mist,o.line.zh,o.npc),onDone:()=>{(o.noShadow?x=>say('me',x):sayShadow)(o.line);act(()=>o.onDone&&o.onDone())}});
 }
+$('#bub')&&$('#bub').addEventListener('click',e=>{if(!e.target.closest('.who svg'))$('#bub').classList.remove('ear')});
 function hideBub(){const b=$('#bub');if(b)b.classList.remove('show')}
 const strip=s=>s.replace(/[，。！？,.!?\s]/g,'');
 
@@ -1072,7 +1109,7 @@ const DESK2=`<svg style="position:absolute;left:52%;top:62%;width:46%;height:38%
 const BG_HALL=`<svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><rect width="800" height="600" fill="#fff3dc"/><rect y="330" width="800" height="90" fill="#ffd9b0"/><path d="M0 330H800" stroke="#3b1a2e" stroke-width="4"/>
 <path d="M0 70Q400 120 800 70" stroke="#3b1a2e" stroke-width="3" fill="none"/>${CTRY.map((c,i)=>{const x=20+i*78,y=70+Math.sin(i/9*Math.PI)*22;return `<g transform="translate(${x} ${y})"><path d="M30 0V8" stroke="#3b1a2e" stroke-width="3"/><g transform="translate(0 8)">${FLAG[c.id]}<rect width="60" height="40" fill="none" stroke="#3b1a2e" stroke-width="2.5"/></g></g>`}).join('')}
 <g stroke="#3b1a2e" stroke-width="5">${[110,330,550].map(x=>`<rect x="${x}" y="170" width="140" height="160" fill="#a0603a"/><rect x="${x+14}" y="186" width="112" height="56" fill="#ffe7c2"/>`).join('')}</g>
-<g font-family="Nunito" font-weight="900" font-size="22" fill="#3b1a2e" text-anchor="middle">${[110,330,550].map((x,i)=>`<text x="${x+70}" y="222">30${i+1}</text>`).join('')}</g>
+<g font-family="Nunito" font-weight="900" font-size="22" fill="#3b1a2e" text-anchor="middle">${[110,330,550].map((x,i)=>`<text x="${x+70}" y="222">${['325','336','347'][i]}</text>`).join('')}</g>
 <rect y="420" width="800" height="180" fill="#c98a52"/><path d="M0 470H800M0 530H800M120 420V470M320 470V530M520 420V470M700 470V530" stroke="#a0693a" stroke-width="4"/></svg>`;
 const BG_PARTY=(night)=>`<svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#3d2a6b':'#7c5cc9'}"/><stop offset="1" stop-color="${night?'#5b3f9c':'#a989ee'}"/></linearGradient></defs><rect width="800" height="600" fill="url(#pw)"/>
 <g stroke="#3b1a2e" stroke-width="5"><rect x="540" y="60" width="210" height="190" fill="${night?'#151a4a':'#2b2a6b'}"/></g><g transform="translate(546 120) scale(.25)" opacity=".9">${SKYLINE('#3a3f8f','#ffd34d')}</g><path d="M645 60V250M540 155H750" stroke="#3b1a2e" stroke-width="5"/>
@@ -1092,203 +1129,152 @@ const BG_MAP=`<svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="none" a
 <g transform="translate(330 350)" stroke="#3b1a2e" stroke-width="4"><rect width="140" height="16" rx="4" fill="#e8a46c"/></g></svg>`;
 function pinAt(name,cls){const c=CITY[name],[x,y]=PROJ(c.ll);return `<div class="pin ${cls||''}" style="left:${x/8}%;top:${y/6}%"><i></i><b class="zh">${name}</b></div>`}
 
-/* ================= STOP 1: DORM (你是哪国人) ================= */
+/* ================= STOP 1: DORM — получить ключ ================= */
 let DM={};
+function dForm(){return `<div class="form2" id="dForm"><small>住宿登记 · Анкета</small><dl><dt>名字</dt><dd>${esc(P.name)}</dd><dt>国籍</dt><dd>${DM.guo||'____'}</dd><dt>房间</dt><dd>${DM.room||'____'}</dd></dl></div>`}
 function startDorm(){
   DM={mist:[]};beginStop(DM.mist);
-  setupPlay('宿舍','Остановка 1 · Вахта общежития','<b class="lbl">任务</b><span>Заселение</span><span class="mi">你是哪国人？</span>',BG_DORM+chDiv('cAunt','left:63%;top:26%;height:56%',person(NPC.aunt))+DESK2+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg({bag:1}),10),
-    {aunt:{el:'#cAunt',name:'阿姨 · комендант',voice:'aunt',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'10%'}}});
-  guide('#pGuide','dolly','Ты приехал(а) в студенческое общежитие 学生宿舍. Сначала — на вахту к коменданту!');
+  setupPlay('宿舍','Остановка 1 · Вахта','<b class="lbl">任务</b><span>Получи ключ от комнаты</span>',BG_DORM+'<div id="dfw">'+dForm()+'</div>'+chDiv('cAunt','left:63%;top:26%;height:56%',person(NPC.aunt))+DESK2+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg({bag:1}),10),
+    {aunt:{el:'#cAunt',name:'阿姨 · комендант',voice:'aunt',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'12%'}}});
+  guide('#pGuide','dolly','Общежитие! Получи ключ у коменданта.');
   walkIn('#cMe','8%',1500);
   say('aunt',T.hi);
-  act(()=>{guide('#pGuide','love','Комендант здоровается. Ответь ей!');
-    choose('你好！',[T.hi,T.bye,T.thx],0,{tag:'greet',mist:DM.mist,npc:'#cAunt',why:l=>l===T.bye?'再见 — прощание. При встрече: 你好！':'谢谢 — «спасибо». При встрече: 你好！',onOk:d2})});
+  act(()=>choose('你好！',[T.hi,T.bye,T.bkq],0,{tag:'greet',mist:DM.mist,npc:'#cAunt',why:l=>l===T.bye?'再见 — прощание.':'不客气 — «не за что».',onOk:d2}));
 }
 function d2(){
-  say('aunt',T.nameQ);
-  act(()=>{guide('#pGuide','love','Она записывает тебя в журнал. Как тебя зовут?');
-    choose('你叫什么名字？',[T.myName(),T.hen,T.woRu()],0,{tag:'name',mist:DM.mist,npc:'#cAunt',why:l=>l===T.hen?'我很好 — «у меня всё хорошо». Спросили имя → 我叫…':'Это ответ на «откуда ты?». Спросили имя → 我叫…',onOk:d3})});
+  say('aunt',T.guoQ);
+  act(()=>build({mist:DM.mist,npc:'#cAunt',line:T.woRu(),task:'Ответь: «Я из России»',hint:'Она заполняет анкету: графа 国籍 — гражданство.',target:'我是俄罗斯人',tiles:['我','是','俄罗斯','人','国','吗','中国'],
+    why:a=>!a.includes('人')?{m:'Национальность = страна + <b>人</b>: 俄罗斯<b>人</b>.',tag:'ren'}:a.includes('国')?{m:'俄罗斯 уже значит «Россия» — 国 не нужно.',tag:'ren'}:a.includes('中国')?{m:'中国 — Китай. Ты из России.',tag:'ren'}:a.includes('吗')?{m:'Это ответ — 吗 не нужен.',tag:'ma'}:{m:'Порядок: <b>我 + 是 + 俄罗斯人</b>.',tag:'ren'},onDone:()=>{act(()=>{DM.guo='俄罗斯';$('#dfw').innerHTML=dForm();fx.pop()});d3()}}));
 }
 function d3(){
-  say('aunt',T.guoQ);
-  act(()=>build({mist:DM.mist,npc:'#cAunt',line:T.woRu(),task:'Ответь: «Я из России»',hint:'Комендант спрашивает: «你是哪国人？» — «Ты из какой страны?» Ответь, что ты из России.',target:'我是俄罗斯人',tiles:['我','是','俄罗斯','人','国','吗','中国'],
-    why:a=>!a.includes('人')?{m:'Национальность = страна + <b>人</b>: 俄罗斯<b>人</b>. «我是俄罗斯» = «я — Россия».',tag:'ren'}:a.includes('国')?{m:'俄罗斯 уже значит «Россия» — 国 не нужно: <b>俄罗斯人</b>.',tag:'ren'}:a.includes('中国')?{m:'Ты из России — <b>俄罗斯</b>, а 中国 — Китай.',tag:'flag'}:a.includes('吗')?{m:'Это ответ — 吗 не нужен.',tag:'ma'}:{m:'Порядок: <b>我 + 是 + 俄罗斯人</b>.',tag:'ren'},onDone:d4}));
+  say('aunt',L('好。你住在三二五。','Hǎo. Nǐ zhù zài sān èr wǔ.','Хорошо. Ты живёшь в 325-й.'));
+  act(()=>{DM.room='三二五 · 325';$('#dfw').innerHTML=dForm();floatText(64,46,'🔑 325');fx.coin()});
+  act(()=>choose('Тебе дали ключ',[T.thx,T.sorry,T.mgx],0,{tag:'polite',mist:DM.mist,npc:'#cAunt',why:l=>l===T.sorry?'对不起 — «извините». Скажи спасибо: 谢谢！':'没关系 — ответ на извинение.',onOk:d4}));
 }
 function d4(){
-  say('aunt',T.xsQ);
-  act(()=>{guide('#pGuide','love','«Ты студент?»');
-    choose('你是学生吗？',[T.shiXs,T.buXs,T.woRu()],0,{tag:'shi',mist:DM.mist,npc:'#cAunt',why:l=>l===T.buXs?'Ты ведь студент! 是，我是学生。':'Тебя спросили не про страну, а «ты студент?»',onOk:()=>{
-      say('aunt',T.huany);act(()=>emote($('#cAunt'),'heart'));act(()=>floatText(70,50,'🔑 302'),400);
-      walkIn('#cMe','112%',1500);act(()=>results('dorm',DM.mist,'Ты заселился(лась) в общежитие!'),100)}})});
+  say('aunt',L('伊万住在三三六。','Yīwàn zhù zài sān sān liù.','Иван живёт в 336-й. Отнеси ему письмо.'));
+  act(()=>{floatText(50,40,'✉️');guide('#pGuide','love','Письмо для соседа Ивана. Спроси, откуда он.')});
+  act(()=>build({mist:DM.mist,npc:'#cAunt',line:L('他是哪国人？','Tā shì nǎ guó rén?','Он из какой страны?'),task:'Спроси: «Он из какой страны?»',hint:'Иван — он (他).',target:'他是哪国人',tiles:['他','是','哪','国','人','吗','她','哪里'],noShadow:true,
+    why:a=>a.includes('吗')?{m:'В вопросе уже есть <b>哪</b> — 吗 не нужен.',tag:'ma'}:a.includes('她')?{m:'Иван — он: <b>他</b>.',tag:'ta'}:a.includes('哪里')?{m:'哪里 — «где». Про страну: <b>哪国人</b>.',tag:'guo'}:{m:'Порядок: <b>他 + 是 + 哪国人</b>.',tag:'guo'},onDone:d5}));
+}
+function d5(){
+  say('aunt',T.bzd);
+  act(()=>{const e=mk('div','env');e.innerHTML=`<b>伊万 · 336</b>${flag('ru')}`;$('#stage .scn').appendChild(e);fx.pop();guide('#pGuide','dolly','Она не знает. Но на конверте российская марка — Иван из России! Найди его на вечеринке.','good')});
+  act(()=>{walkTo('#cMe','112%',1500)},2600);
+  act(()=>results('dorm',DM.mist,'Ключ получен! Теперь найди Ивана.'),1600);
 }
 
-/* ================= STOP 2: HALL (страны и флаги) ================= */
-let F={};
-function startHall(){
-  const pool=shuffle(CTRY.slice()),noRu=pool.filter(c=>c.id!=='ru');
-  F={mist:[],i:0,rounds:[...pool.slice(0,3).map(c=>({k:'see',c})),...shuffle(noRu).slice(0,3).map(c=>({k:'hear',c})),...shuffle(CTRY).slice(0,3).map(c=>({k:'ren',c}))]};beginStop(F.mist);
-  setupPlay('国旗','Остановка 2 · Коридор с флагами','',BG_HALL+'<div class="board fb" id="fBoard"><small>国旗 · флаги</small><div class="zh">你好！</div></div>'+chDiv('cMe','left:-30%;top:38%;height:60%',meSvg(),10),
-    {annc:{el:'#fBoard',name:'',voice:'annc',tail:'tc',pos:{left:'20%',right:'20%',top:'36%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'10%'}}});
-  fBar();guide('#pGuide','dolly','В коридоре общежития висят флаги стран, откуда приехали студенты.');
-  walkIn('#cMe','4%',1400);act(fRound,200);
-}
-function fBar(){$('#mbar').innerHTML=`<b class="lbl">任务</b><span>Страны и национальности</span><span class="mi">${F.i}/${F.rounds.length}</span>`}
-function fRound(){
-  if(F.i>=F.rounds.length){$('#fBoard').innerHTML='<small>国旗</small><div class="zh">很好！</div>';act(()=>results('hall',F.mist,'Ты знаешь страны по-китайски!'),900);return}
-  const r=F.rounds[F.i],c=r.c;F.tries=0;F.lock=false;fBar();hideBub();
-  const others=n=>shuffle(CTRY.filter(x=>x.id!==c.id)).slice(0,n);
-  const B=$('#fBoard');B.classList.remove('ok');void B.offsetWidth;B.classList.add('pulse');
-  if(r.k==='see'){B.innerHTML=`<small>Какая это страна?</small><div class="bf">${flag(c.id)}</div>`;
-    guide('#pGuide','love',F.i?'Какая это страна?':'Посмотри на флаг. Как называется эта страна по-китайски?');
-    options($('#pCtl'),shuffle([c,...others(3)]).map(x=>({zh:x.zh,py:x.py,act:b=>fPick(b,r,x.id===c.id,x.zh)})),14)}
-  else if(r.k==='hear'){B.innerHTML=`<small>Слушай</small><div class="zh">？</div>`;
-    push(done=>setTimeout(()=>speak(c.zh,VO.annc,done),400));
-    act(()=>{guide('#pGuide','love','Послушай название страны и нажми на её флаг.');
-      const box=$('#pCtl');box.innerHTML='';const g=mk('div','fgrid');
-      shuffle([c,...others(3)]).forEach(x=>{const b=mk('button','fopt');b.innerHTML=flag(x.id);b.setAttribute('aria-label',x.ru);b.onclick=()=>{ac();fPick(b,r,x.id===c.id,x.ru)};g.appendChild(b)});
-      box.appendChild(g);const rp=mk('button','btn white','▶ Ещё раз');rp.style.cssText='width:100%;margin-top:8px';rp.onclick=()=>{ac();speak(c.zh,VO.annc)};box.appendChild(rp);timer(box,14)})}
-  else{B.innerHTML=`<small>Человек из этой страны — это…</small><div class="bf">${flag(c.id)}</div><div class="zh sm">${c.zh}</div>`;
-    guide('#pGuide','love',`Страна — <b>${c.zh}</b>. А как сказать «человек из этой страны»?`);
-    const bad2=c.zh.endsWith('国')?'人'+c.zh:c.zh+'国人';
-    options($('#pCtl'),shuffle([{zh:c.zh+'人',py:renPy(c),ok:1},{zh:c.zh,py:c.py},{zh:bad2,py:''}]).map(x=>({zh:x.zh,py:x.py,act:b=>fPick(b,r,!!x.ok,x.zh)})),14)}
-}
-function fPick(b,r,ok,got){
-  if(F.lock)return;const c=r.c;
-  const reveal=()=>{const B=$('#fBoard');B.classList.add('ok');B.innerHTML=`<small>${c.ru}</small><div class="bf">${flag(c.id)}</div><div class="zh sm">${r.k==='ren'?c.zh+'人':c.zh}</div><div class="py">${r.k==='ren'?renPy(c):c.py}</div>`};
-  if(ok){F.lock=true;timerStop();b.classList.add('main');fx.ok();reveal();
-    guide('#pGuide','dolly',r.k==='ren'?`Верно! <b>${c.zh}人</b> — человек из страны ${c.ru}. Страна + 人.`:`${pick(['Верно!','对！','Отлично!'])} <b>${c.zh}</b> ${c.py} — ${c.ru}.`,'good');
-    speak(r.k==='ren'?c.zh+'人':c.zh,r.k==='ren'?VO.ming:VO.annc);F.i++;setTimeout(fRound,1700);return}
-  b.classList.add('wrong');fx.bad();F.tries++;
-  if(F.tries===1)F.mist.push({txt:r.k==='ren'?`${c.zh} → ${G('выбрала','выбрал')} «${got}», правильно ${c.zh}人`:`${c.ru}: ${G('выбрала','выбрал')} ${got}`,tag:r.k==='ren'?'ren':'flag'});
-  if(F.tries>=2){F.lock=true;timerStop();reveal();guide('#pGuide','love',`Правильно: <b>${r.k==='ren'?c.zh+'人':c.zh}</b>. Запомни!`,'bad');F.i++;setTimeout(fRound,2300);return}
-  guide('#pGuide','love',r.k==='ren'?(got===c.zh?'Это название страны. Человек = страна + <b>人</b>.':'Не так. Просто добавь 人 к названию страны.'):r.k==='hear'?'Не тот флаг. Послушай ещё раз!':'Не та страна. Посмотри на флаг внимательнее!','bad');
-}
-
-/* ================= STOP 3: PARTY (哪国人, 也, 不) ================= */
+/* ================= STOP 2: PARTY — найти Ивана ================= */
 let Y={};
-function swapNpc(id,nm,voice){SC.sp.npc={el:'#cNpc',name:nm,voice,tail:'tr',pos:{right:'2%',top:'2%'}};const el=$('#cNpc');el.style.transition='none';el.style.left='112%';el.innerHTML=person(NPC[id]);el.classList.remove('gone')}
+const GUESTS={mark:{n:'马克 · Марк',c:'us'},yumi:{n:'由美 · Юми',c:'jp'},yong:{n:'永民 · Ёнмин',c:'kr'},anna:{n:'安娜 · Анна',c:'gb'}};
+function swapNpc(id,nm,voice,fl){SC.sp.npc={el:'#cNpc',name:nm,voice,tail:'tr',pos:{right:'2%',top:'2%'}};const el=$('#cNpc');el.style.transition='none';el.style.left='112%';el.innerHTML=person(NPC[id])+(fl?`<span class="cupf">${flag(fl)}</span>`:'');el.classList.remove('gone')}
 function startParty(){
-  Y={mist:[]};beginStop(Y.mist);
-  setupPlay('派对','Остановка 3 · Вечеринка','<b class="lbl">任务</b><span>Знакомься с гостями</span><span class="mi">哪国人</span><span class="mi">也</span><span class="mi">不是</span>',BG_PARTY(false)+ambient(30,30,2)+chDiv('cNpc','left:112%;top:34%;height:62%',person(NPC.mark),9)+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg(),10),
-    {npc:{el:'#cNpc',name:'马克 · Марк',voice:'mark',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'10%'}}});
-  guide('#pGuide','dolly','Вечеринка в общежитии! Тут студенты из разных стран.');
-  walkIn('#cMe','10%',1400);y1();
+  const g=shuffle(['mark','yumi','yong','anna']).slice(0,3);g.splice(2+Math.floor(Math.random()*2),0,'ivan');
+  Y={mist:[],q:g,i:0};beginStop(Y.mist);
+  setupPlay('派对','Остановка 2 · Вечеринка','',BG_PARTY(false)+ambient(30,30,2)+chDiv('cNpc','left:112%;top:34%;height:62%','',9)+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg(),10),
+    {npc:{el:'#cNpc',name:'',voice:'mark',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'10%'}}});
+  yBar();guide('#pGuide','dolly','Иван где-то здесь. Он из России — спрашивай гостей, откуда они.');
+  walkIn('#cMe','10%',1400);act(yGuest,300);
 }
-function y1(){
-  swapNpc('mark','马克 · Марк','mark');walkIn('#cNpc','62%',1300);
-  say('npc',L('你好！我叫马克。你是美国人吗？','Nǐ hǎo! Wǒ jiào Mǎkè. Nǐ shì Měiguórén ma?','Привет! Меня зовут Марк. Ты американец?'));
-  act(()=>{guide('#pGuide','love','Марк думает, что ты из США. Ответь, что нет — ты из России.');
-    choose('你是美国人吗？',[L('不，我不是美国人。我是俄罗斯人。','Bù, wǒ bú shì Měiguórén. Wǒ shì Éluósīrén.','Нет, я не американец. Я из России.'),L('是，我是美国人。','Shì, wǒ shì Měiguórén.','Да, я американец.'),L('我不是美国人吗？','Wǒ bú shì Měiguórén ma?','(ошибка: вопрос вместо ответа)')],0,{tag:'bu',mist:Y.mist,npc:'#cNpc',why:(l,i)=>i===1?'Ты не из США! Скажи 不，我不是美国人。':'吗 делает фразу вопросом. В ответе 吗 не нужен.',onOk:y1b})});
+function yBar(){$('#mbar').innerHTML=`<b class="lbl">任务</b><span>Найди Ивана ✉️</span><span class="mi">Гость ${Math.min(Y.i+1,Y.q.length)}</span>`}
+function yAsk(next){
+  if(Y.i===0){act(()=>{guide('#pGuide','love','Как спросить, из какой он страны?');
+    choose('Спроси, откуда гость',[T.guoQ,T.zhuQ,L('你是哪国人吗？','Nǐ shì nǎ guó rén ma?','(лишнее 吗)')],0,{tag:'guo',mist:Y.mist,npc:'#cNpc',why:(l,i)=>i===1?'住在哪里 — «где живёшь». Про страну: 哪国人.':'С 哪 вопрос уже готов — 吗 не нужен.',onOk:next})})}
+  else if(Y.i===1){act(()=>build({mist:Y.mist,npc:'#cNpc',line:T.guoQ,task:'Спроси: «Ты из какой страны?»',hint:'Спроси следующего гостя.',target:'你是哪国人',tiles:['你','是','哪','国','人','吗','哪里'],noShadow:true,
+    why:a=>a.includes('吗')?{m:'С 哪 — без 吗.',tag:'ma'}:a.includes('哪里')?{m:'哪里 — «где». Про страну: 哪国人.',tag:'guo'}:{m:'Порядок: <b>你 + 是 + 哪国人</b>.',tag:'guo'},onDone:next}))}
+  else{say('me',T.guoQ);act(next)}
 }
-function y1b(){
-  act(()=>build({mist:Y.mist,npc:'#cNpc',line:T.guoQ,task:'Спроси: «Ты из какой страны?»',hint:'Теперь спроси Марка, откуда он.',target:'你是哪国人',tiles:['你','是','哪','国','人','吗','哪里'],
-    why:a=>a.includes('吗')?{m:'В вопросе уже есть <b>哪</b> («какой») — 吗 не нужен.',tag:'ma'}:a.includes('哪里')?{m:'哪里 — «где». Про страну спрашивают <b>哪国人</b>.',tag:'nali'}:{m:'Порядок: <b>你 + 是 + 哪国人</b>.',tag:'guo'},onDone:()=>{
-      say('npc',L('我是美国人。','Wǒ shì Měiguórén.','Я американец.'));act(()=>floatText(70,30,'🇺🇸'),300);
-      act(()=>walkTo('#cNpc','112%',1300),1500);act(y2,100)}}));
+function yGuest(){
+  const id=Y.q[Y.i];yBar();hideBub();
+  if(id==='ivan'){yIvan();return}
+  const g=GUESTS[id],c=CT[g.c];
+  swapNpc(id,g.n,id,g.c);walkIn('#cNpc','62%',1300);
+  yAsk(()=>{
+    say('npc',L(`我是${c.zh}人。你也是${c.zh}人吗？`,`Wǒ shì ${renPy(c)}. Nǐ yě shì ${renPy(c)} ma?`,`Я из страны ${c.ru}. Ты тоже оттуда?`));
+    act(()=>{guide('#pGuide','love','Это не Иван. Ответь гостю.');
+      choose(`你也是${c.zh}人吗？`,[L(`不，我不是${c.zh}人，我是俄罗斯人。`,`Bù, wǒ bú shì ${renPy(c)}, wǒ shì Éluósīrén.`,`Нет, я не оттуда, я из России.`),L(`是，我也是${c.zh}人。`,`Shì, wǒ yě shì ${renPy(c)}.`,'Да, я тоже.'),T.bzd],0,{tag:'bu',mist:Y.mist,npc:'#cNpc',secs:18,why:(l,i)=>i===1?'Ты ведь из России! Ответь: 不，我不是…':'Ты знаешь, откуда ты 🙂 Ответь: 不，我不是…，我是俄罗斯人。',onOk:()=>{act(()=>walkTo('#cNpc','112%',1300),900);act(()=>{Y.i++;yGuest()},100)}})});
+  });
 }
-function y2(){
-  swapNpc('yumi','由美 · Юми','yumi');walkIn('#cNpc','62%',1300);
-  say('npc',L('你好！我是由美，我是日本人。你呢？','Nǐ hǎo! Wǒ shì Yóuměi, wǒ shì Rìběnrén. Nǐ ne?','Привет! Я Юми, я японка. А ты?'));
-  act(()=>{guide('#pGuide','love','Юми спрашивает «你呢？» — «а ты?». Ответь, откуда ты.');
-    choose('你呢？',[T.woRu(),L('我是日本人。','Wǒ shì Rìběnrén.','Я японец.'),T.woRuBad],0,{tag:'ren',mist:Y.mist,npc:'#cNpc',why:(l,i)=>i===2?'Не хватает <b>人</b>: 俄罗斯<b>人</b>.':'Это Юми из Японии, а ты — из России.',onOk:y2b})});
-}
-function y2b(){
-  act(()=>{guide('#pGuide','dolly','Проверка: откуда Юми?');
-    options($('#pCtl'),shuffle([{zh:'日本',py:'Rìběn',ru:'Япония',ok:1},{zh:'中国',py:'Zhōngguó',ru:'Китай'},{zh:'韩国',py:'Hánguó',ru:'Корея'}]).map(x=>({zh:x.zh,py:x.py,ru:x.ru,act:b=>{
-      if(x.ok){$('#pCtl').innerHTML='';fx.ok();guide('#pGuide','dolly','Да! 由美是<b>日本人</b> — Юми японка.','good');act(()=>walkTo('#cNpc','112%',1300),1400);act(y3,100);return}
-      b.classList.add('wrong');fx.bad();if(!Y.yq){Y.yq=1;Y.mist.push({txt:`Юми — 日本人: ${G('выбрала','выбрал')} ${x.zh}`,tag:'flag'})}guide('#pGuide','love','Послушай ещё раз: «我是<b>日本</b>人».','bad')}})),14)});
-}
-function y3(){
-  swapNpc('ivan','伊万 · Иван','ivan');walkIn('#cNpc','62%',1300);
-  say('npc',L('你好！我叫伊万。我是俄罗斯人。','Nǐ hǎo! Wǒ jiào Yīwàn. Wǒ shì Éluósīrén.','Привет! Меня зовут Иван. Я из России.'));
-  act(()=>{guide('#pGuide','love','Иван тоже из России! Скажи «Я <b>тоже</b> из России» (也 — тоже).');
-    choose('我是俄罗斯人。',[L('我也是俄罗斯人！','Wǒ yě shì Éluósīrén!','Я тоже из России!'),L('我是也俄罗斯人。','Wǒ shì yě Éluósīrén.','(ошибка порядка)'),L('我不是俄罗斯人。','Wǒ bú shì Éluósīrén.','Я не из России.')],0,{tag:'ye',mist:Y.mist,npc:'#cNpc',shadow:true,why:(l,i)=>i===1?'也 ставится <b>перед</b> 是: 我<b>也是</b>…':'Ты ведь из России! Скажи 我也是俄罗斯人。',onOk:()=>{act(()=>emote($('#cNpc'),'heart'));act(()=>walkTo('#cNpc','112%',1300),1300);act(y4,100)}})});
-}
-function y4(){
-  swapNpc('yong','永民 · Ёнмин','yong');walkIn('#cNpc','62%',1300);
-  say('npc',L('你好！我是永民。你是中国人吗？','Nǐ hǎo! Wǒ shì Yǒngmín. Nǐ shì Zhōngguórén ma?','Привет! Я Ёнмин. Ты из Китая?'));
-  act(()=>build({mist:Y.mist,npc:'#cNpc',line:L('我不是中国人。','Wǒ bú shì Zhōngguórén.','Я не китаец.'),task:'Ответь: «Я не из Китая»',hint:'Ёнмин спрашивает, из Китая ли ты. Ответь: «Я не китаец (不是中国人)».',target:'我不是中国人',accept:['我不是中国人'],tiles:['我','不','是','中国','人','也','吗'],
-    why:a=>/是不/.test(a)?{m:'不 ставится <b>перед</b> 是: <b>不是</b>.',tag:'bu'}:a.includes('也')?{m:'也 — «тоже». Здесь «тоже» не нужно.',tag:'ye'}:a.includes('吗')?{m:'Это ответ — 吗 не нужен.',tag:'ma'}:!a.includes('人')?{m:'Не забудь <b>人</b>: 中国<b>人</b>.',tag:'ren'}:{m:'Порядок: <b>我 + 不是 + 中国人</b>.',tag:'bu'},onDone:()=>{
-      say('npc',L('我是韩国人。','Wǒ shì Hánguórén.','Я кореец.'));act(()=>emote($('#cNpc'),'heart'));act(()=>results('party',Y.mist,'Ты познакомился(лась) со всеми гостями!'),300)}}));
+function yIvan(){
+  swapNpc('ivan','伊万 · Иван','ivan','ru');walkIn('#cNpc','62%',1300);
+  yAsk(()=>{
+    say('npc',L('我是俄罗斯人。你呢？','Wǒ shì Éluósīrén. Nǐ ne?','Я из России. А ты?'));
+    act(()=>{guide('#pGuide','love','Он из России!');
+      choose('我是俄罗斯人。你呢？',[L('我也是俄罗斯人！','Wǒ yě shì Éluósīrén!','Я тоже из России!'),L('我是也俄罗斯人。','Wǒ shì yě Éluósīrén.','(ошибка порядка)'),L('我不是俄罗斯人。','Wǒ bú shì Éluósīrén.','Я не из России.')],0,{tag:'ye',mist:Y.mist,npc:'#cNpc',shadow:true,why:(l,i)=>i===1?'也 ставится <b>перед</b> 是: 我<b>也是</b>…':'Ты ведь из России!',onOk:()=>{
+        say('npc',L('我叫伊万！','Wǒ jiào Yīwàn!','Меня зовут Иван!'));
+        act(()=>{floatText(55,40,'✉️ → 伊万');emote($('#cNpc'),'heart');fx.win&&fx.win()},300);
+        act(()=>results('party',Y.mist,'Ты нашёл(ла) Ивана и отдал(а) письмо!'),1200)}})});
+  });
 }
 
-/* ================= STOP 4: MAP (住在哪里, 在) ================= */
+/* ================= STOP 3: ROOMS — помоги новенькой ================= */
 let Q={};
-function startMap(){
-  Q={mist:[],i:0,cities:shuffle(['伦敦','北京','墨尔本','莫斯科']).slice(0,3)};beginStop(Q.mist);
-  setupPlay('住在哪里','Остановка 4 · Карта мира','<b class="lbl">任务</b><span>Где кто живёт</span><span class="mi">住在</span><span class="mi">哪里</span><span class="mi">在</span>',BG_MAP+'<div id="pins"></div>'+chDiv('cMing','left:112%;top:38%;height:60%',person(NPC.ming),9)+chDiv('cMe','left:-30%;top:38%;height:60%',meSvg(),10),
-    {ming:{el:'#cMing',name:'王小明 · Сяомин',voice:'ming',tail:'tc',pos:{left:'26%',right:'26%',top:'60%',maxWidth:'none',textAlign:'center'}},me:{el:'#cMe',name:esc(P.name),tail:'tc',pos:{left:'26%',right:'26%',top:'60%',maxWidth:'none',textAlign:'center'}}});
-  guide('#pGuide','dolly','В комнате висит карта мира. Сяомин показывает, где кто живёт.');
-  walkIn('#cMe','4%',1300);walkIn('#cMing','70%',1300);
-  say('ming',L('我住在上海。你住在哪里？','Wǒ zhù zài Shànghǎi. Nǐ zhù zài nǎlǐ?','Я живу в Шанхае. А ты где живёшь?'));
-  act(()=>{$('#pins').innerHTML=pinAt('上海','pop');fx.pop()});
-  act(()=>build({mist:Q.mist,npc:'#cMing',line:L('我也住在上海。','Wǒ yě zhù zài Shànghǎi.','Я тоже живу в Шанхае.'),task:'Ответь: «Я тоже живу в Шанхае»',hint:'Ты тоже живёшь в Шанхае! Собери: «Я тоже живу в Шанхае».',target:'我也住在上海',tiles:['我','也','住','在','上海','是','哪里'],
-    why:a=>a.includes('是')?{m:'«Жить в» — <b>住在</b>, а не 是.',tag:'zhu'}:a.includes('哪里')?{m:'哪里 — «где?» для вопроса. В ответе — название города.',tag:'nali'}:/住也|在也|上海也/.test(a)||a.indexOf('也')>a.indexOf('住')?{m:'也 ставится перед глаголом: 我<b>也住在</b>…',tag:'ye'}:!a.includes('也')?{m:'Ты <b>тоже</b> живёшь в Шанхае — добавь 也.',tag:'ye'}:{m:'Порядок: <b>我 + 也 + 住在 + 上海</b>.',tag:'zhu'},onDone:q2}));
+const ROOMS=[['马克','us','347'],['永民','kr','358'],['伊万','ru','336']];
+function rList(){return `<div class="rlist" id="rList"><small>房间 · Кто где живёт</small>${ROOMS.map(([n,c,r])=>`<div><b class="zh">${n}</b>${flag(c)}<span class="zh">${CT[c].zh}人</span><i>${r}</i></div>`).join('')}<div class="me"><b class="zh">${esc(P.cname?P.cname[0]:P.name)}</b>${flag('ru')}<span class="zh">俄罗斯人</span><i>325</i></div></div>`}
+function startRooms(){
+  Q={mist:[]};beginStop(Q.mist);
+  setupPlay('住在哪里','Остановка 3 · Коридор','<b class="lbl">任务</b><span>Помоги новенькой Юми</span>',BG_HALL+rList()+chDiv('cYumi','left:112%;top:36%;height:60%',person(NPC.yumi),9)+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg(),10),
+    {yumi:{el:'#cYumi',name:'由美 · Юми',voice:'yumi',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'10%'}}});
+  guide('#pGuide','dolly','У тебя список жильцов. Юми только что приехала и ищет соседей.');
+  walkIn('#cMe','2%',1300);walkIn('#cYumi','74%',1400);
+  say('yumi',L('马克住在哪里？','Mǎkè zhù zài nǎlǐ?','Где живёт Марк?'));
+  act(()=>build({mist:Q.mist,npc:'#cYumi',line:L('他住在三四七。','Tā zhù zài sān sì qī.','Он живёт в 347-й.'),task:'Ответь по списку: «Он живёт в 347»',hint:'Найди Марка в списке.',target:'他住在三四七',tiles:['他','住','在','三','四','七','是','她'],
+    why:a=>a.includes('是')?{m:'«Жить в» — <b>住在</b>, а не 是.',tag:'zhu'}:a.includes('她')?{m:'Марк — он: <b>他</b>.',tag:'ta'}:!/三四七/.test(a)?{m:'Номер по порядку: 三 四 七 = 347.',tag:'num'}:{m:'Порядок: <b>他 + 住在 + 三四七</b>.',tag:'zhu'},onDone:r2}));
 }
-function q2(){
-  if(Q.i>=Q.cities.length){q3();return}
-  const name=Q.cities[Q.i],c=CITY[name],k=CT[c.c];hideBub();
-  act(()=>{$('#pins').insertAdjacentHTML('beforeend',pinAt(name,'pop hot'));fx.pop();
-    guide('#pGuide','love',`Это <b>${name}</b> ${c.py}. <b>${name}在哪国？</b> — В какой стране этот город?`);
-    options($('#pCtl'),shuffle([k,...shuffle(CTRY.filter(x=>x.id!==k.id)).slice(0,2)]).map(x=>({zh:x.zh,py:x.py,act:b=>{
-      if(x.id===k.id){$('#pCtl').innerHTML='';fx.ok();document.querySelectorAll('.pin.hot').forEach(p=>p.classList.remove('hot'));say('ming',L(`${name}在${k.zh}。`,`${c.py} zài ${k.py}.`,`${c.ru} находится в стране ${k.ru}.`));act(()=>guide('#pGuide','dolly',`Верно! <b>在</b> — «находиться в»: ${name}在${k.zh}.`,'good'));act(()=>{Q.i++;q2()},300);return}
-      b.classList.add('wrong');fx.bad();if(!Q['w'+Q.i]){Q['w'+Q.i]=1;Q.mist.push({txt:`${name}在${k.zh}: ${G('выбрала','выбрал')} ${x.zh}`,tag:'zai'})}guide('#pGuide','love',`Нет. ${name} — это ${c.ru}. В какой это стране?`,'bad')}})),15)});
+function r2(){
+  say('yumi',L('永民是哪国人？','Yǒngmín shì nǎ guó rén?','Ёнмин из какой страны?'));
+  act(()=>choose('永民是哪国人？',[L('他是韩国人。','Tā shì Hánguórén.','Он кореец.'),L('他是日本人。','Tā shì Rìběnrén.','Он японец.'),L('他住在韩国人。','Tā zhù zài Hánguórén.','(住在 + национальность — ошибка)')],0,{tag:'ren',mist:Q.mist,npc:'#cYumi',why:(l,i)=>i===1?'Посмотри в список: 永民 — 韩国人.':'Национальность — через <b>是</b>: 他是韩国人. 住在 — только про место.',onOk:r3}));
 }
-function q3(){
-  say('ming',L('你住在北京吗？','Nǐ zhù zài Běijīng ma?','Ты живёшь в Пекине?'));
-  act(()=>{guide('#pGuide','love','Сяомин уточняет: «Ты живёшь в Пекине?» Ты живёшь в Шанхае.');
-    choose('你住在北京吗？',[L('不，我不住在北京。我住在上海。','Bù, wǒ bú zhù zài Běijīng. Wǒ zhù zài Shànghǎi.','Нет, я не живу в Пекине. Я живу в Шанхае.'),L('不，我住在北京。','Bù, wǒ zhù zài Běijīng.','(противоречие)'),L('我不是北京。','Wǒ bú shì Běijīng.','(ошибка: «я не Пекин»)')],0,{tag:'zhu',mist:Q.mist,npc:'#cMing',why:(l,i)=>i===1?'«不» и «живу в Пекине» противоречат друг другу. Нужно 我<b>不住</b>在北京.':'«Жить» — 住在, а не 是. 我不是北京 = «я не Пекин».',onOk:q4})});
+function r3(){
+  say('yumi',L('安娜住在哪里？','Ānnà zhù zài nǎlǐ?','Где живёт Анна?'));
+  act(()=>{guide('#pGuide','love','Есть ли Анна в списке?');
+    choose('安娜住在哪里？',[T.bzd,L('她住在三三六。','Tā zhù zài sān sān liù.','Она живёт в 336-й.'),T.bzdBad],0,{tag:'bzd',mist:Q.mist,npc:'#cYumi',why:(l,i)=>i===1?'В 336 живёт Иван. Анны в списке нет — скажи «не знаю».':'«Не знаю» — 我不知道, без 是.',onOk:r4})});
 }
-function q4(){
-  act(()=>{guide('#pGuide','love','Теперь спроси Сяомина, где живёт Юми (она — 她). Какой вопрос правильный?');
-    choose('Где живёт Юми?',[L('她住在哪里？','Tā zhù zài nǎlǐ?','Где она живёт?'),L('她是哪国人？','Tā shì nǎ guó rén?','Из какой она страны?'),L('她住在哪国人？','Tā zhù zài nǎ guó rén?','(ошибка)')],0,{tag:'nali',mist:Q.mist,npc:'#cMing',why:(l,i)=>i===1?'哪国人 — «из какой страны». Про место жительства: <b>住在哪里</b>.':'哪国人 — про национальность. «Где живёт» — 住在<b>哪里</b>.',onOk:()=>{
-      say('ming',L('她住在北京。','Tā zhù zài Běijīng.','Она живёт в Пекине.'));act(()=>{$('#pins').insertAdjacentHTML('beforeend',pinAt('北京','pop'));fx.pop()});
-      act(()=>results('map',Q.mist,'Ты умеешь говорить, кто где живёт!'),900)}})});
+function r4(){
+  say('yumi',T.zhuQ);
+  act(()=>choose('你住在哪里？',[L('我住在三二五。','Wǒ zhù zài sān èr wǔ.','Я живу в 325-й.'),L('我是三二五。','Wǒ shì sān èr wǔ.','(«я — 325» — ошибка)'),L('你住在哪里？','Nǐ zhù zài nǎlǐ?','(повтор вопроса)')],0,{tag:'zhu',mist:Q.mist,npc:'#cYumi',why:(l,i)=>i===1?'«Живу в» — <b>住在</b>.':'Это её вопрос. Ответь, где живёшь ты.',onOk:()=>{
+    say('yumi',L('我也住在三二五！','Wǒ yě zhù zài sān èr wǔ!','Я тоже живу в 325-й!'));
+    act(()=>{emote($('#cYumi'),'heart');emote($('#cMe'),'heart')},300);
+    act(()=>guide('#pGuide','dolly','Юми — твоя соседка по комнате! (也 — «тоже»)','good'));
+    act(()=>results('rooms',Q.mist,'Ты помог(ла) Юми — и нашёл(ла) соседку!'),1500)}}));
 }
 
-/* ================= STOP 5: FRIEND (我不知道, 朋友, 哪里人) ================= */
+/* ================= STOP 4: BALCONY — друзья (бонус) ================= */
 let N={};
 function startFriend(){
   N={mist:[]};beginStop(N.mist);
-  setupPlay('朋友','Остановка 5 · Новый друг','<b class="lbl">任务</b><span>Вечеринка продолжается</span><span class="mi">我不知道</span><span class="mi">朋友</span>',BG_PARTY(true)+ambient(30,30,2)+chDiv('cFar','left:112%;top:32%;height:44%',person(NPC.p3),5)+chDiv('cNpc','left:112%;top:34%;height:62%',person(NPC.yong),9)+chDiv('cMing','left:-30%;top:36%;height:60%',person(NPC.ming),8)+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg(),10),
-    {npc:{el:'#cNpc',name:'永民 · Ёнмин',voice:'yong',tail:'tr',pos:{right:'2%',top:'2%'}},ming:{el:'#cMing',name:'王小明 · Сяомин',voice:'ming',tail:'tc',pos:{left:'24%',right:'24%',top:'2%',maxWidth:'none',textAlign:'center'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'10%'}}});
-  guide('#pGuide','dolly','Вечер. На вечеринку приходят новые гости…');
-  walkIn('#cMe','6%',1300);walkIn('#cNpc','66%',1300);walkIn('#cFar','44%',1800);
-  say('npc',L('他是哪国人？','Tā shì nǎ guó rén?','Он из какой страны?'));
-  act(()=>{spot('#cFar',true);guide('#pGuide','love','Ёнмин спрашивает про незнакомого парня. Ты его не знаешь! Ответь: «Я не знаю».');
-    choose('他是哪国人？',[T.bzd,T.bzdBad,L('他是哪国人。','Tā shì nǎ guó rén.','(повтор вопроса)')],0,{tag:'bzd',mist:N.mist,npc:'#cNpc',shadow:true,why:(l,i)=>i===1?'«Не знаю» — <b>不知道</b>, без 是: 我不知道。':'Это его вопрос. Ответь: 我不知道。',onOk:n2})});
+  setupPlay('朋友','Остановка 4 · Балкон','<b class="lbl">任务</b><span>Познакомь друзей</span>',BG_PARTY(true)+chDiv('cNpc','left:112%;top:34%;height:62%',person(NPC.ivan),9)+chDiv('cMing','left:-30%;top:36%;height:60%',person(NPC.ming),8)+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg(),10),
+    {npc:{el:'#cNpc',name:'伊万 · Иван',voice:'ivan',tail:'tr',pos:{right:'2%',top:'2%'}},ming:{el:'#cMing',name:'王小明 · Сяомин',voice:'ming',tail:'tc',pos:{left:'24%',right:'24%',top:'2%',maxWidth:'none',textAlign:'center'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'10%'}}});
+  guide('#pGuide','dolly','Вечер. На балкон пришёл Сяомин — твой одноклассник.');
+  walkIn('#cMe','6%',1300);walkIn('#cNpc','66%',1300);act(()=>walkTo('#cMing','30%',1300),1400);
+  say('npc',L('他是你的朋友吗？','Tā shì nǐ de péngyou ma?','Он твой друг?'));
+  act(()=>build({mist:N.mist,npc:'#cNpc',line:L('是，他是我的朋友。','Shì, tā shì wǒ de péngyou.','Да, он мой друг.'),task:'Ответь: «Да, он мой друг»',hint:'Мой = 我的.',target:'是他是我的朋友',accept:['是他是我的朋友','他是我的朋友'],tiles:['是','他','是','我','的','朋友','她','吗'],
+    why:a=>/的我/.test(a)?{m:'的 стоит после владельца: <b>我的</b>.',tag:'de'}:a.includes('她')?{m:'Сяомин — он: <b>他</b>.',tag:'ta'}:a.includes('吗')?{m:'Это ответ — 吗 не нужен.',tag:'ma'}:!a.includes('的')?{m:'«Мой» = <b>我的</b>.',tag:'de'}:{m:'Порядок: <b>他 + 是 + 我的朋友</b>.',tag:'de'},onDone:f2}));
 }
-function n2(){
-  act(()=>{spot('#cFar',false);walkTo('#cFar','112%',1500)});
-  act(()=>walkTo('#cMing','30%',1300),1300);
-  act(()=>{guide('#pGuide','dolly','А вот и Сяомин! Познакомь его с Ёнмином.')});
-  act(()=>build({mist:N.mist,npc:'#cNpc',line:L('他是我的朋友。','Tā shì wǒ de péngyou.','Он мой друг.'),task:'Скажи: «Он мой друг»',hint:'Представь Сяомина: «Он <b>мой</b> друг» (мой = 我的).',target:'他是我的朋友',accept:['他是我的朋友'],tiles:['他','是','我','的','朋友','她','吗'],
-    why:a=>/的我/.test(a)?{m:'的 стоит после владельца: <b>我的</b> = мой.',tag:'de'}:a.includes('她')?{m:'Сяомин — парень: <b>他</b>.',tag:'ta'}:a.includes('吗')?{m:'Это не вопрос — 吗 не нужен.',tag:'ma'}:!a.includes('的')?{m:'«Мой» = <b>我的</b>. Не забудь 的!',tag:'de'}:{m:'Порядок: <b>他 + 是 + 我的 + 朋友</b>.',tag:'de'},onDone:n3}));
-}
-function n3(){
+function f2(){
   say('npc',T.liQ);
-  say('ming',L('我是上海人。','Wǒ shì Shànghǎirén.','Я из Шанхая (я шанхаец).'));
-  act(()=>{guide('#pGuide','love','Ёнмин спросил «你是哪里人？», а Сяомин ответил «我是上海人». Что это значит?');
-    options($('#pCtl'),shuffle([{zh:'Он из Шанхая',ok:1},{zh:'Он живёт в Пекине'},{zh:'Он американец'}]).map(x=>({zh:x.zh,act:b=>{
-      if(x.ok){$('#pCtl').innerHTML='';fx.ok();guide('#pGuide','dolly','Верно! <b>哪里人</b> — «из какого места», а <b>哪国人</b> — «из какой страны». 上海人 — человек из Шанхая.','good');setTimeout(n4,2200);return}
-      b.classList.add('wrong');fx.bad();if(!N.q){N.q=1;N.mist.push({txt:`上海人 = из Шанхая: ${G('выбрала','выбрал')} «${x.zh}»`,tag:'nali'})}guide('#pGuide','love','上海 — Шанхай, 人 — человек. Значит…','bad')}})),15)});
+  say('ming',L('我是上海人。你呢？','Wǒ shì Shànghǎirén. Nǐ ne?','Я из Шанхая. А ты?'));
+  say('npc',L('我是莫斯科人。我也住在上海。','Wǒ shì Mòsīkērén. Wǒ yě zhù zài Shànghǎi.','Я из Москвы. Я тоже живу в Шанхае.'));
+  act(()=>{guide('#pGuide','love','Где <b>живёт</b> Иван сейчас?');
+    options($('#pCtl'),shuffle([{zh:'В Шанхае',py:'住在上海',ok:1},{zh:'В Москве',py:'莫斯科人'},{zh:'Не сказал',py:'不知道'}]).map(x=>({zh:x.zh,py:x.py,act:b=>{
+      if(x.ok){$('#pCtl').innerHTML='';fx.ok();guide('#pGuide','dolly','Верно! 莫斯科人 — он <b>родом</b> из Москвы, а 住在上海 — <b>живёт</b> в Шанхае.','good');setTimeout(f3,2300);return}
+      b.classList.add('wrong');fx.bad();if(!N.q){N.q=1;N.mist.push({txt:`莫斯科人 vs 住在上海: ${G('выбрала','выбрал')} «${x.zh}»`,tag:'nali'})}guide('#pGuide','love','哪里人 — откуда родом, 住在 — где живёт сейчас. Послушай ещё раз.','bad')}})),18)});
 }
-function n4(){
-  say('npc',T.rsn);
-  act(()=>{guide('#pGuide','love','Ёнмин рад знакомству. Ответь ему тем же!');
-    choose('认识你很高兴！',[T.rsn,T.bzd,T.bye],0,{tag:'greet',mist:N.mist,npc:'#cNpc',shadow:true,why:(l,i)=>i===1?'我不知道 — «я не знаю», здесь не подходит. Ответь: 认识你很高兴！':'再见 — прощание. Ответь: 认识你很高兴！',onOk:()=>{
-      act(()=>{emote($('#cNpc'),'heart');emote($('#cMing'),'heart')});act(()=>results('friend',N.mist,'Глава 2 пройдена! У тебя появились друзья со всего мира. Дальше — глава 3 «Китайский друг».'),900)}})});
+function f3(){
+  say('ming',L('再见！','Zàijiàn!','Пока!'));
+  act(()=>choose('再见！',[T.bye,T.hi,T.bzd],0,{tag:'greet',mist:N.mist,npc:'#cMing',why:l=>l===T.hi?'你好 — при встрече.':'Он прощается. Ответь: 再见！',onOk:()=>{
+    act(()=>{emote($('#cNpc'),'heart');emote($('#cMing'),'heart')});act(()=>results('friend',N.mist,'Глава 2 пройдена! Дальше — глава 3 «Китайский друг».'),900)}}));
 }
 
 /* ================= router ================= */
-const TRIP={dorm:['taxi',{zh:'去宿舍',ru:'Едем в общежитие'}],hall:['walk',{zh:'国旗',ru:'Идём по коридору'}],party:['walk',{zh:'派对',ru:'Идём на вечеринку'}],map:['walk',{zh:'住在哪里',ru:'Идём к карте мира'}],friend:['walk',{zh:'朋友',ru:'Вечеринка продолжается'}]};
-function openStop(id,again){const f=({dorm:startDorm,hall:startHall,party:startParty,map:startMap,friend:startFriend})[id];if(again){f();return}const t=TRIP[id];stopVoice();trip(t[0],t[1],f)}
+const TRIP={dorm:['taxi',{zh:'去宿舍',ru:'Едем в общежитие'}],party:['walk',{zh:'派对',ru:'Идём на вечеринку'}],rooms:['walk',{zh:'房间',ru:'Возвращаемся в коридор'}],friend:['walk',{zh:'阳台',ru:'Выходим на балкон'}]};
+function openStop(id,again){const f=({dorm:startDorm,party:startParty,rooms:startRooms,friend:startFriend})[id];if(again){f();return}const t=TRIP[id];stopVoice();trip(t[0],t[1],f)}
 
 const ILL={
  dorm:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><rect width="200" height="140" fill="#dff5ea"/><rect x="40" y="14" width="120" height="30" rx="6" fill="#2b2a6b" stroke="#3b1a2e" stroke-width="3"/><text x="100" y="36" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="18" fill="#ffd34d">学生宿舍</text><rect x="30" y="84" width="140" height="56" fill="#c9844c" stroke="#3b1a2e" stroke-width="3"/><rect x="30" y="78" width="140" height="10" fill="#e8a46c" stroke="#3b1a2e" stroke-width="3"/><g transform="translate(120 50)"><circle r="6" fill="#ffd34d" stroke="#3b1a2e" stroke-width="2.5"/><path d="M5 0h18M17 0v6M21 0v5" stroke="#3b1a2e" stroke-width="3"/></g></svg>`,
- hall:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><rect width="200" height="140" fill="#fff3dc"/>${['cn','ru','us','jp','kr','gb'].map((f,i)=>`<g transform="translate(${10+(i%3)*64} ${16+Math.floor(i/3)*50}) scale(.9)">${FLAG[f]}<rect width="60" height="40" fill="none" stroke="#3b1a2e" stroke-width="2.5"/></g>`).join('')}<rect y="118" width="200" height="22" fill="#c98a52"/></svg>`,
+ rooms:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><rect width="200" height="140" fill="#fff3dc"/>${['cn','ru','us','jp','kr','gb'].map((f,i)=>`<g transform="translate(${10+(i%3)*64} ${16+Math.floor(i/3)*50}) scale(.9)">${FLAG[f]}<rect width="60" height="40" fill="none" stroke="#3b1a2e" stroke-width="2.5"/></g>`).join('')}<rect y="118" width="200" height="22" fill="#c98a52"/></svg>`,
  party:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><rect width="200" height="140" fill="#7c5cc9"/><path d="M0 14Q100 40 200 14" stroke="#3b1a2e" stroke-width="2" fill="none"/>${[20,50,80,110,140,170].map((x,i)=>`<circle cx="${x}" cy="${20+Math.sin(i)*5+6}" r="6" fill="${['#ffd34d','#ff4f9a','#19b9cc'][i%3]}" stroke="#3b1a2e" stroke-width="2"/>`).join('')}<g stroke="#3b1a2e" stroke-width="2.5"><ellipse cx="40" cy="70" rx="14" ry="18" fill="#ff4f9a"/><ellipse cx="160" cy="66" rx="13" ry="17" fill="#19b9cc"/></g><text x="100" y="86" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="22" fill="#fff">派对</text><rect y="110" width="200" height="30" fill="#6b56a8"/></svg>`,
- map:`<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="#8fd6f5"/><g fill="#7fd48f" stroke="#3b1a2e" stroke-width="5">${CONT.map(p=>`<path d="M${p.map(q=>PROJ(q).map(v=>v.toFixed(0)).join(' ')).join('L')}Z"/>`).join('')}</g><g fill="#ec3b46" stroke="#3b1a2e" stroke-width="4">${['伦敦','北京','上海','墨尔本'].map(n=>{const [x,y]=PROJ(CITY[n].ll);return `<circle cx="${x}" cy="${y}" r="12"/>`}).join('')}</g></svg>`,
+ _map:`<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="#8fd6f5"/><g fill="#7fd48f" stroke="#3b1a2e" stroke-width="5">${CONT.map(p=>`<path d="M${p.map(q=>PROJ(q).map(v=>v.toFixed(0)).join(' ')).join('L')}Z"/>`).join('')}</g><g fill="#ec3b46" stroke="#3b1a2e" stroke-width="4">${['伦敦','北京','上海','墨尔本'].map(n=>{const [x,y]=PROJ(CITY[n].ll);return `<circle cx="${x}" cy="${y}" r="12"/>`}).join('')}</g></svg>`,
  friend:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><rect width="200" height="140" fill="#3d2a6b"/><g fill="#ff4f9a" stroke="#3b1a2e" stroke-width="3"><path d="M70 60c-10-14-30-4-20 12l20 18 20-18c10-16-10-26-20-12z"/><path d="M130 60c-10-14-30-4-20 12l20 18 20-18c10-16-10-26-20-12z" fill="#19b9cc"/></g><text x="100" y="124" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="22" fill="#fff">朋友</text></svg>`
 };
 

@@ -776,11 +776,11 @@ function gamesList(){
     <div class="gbody"><div class="gtl"><div><div class="zh">上海</div><small>Путь в Китай · глава 1 «Прилёт»</small></div><span class="gtag">Уроки 1–3</span></div>
     ${t1?`<div class="gst">${T1.map(([id,ru])=>`<span>${ru} ${starStr(b1[id]||0)}</span>`).join("")}</div>
     <a class="gplay2" href="/trip1/">${tot1?`Играть дальше · ${tot1} из 12 ★`:"Играть →"}</a>`:`<div class="glk">🔒 Откроется после уроков 1–3 — учитель откроет игру</div>`}</div></div>`;
-  const t2=!!ST.games.trip2,b2=(ST.gres.trip2||{}).best||{},T2=[["dorm","Вахта"],["hall","Флаги"],["party","Вечеринка"],["map","Карта"],["friend","Друг"]],tot2=T2.reduce((a,[id])=>a+(b2[id]||0),0);
+  const t2=!!ST.games.trip2,b2=(ST.gres.trip2||{}).best||{},T2=[["dorm","Ключ"],["party","Иван"],["rooms","Соседи"],["friend","Друзья"]],tot2=T2.reduce((a,[id])=>a+(b2[id]||0),0);
   const trip2=`<div class="gc${t2?"":" lock"}"><a class="gart" ${t2?'href="/trip2/"':''} aria-label="Путь в Китай: Общежитие"><svg viewBox="0 0 400 132" preserveAspectRatio="xMidYMid slice"><rect width="400" height="132" fill="#7c5cc9"/><path d="M0 20Q200 60 400 20" stroke="#3a1f2b" stroke-width="2" fill="none"/>${[30,80,130,180,230,280,330,380].map((x,i)=>`<circle cx="${x}" cy="${30+Math.sin(i)*8}" r="7" fill="${["#ffd34d","#ff5fa2","#19b9cc"][i%3]}" stroke="#3a1f2b" stroke-width="2"/>`).join("")}<g stroke="#3a1f2b" stroke-width="2.5"><rect x="60" y="62" width="48" height="32" fill="#de2910"/><rect x="130" y="62" width="48" height="32" fill="#fff"/><rect x="130" y="72.7" width="48" height="10.6" fill="#0039a6"/><rect x="130" y="83.3" width="48" height="10.7" fill="#d52b1e"/><rect x="200" y="62" width="48" height="32" fill="#fff"/><circle cx="224" cy="78" r="9" fill="#bc002d" stroke="none"/><rect x="270" y="62" width="48" height="32" fill="#012169"/></g><rect y="112" width="400" height="20" fill="#6b56a8"/></svg></a>
     <div class="gbody"><div class="gtl"><div><div class="zh">宿舍</div><small>Путь в Китай · глава 2 «Общежитие»</small></div><span class="gtag">Урок 4</span></div>
     ${t2?`<div class="gst">${T2.map(([id,ru])=>`<span>${ru} ${starStr(b2[id]||0)}</span>`).join("")}</div>
-    <a class="gplay2" href="/trip2/">${tot2?`Играть дальше · ${tot2} из 15 ★`:"Играть →"}</a>`:`<div class="glk">🔒 Откроется после урока 4 — учитель откроет игру</div>`}</div></div>`;
+    <a class="gplay2" href="/trip2/">${tot2?`Играть дальше · ${tot2} из 12 ★`:"Играть →"}</a>`:`<div class="glk">🔒 Откроется после урока 4 — учитель откроет игру</div>`}</div></div>`;
   const cards=[[t1,trip],[t2,trip2],[st,street]];
   $("gamesList").innerHTML=cards.filter(c=>c[0]).map(c=>c[1]).join("")+cards.filter(c=>!c[0]).map(c=>c[1]).join("");
 }
