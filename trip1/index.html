@@ -240,7 +240,7 @@ body.nohint .py,body.nohint .ru{display:none!important}
 .tw svg{width:100%;height:100%;display:block}
 .tw.l{animation:twl 3s linear infinite}.tw.r{animation:twr 4.5s linear infinite}
 @keyframes twl{from{left:105%}to{left:-25%}}@keyframes twr{from{left:-25%}to{left:105%}}
-.tcar{position:absolute;left:50%;bottom:4%;width:min(56cqw,70cqh);transform:translateX(-50%);z-index:5;animation:carb2 .25s ease-in-out infinite}
+.tcar{position:absolute;left:50%;bottom:3%;width:min(92cqw,78cqh);transform:translateX(-50%);z-index:5;animation:carb2 .25s ease-in-out infinite}
 .tcar svg{width:100%;height:auto;display:block}.tcar .wh{animation:spin .3s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes carb2{50%{transform:translateX(-50%) translateY(-2%)}}
 .t-plane{background:linear-gradient(#5fc4ff,#cfefff 60%,#fff3e0)}
@@ -281,6 +281,8 @@ body.nohint .py,body.nohint .ru{display:none!important}
 .kboard small{display:block;color:#ffd34d;font-weight:700;font-size:max(11px,2.2cqw);margin-bottom:.4cqh}
 .kboard .kr{display:flex;justify-content:space-between;gap:8px;border-bottom:2px dashed rgba(255,255,255,.4);padding:.3cqh 0;font-size:max(12px,2.6cqw)}
 .kboard .kr b{font-size:1.3em;color:#fff}.kboard .kr.pop b{animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
+
+.t-taxi .tw{bottom:23%;height:min(19cqh,27cqw);z-index:2;opacity:.9}
 </style>
 
 <!-- side / guide / controls -->
@@ -1179,7 +1181,7 @@ function startTaxi(){
   const dec1=[mine[1],mine[0],mine[2]],dec2=[mine[0],mine[1],mine[2]===9?8:mine[2]+1];
   const cars=shuffle([dec1,dec2]);cars.splice(1+Math.floor(Math.random()*2),0,mine);
   X={mist:[],mine,cars,ci:0,phone:digs(8)};beginStop(X.mist);
-  setupPlay('出租车','Остановка 2 · Такси','',BG_TAXI+`<div class="sms" id="tMsg"><small>📱 Сообщение от школы</small><b>你的出租车：<span class="zh">沪A·${zhD(mine)}</span></b><b>学校电话：<span class="zh">${zhD(X.phone)}</span></b></div><div class="car" id="taxi" style="left:110%;top:47%;width:46%">${TAXI_SVG}<span class="plate">沪A·<i></i></span></div>`+chDiv('cDrv','left:76%;top:34%;height:58%',person(NPC.driver))+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg({bag:1}),10),
+  setupPlay('出租车','Остановка 2 · Такси','',BG_TAXI+`<div class="sms" id="tMsg"><small>📱 Сообщение от школы</small><b>你的出租车：<span class="zh">沪A·${zhD(mine)}</span></b><b>学校电话：<span class="zh">${zhD(X.phone)}</span></b></div><div class="car" id="taxi" style="left:110%;top:38%;width:62%">${TAXI_SVG}<span class="plate">沪A·<i></i></span></div>`+chDiv('cDrv','left:62%;top:48%;height:48%',person(NPC.driver),12)+chDiv('cMe','left:-30%;top:48%;height:48%',meSvg({bag:1}),13),
     {driver:{el:'#cDrv',name:'师傅 · таксист',voice:'driver',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'12%'}}});
   $('#cDrv').classList.add('gone');tBar();
   guide('#pGuide','dolly','Школа прислала номер твоего такси. Найди его!');
@@ -1188,7 +1190,7 @@ function startTaxi(){
 function tBar(){$('#mbar').innerHTML=`<b class="lbl">任务</b><span>${X.found?'Дай водителю телефон школы':'Найди своё такси'}</span><span class="mi">沪A·${zhD(X.mine)}</span>`}
 function tCar(){
   const c=X.cars[X.ci],ok=c.join('')===X.mine.join('');hideBub();
-  act(()=>{$('#taxi .plate i').textContent=c.join('');$('#taxi').style.transition='none';$('#taxi').style.left='110%';void $('#taxi').offsetWidth;fx.honk();drive('#taxi','34%',1500)},1600);
+  act(()=>{$('#taxi .plate i').textContent=c.join('');$('#taxi').style.transition='none';$('#taxi').style.left='110%';void $('#taxi').offsetWidth;fx.honk();drive('#taxi','36%',1500)},1600);
   act(()=>{guide('#pGuide','love',`Номер этой машины — <b>${c.join('')}</b>. Это твоё такси (<b>${zhD(X.mine)}</b>)?`);
     options($('#pCtl'),[{zh:'是！ Моё',py:'shì',ok},{zh:'不是 · Не моё',py:'bú shì',ok:!ok}].map(x=>({zh:x.zh,py:x.py,act:b=>{
       if(x.ok){$('#pCtl').innerHTML='';fx.ok();
@@ -1231,7 +1233,7 @@ function tEnd(){
   act(()=>guide('#pGuide','dolly','Приехали к школе!'),1200);
   act(()=>choose('Скажи спасибо',[T.thx,T.bkq,T.mgx],0,{tag:'polite',mist:X.mist,npc:'#cDrv',why:l=>l===T.bkq?'不客气 — ответ на «спасибо».':'没关系 — ответ на извинение.',onOk:()=>{
     say('driver',T.bkqBye);
-    act(()=>{walkTo('#cMe','30%',900);walkTo('#cDrv','58%',700)},1000);
+    act(()=>{walkTo('#cMe','44%',1100);walkTo('#cDrv','70%',700)},1000);
     act(()=>{$('#cMe').classList.add('gone');$('#cDrv').classList.add('gone')},400);
     act(()=>{fx.honk();drive('#taxi','112%',1500)},1600);
     act(()=>results('taxi',X.mist,'Ты доехал(а) до школы!'),100)}}));
