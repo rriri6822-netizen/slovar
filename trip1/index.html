@@ -260,6 +260,27 @@ body.nohint .py,body.nohint .ru{display:none!important}
 .tlab small{display:block;font-weight:700;font-size:11px;color:var(--soft)}
 .stop[data-stop=airport] .ill{background:#bfe6ff}.stop[data-stop=taxi] .ill{background:#9fdcf5}.stop[data-stop=gate] .ill{background:#a9e9ff}.stop[data-stop=class] .ill{background:#fff3dc}.stop[data-stop=evening] .ill{background:#151a4a}
 @media (prefers-reduced-motion:reduce){.trip{display:none!important}}
+/* ---- «Прилёт» v2 ---- */
+#bub.ear .zh{filter:blur(8px);cursor:pointer}
+#bub.ear::before{content:"👂 слушай · нажми, чтобы увидеть";position:absolute;left:50%;bottom:-1.6em;transform:translateX(-50%);font:800 11px Nunito;color:var(--soft);white-space:nowrap}
+.pass{position:absolute;z-index:12;left:24%;top:5%;width:30%;min-width:150px;background:#7a1f3d;color:#ffd34d;border:4px solid var(--ink);border-radius:12px;padding:.6cqh 1cqw;box-shadow:0 5px 0 var(--ink);display:grid;grid-template-columns:34% 1fr;gap:0 6px;align-items:center;transform:rotate(-3deg)}
+.pass small{grid-column:1/-1;font-weight:900;font-size:max(10px,1.8cqw)}
+.pass .pph{background:#ffe9f2;border:2px solid var(--ink);border-radius:6px;aspect-ratio:1;overflow:hidden}.pass .pph svg{width:100%;height:100%;display:block}
+.pass dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 6px;font-weight:900;font-size:max(11px,2.2cqw)}.pass dt{color:#ffb8d6}.pass dd{margin:0;color:#fff}.pass dd.sm{font-size:.85em;color:#ffd34d}
+.pass .stamp{position:absolute;right:6%;bottom:6%;border:3px solid #ec3b46;color:#ec3b46;background:rgba(255,255,255,.85);border-radius:50%;width:32%;aspect-ratio:1;display:grid;place-items:center;text-align:center;font:900 max(11px,2cqw)/1.1 "Noto Sans SC";transform:rotate(-14deg);animation:popin .35s cubic-bezier(.3,1.8,.5,1)}
+.sms{position:absolute;z-index:12;left:3%;top:4%;width:44%;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:.6cqh 1.4cqw;box-shadow:0 5px 0 var(--ink)}
+.sms small{display:block;color:var(--soft);font-weight:800;font-size:max(10px,1.8cqw)}
+.sms b{display:block;font-size:max(12px,2.4cqw)}.sms b .zh{color:var(--pink-d);font-size:1.25em;letter-spacing:.04em}
+.car .plate{position:absolute;left:50%;bottom:30%;transform:translateX(-50%);background:#1f4fbf;color:#fff;border:3px solid var(--ink);border-radius:6px;padding:0 8px;font:900 max(13px,2.6cqw) Nunito;white-space:nowrap}
+.car .plate i{font-style:normal;letter-spacing:.06em}
+.kpad .kdisp{display:flex;justify-content:center;gap:4px;margin-bottom:8px;font:900 24px Nunito}
+.kpad .kdisp span{min-width:22px;text-align:center;border-bottom:3px solid #ccc;color:#bbb}.kpad .kdisp span.on{color:var(--ink);border-color:var(--pink)}
+.kpad .kkeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.kpad .kkeys .btn{min-height:48px;font-size:22px;padding:4px}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.kboard{position:absolute;z-index:8;left:9%;top:9%;width:47%;color:#fff;font-family:"Noto Sans SC"}
+.kboard small{display:block;color:#ffd34d;font-weight:700;font-size:max(11px,2.2cqw);margin-bottom:.4cqh}
+.kboard .kr{display:flex;justify-content:space-between;gap:8px;border-bottom:2px dashed rgba(255,255,255,.4);padding:.3cqh 0;font-size:max(12px,2.6cqw)}
+.kboard .kr b{font-size:1.3em;color:#fff}.kboard .kr.pop b{animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
 </style>
 
 <!-- side / guide / controls -->
@@ -342,7 +363,7 @@ body.nohint .keep .py,body.nohint .keep .ru{display:block!important}
   .bigtag{font-size:22px;padding:6px 4px 5px 18px}
   .steps span{font-size:11px;padding:1px}
 }
-@media (max-height:520px) and (min-aspect-ratio:1/1){#scr-start .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)!important;grid-template-rows:minmax(0,1fr)!important}.bld h1,.bld>.guide{display:none}.optgrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.oc svg{height:44px}#scr-map .wrap{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:auto minmax(0,1fr)!important}.play{grid-template-columns:minmax(0,1fr) clamp(250px,42vw,360px)!important;grid-template-rows:minmax(0,1fr)!important}.side{max-height:none!important}.hud .ttl{display:none}.cnote{display:none}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){#scr-start .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)!important;grid-template-rows:minmax(0,1fr)!important}.bld h1,.bld>.guide{display:none}.optgrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.oc svg{height:44px}#scr-map .wrap{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:auto minmax(0,1fr)!important}.play{grid-template-columns:minmax(0,1fr) clamp(250px,42vw,360px)!important;grid-template-rows:minmax(0,1fr)!important}.side{max-height:none!important}.hud .ttl{display:none}.cnote{display:none}}
 @media (max-width:820px),(max-aspect-ratio:1/1){.guide img{width:46px;height:38px}.guide p{font-size:14px}.opt{min-height:44px;padding:3px 10px}.opt .zh{font-size:16px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:46px;min-width:42px}.tile .zh{font-size:19px}.cnote{display:none}}
 </style>
 
@@ -388,7 +409,7 @@ body.nohint .keep .py,body.nohint .keep .ru{display:block!important}
 
 <!-- ================= MAP ================= -->
 <style>
-#scr-map .wrap{height:100%;width:100%;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
+#scr-map .wrap{height:100%;width:100%;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
 .mhead{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px 12px;box-shadow:0 3px 0 var(--ink)}
 .mhead .av{width:52px;height:52px}
 .mhead h2{margin:0;font-family:"ZCOOL KuaiLe";font-weight:400;font-size:clamp(20px,3vw,30px);line-height:1.05}
@@ -776,7 +797,7 @@ function scRun(){const f=SC.q.shift();if(!f){SC.busy=false;$('#pCtl').classList.
 function push(f){SC.q.push(f);if(!SC.busy)scRun()}
 function say(who,l){push(done=>{
   const s=SC.sp[who],bub=$('#bub');if(!bub)return done();
-  bub.className='bubble '+s.tail;bub.removeAttribute('style');Object.assign(bub.style,s.pos);
+  bub.className='bubble '+s.tail+(who!=='me'&&P.mode==='master'?' ear':'');bub.removeAttribute('style');Object.assign(bub.style,s.pos);
   bub.innerHTML='';const w=mk('div','who');w.innerHTML=SPK;w.append(s.name);bub.append(w,mk('div','zh',l.zh),mk('div','py',l.py),mk('div','ru',l.ru||''));
   void bub.offsetWidth;bub.classList.add('show');
   const v=who==='me'?meV():VO[s.voice];SC.last={t:l.say||l.zh,v};
@@ -901,7 +922,7 @@ function payFlow(who,total,wallet,mist,after){
 
 /* ================= results ================= */
 const TIPS={time:'Скорость: в «Мастере» отвечай, пока идёт таймер',greet:'Приветствия: 你好！ — при встрече, 再见！ — при прощании, 老师好！ — учителю',tone:'Тоны: слушай, куда идёт голос — ровно (ā), вверх (á), вниз-вверх (ǎ), резко вниз (à)',sound:'Звуки: q — «ць», x — «сь», j — «дзь», r — между «ж» и «р», zh/ch/sh',num:'Числа 1–10: 一 二 三 四 五 六 七 八 九 十 (八 ≠ 人 ≠ 入)',name:'Знакомство: 你叫什么名字？ — 我叫…',xing:'姓 — фамилия, 叫 — имя. В Китае фамилия первая: 王小明 = Ван + Сяомин',order:'Порядок слов: 你叫什么名字？ · 认识你很高兴 · 我是学生',ma:'吗 — в конце вопроса «да/нет»; в ответе и в вопросе с 什么 吗 не нужен',bu:'不 ставится перед 是: 我不是老师',shi:'是 / 不是: 他是学生 — 他不是老师',ta:'他 — он, 她 — она (читаются одинаково: tā)',de:'的 — «чей»: 我的老师 = мой учитель (владелец + 的 + кто)',ne:'呢 — «а ты?»: 我是学生，你呢？',polite:'Вежливые фразы: 谢谢 → 不客气; 对不起 → 没关系',hen:'你好吗？ — 我很好，谢谢！'};
-const STOPS=[{id:'airport',zh:'机场',ru:'Аэропорт'},{id:'taxi',zh:'出租车',ru:'Такси'},{id:'gate',zh:'学校门口',ru:'У ворот школы'},{id:'class',zh:'教室',ru:'Класс'},{id:'evening',zh:'外滩',ru:'Вечер',bonus:1}];
+const STOPS=[{id:'airport',zh:'机场',ru:'Паспорт'},{id:'taxi',zh:'出租车',ru:'Такси'},{id:'class',zh:'教室',ru:'Китайское имя'},{id:'evening',zh:'外滩',ru:'Вечер',bonus:1}];
 function totalStars(){return Object.values(P.stars).reduce((a,r)=>a+(r.s||0),0)}
 function updHud(){$('#starsN').textContent=totalStars()}
 function results(stopId,mist,extra,wardHtml){
@@ -1054,7 +1075,7 @@ const BG_GATE=`<svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="none" 
 </svg><style>.drift{animation:drift 30s linear infinite}@keyframes drift{50%{transform:translateX(40px)}}</style>`;
 const BG_CLASS=`<svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><rect width="800" height="600" fill="#fff3dc"/><rect y="330" width="800" height="120" fill="#ffe0b8"/><path d="M0 330H800" stroke="#3b1a2e" stroke-width="4"/>
 <g stroke="#3b1a2e" stroke-width="6"><rect x="60" y="50" width="420" height="230" rx="8" fill="#2f5d4a"/><rect x="60" y="280" width="420" height="14" fill="#a0603a"/></g>
-<g font-family="ZCOOL KuaiLe,Noto Sans SC" fill="#fff" opacity=".92"><text x="270" y="110" text-anchor="middle" font-size="44">中文课</text><text x="100" y="170" font-size="30">你好！我是学生。</text><text x="100" y="220" font-size="30">他 · 她 · 的 · 呢</text><text x="100" y="262" font-size="22" fill="#ffd34d">tā · tā · de · ne</text></g>
+
 <g stroke="#3b1a2e" stroke-width="6"><rect x="560" y="60" width="200" height="200" fill="#8fe0ff"/></g><g transform="translate(565 130) scale(.24)" opacity=".85">${SKYLINE('#b6c8f0','#fff3a8')}</g><path d="M660 60V260M560 160H760" stroke="#3b1a2e" stroke-width="6"/>
 <g transform="translate(520 34)" stroke="#3b1a2e" stroke-width="4"><circle r="20" fill="#fff"/><path d="M0 0V-12M0 0L9 5" stroke-width="3"/></g>
 <rect y="450" width="800" height="150" fill="#c98a52"/><path d="M0 500H800M0 555H800M100 450V500M260 500V555M420 450V500M600 500V555M740 450V500" stroke="#a0693a" stroke-width="4"/>
@@ -1093,6 +1114,7 @@ function build(o){
   guide('#pGuide','love',o.hint);
   cubes($('#pCtl'),{task:o.task,target:o.target,accept:o.accept||[o.target],tiles:o.tiles,why:o.why,onWrong:cubeWrong(o.mist,o.line.zh,o.npc),onDone:()=>{(o.noShadow?x=>say('me',x):sayShadow)(o.line);act(()=>o.onDone&&o.onDone())}});
 }
+$('#bub')&&$('#bub').addEventListener('click',e=>{if(!e.target.closest('.who svg'))$('#bub').classList.remove('ear')});
 function hideBub(){const b=$('#bub');if(b)b.classList.remove('show')}
 const strip=s=>s.replace(/[，。！？,.!?\s]/g,'');
 
@@ -1111,223 +1133,175 @@ function trip(kind,lab,cb){
   o.onclick=()=>{ac();end()};const tt=setTimeout(end,kind==='plane'?3800:2900);
 }
 
-/* ================= STOP 1: AIRPORT (тоны и звуки) ================= */
+/* ================= STOP 1: PASSPORT CONTROL (уроки 2–3) ================= */
 let A={};
+function passCard(stamp){return `<div class="pass${stamp?' st':''}" id="pass"><small>护照 · Паспорт</small><div class="pph">${crop(P.look,'14 4 112 124')}</div><dl><dt>名字</dt><dd>${esc(P.name)}</dd><dt></dt><dd class="sm">${G('студентка','студент')}</dd></dl>${stamp?'<b class="stamp">入境<br>上海</b>':''}</div>`}
 function startAirport(){
-  A={mist:[],items:shuffle(AIR).slice(0,8),i:0};beginStop(A.mist);
-  setupPlay('机场','Остановка 1 · Аэропорт','',BG_AIRPORT+'<div class="board" id="aBoard"><small>上海浦东机场 · Аэропорт Пудун</small><div class="zh">欢迎</div></div>'+chDiv('cOff','left:70%;top:24%;height:56%',person(NPC.officer))+BOOTH+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg({bag:1}),10),
-    {officer:{el:'#cOff',name:'边检 · пограничник',voice:'officer',tail:'tr',pos:{right:'2%',top:'2%'}},annc:{el:'#aBoard',name:'广播 · объявление',voice:'annc',tail:'tc',pos:{left:'20%',right:'20%',top:'30%',maxWidth:'none',textAlign:'center'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'12%'}}});
-  aBar();guide('#pGuide','dolly','Самолёт приземлился в Шанхае! Идём к паспортному контролю…');
+  A={mist:[]};beginStop(A.mist);
+  setupPlay('机场','Остановка 1 · Паспортный контроль','<b class="lbl">任务</b><span>Пройди паспортный контроль</span>',BG_AIRPORT+passCard(false)+chDiv('cOff','left:70%;top:24%;height:56%',person(NPC.officer))+BOOTH+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg({bag:1}),10),
+    {officer:{el:'#cOff',name:'边检 · пограничник',voice:'officer',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'12%'}}});
+  guide('#pGuide','dolly','Ты в Шанхае! Сначала — паспортный контроль.');
   walkIn('#cMe','6%',1500);
   say('officer',T.hi);
-  act(()=>{guide('#pGuide','love','Ты в Шанхае! Пограничник здоровается с тобой. Ответь ему.');
-    choose('你好！',[T.hi,T.bye,T.thx],0,{tag:'greet',mist:A.mist,npc:'#cOff',why:l=>l===T.bye?'再见 — «до свидания». При встрече говорят 你好！':'谢谢 — «спасибо». При встрече говорят 你好！',onOk:()=>{act(()=>emote($('#cOff'),'heart'));act(aRound,300)}})});
+  act(()=>choose('你好！',[T.hi,T.bye,T.bkq],0,{tag:'greet',mist:A.mist,npc:'#cOff',why:l=>l===T.bye?'再见 — прощание.':'不客气 — «не за что».',onOk:a2}));
 }
-function aBar(){$('#mbar').innerHTML=`<b class="lbl">任务</b><span>Объявления: выбери пиньинь</span><span class="mi">${A.i}/${A.items.length}</span><span class="mi">тоны ā á ǎ à</span>`}
-function aRound(){
-  if(A.i>=A.items.length){aEnd();return}
-  const it=A.items[A.i];A.tries=0;A.lock=false;aBar();hideBub();
-  $('#aBoard').innerHTML=`<small>广播 · объявление ${A.i+1}/${A.items.length}</small><div class="zh">${it.w}</div><div class="py">?</div>`;
-  $('#aBoard').classList.remove('ok');void $('#aBoard').offsetWidth;$('#aBoard').classList.add('pulse');
-  fx.ding();
-  push(done=>setTimeout(()=>speak(it.w,VO.annc,done),600));
-  act(()=>{
-    guide('#pGuide','love',A.i?'Какое слово прозвучало? Выбери правильный пиньинь.':'Слушай объявления в аэропорту! Выбери, как это слово пишется пиньинем. Следи за <b>тоном</b> (ā á ǎ à) и <b>первым звуком</b>.');
-    const opts=shuffle([[it.py,null],...it.bad]);
-    options($('#pCtl'),opts.map(([py,tag])=>({zh:py,cls:'pyo',act:b=>aPick(b,it,py,tag)})),14);
-    const rp=mk('button','btn white','▶ Послушать ещё раз');rp.style.width='100%';rp.style.marginTop='8px';rp.onclick=()=>{ac();speak(it.w,VO.annc)};$('#pCtl').appendChild(rp);
-  });
+function a2(){
+  say('officer',T.nameQ);
+  act(()=>{guide('#pGuide','love','Пограничник сверяет паспорт.');
+    choose('你叫什么名字？',[T.myName(),T.woXs,T.niNe],0,{tag:'name',mist:A.mist,npc:'#cOff',why:l=>l===T.niNe?'你呢 — «а ты?». Спросили твоё имя.':'Спросили имя, а не кто ты.',onOk:a3})});
 }
-function aPick(b,it,py,tag){
-  if(A.lock)return;
-  if(!tag){A.lock=true;timerStop();b.classList.add('main');fx.ok();sparkle(50,14);
-    $('#aBoard').classList.add('ok');$('#aBoard').querySelector('.py').textContent=it.py;
-    guide('#pGuide','dolly',`${pick(['Верно!','Да! 对！','Отлично! 很好！'])} <b>${it.w}</b> ${it.py} — «${it.ru}».`,'good');
-    speak(it.w,VO.annc);A.i++;setTimeout(aRound,1700);return}
-  b.classList.add('wrong');fx.bad();A.tries++;
-  if(A.tries===1)A.mist.push({txt:`${it.w}: ${G('выбрала','выбрал')} ${py}, правильно ${it.py}`,tag});
-  const msg=tag==='tone'?`Звук правильный, но <b>тон</b> другой. Послушай, куда идёт голос: ровно, вверх, вниз-вверх или резко вниз?`:`Тон похож, но <b>звук</b> другой. Послушай начало слова ещё раз.`;
-  if(A.tries>=2){A.lock=true;timerStop();$('#aBoard').querySelector('.py').textContent=it.py;$('#aBoard').classList.add('ok');guide('#pGuide','love',`Правильно: <b>${it.it||it.w} — ${it.py}</b>. Запомни!`,'bad');speak(it.w,VO.annc);A.i++;setTimeout(aRound,2400);return}
-  guide('#pGuide','love',msg,'bad');setTimeout(()=>speak(it.w,VO.annc),500);
+function a3(){
+  say('officer',L('你是安娜吗？','Nǐ shì Ānnà ma?','Ты Анна?'));
+  act(()=>build({mist:A.mist,npc:'#cOff',line:L('我不是安娜。','Wǒ bú shì Ānnà.','Я не Анна.'),task:'Ответь: «Я не Анна»',hint:'Он перепутал тебя с пассажиркой перед тобой!',target:'我不是安娜',tiles:['我','不','是','安娜','吗','叫'],
+    why:a=>/是不/.test(a)?{m:'不 ставится <b>перед</b> 是: <b>不是</b>.',tag:'bu'}:a.includes('吗')?{m:'Это ответ — 吗 не нужен.',tag:'ma'}:a.includes('叫')?{m:'«Я не Анна» — 我<b>不是</b>安娜.',tag:'bu'}:{m:'Порядок: <b>我 + 不是 + 安娜</b>.',tag:'bu'},onDone:a4}));
 }
-function aEnd(){
-  $('#pCtl').innerHTML='';$('#aBoard').innerHTML='<small>上海浦东机场</small><div class="zh">欢迎！</div><div class="py">Добро пожаловать!</div>';
-  act(()=>guide('#pGuide','dolly','Все объявления разобраны! Пограничник возвращает паспорт.','good'));
-  say('officer',T.thxBye);
-  act(()=>choose('谢谢！再见！',[T.bye,T.hi,T.sorry],0,{tag:'greet',mist:A.mist,npc:'#cOff',why:l=>l===T.hi?'你好 — при встрече. Когда уходишь — 再见！':'对不起 — «извините». Попрощайся: 再见！',onOk:()=>{walkIn('#cMe','112%',1500);act(()=>results('airport',A.mist,`${G('Ты прошла','Ты прошёл')} паспортный контроль!`),200)}}));
+function a4(){
+  say('officer',T.sorry2);
+  act(()=>choose('对不起！',[T.mgx,T.bkq,T.thx],0,{tag:'polite',mist:A.mist,npc:'#cOff',why:l=>l===T.bkq?'不客气 — ответ на «спасибо». На извинение: 没关系！':'谢谢 — «спасибо». На извинение: 没关系！',onOk:a5}));
+}
+function a5(){
+  say('officer',T.xsQ);
+  act(()=>choose('你是学生吗？',[L('是，我是学生。','Shì, wǒ shì xuésheng.','Да, я студент.'),T.woLs,L('我是学生吗？','Wǒ shì xuésheng ma?','(вопрос вместо ответа)')],0,{tag:'shi',mist:A.mist,npc:'#cOff',why:(l,i)=>i===1?'Ты приехал(а) учиться — ты студент!':'吗 делает фразу вопросом. В ответе 吗 не нужен.',onOk:a6}));
+}
+function a6(){
+  act(()=>{const p=$('#pass');p.outerHTML=passCard(true);fx.ok();fx.bump()},900);
+  say('officer',L('好。再见！','Hǎo. Zàijiàn!','Хорошо. До свидания!'));
+  act(()=>choose('再见！',[T.thxBye,T.hi,T.sorry],0,{tag:'greet',mist:A.mist,npc:'#cOff',why:l=>l===T.hi?'你好 — при встрече.':'对不起 — «извините».',onOk:()=>{walkIn('#cMe','112%',1500);act(()=>results('airport',A.mist,'Паспорт со штампом — добро пожаловать в Китай!'),100)}}));
 }
 
 /* ================= STOP 2: TAXI (числа 1–10) ================= */
 let X={};
+const digs=n=>Array.from({length:n},()=>1+Math.floor(Math.random()*9));
+const zhD=a=>a.map(d=>NUMZH[d]).join('');
 function startTaxi(){
-  const r=Array.from({length:10},(_,i)=>i+1),pl=k=>shuffle(r).slice(0,k);
-  X={mist:[],i:0,bags:0,rounds:[...pl(4).map(n=>({k:'ear',n})),...pl(3).map(n=>({k:'read',n})),...pl(3).map(n=>({k:'write',n}))]};beginStop(X.mist);
-  setupPlay('出租车','Остановка 2 · Такси','',BG_TAXI+`<div class="led2" id="tMeter"><small>出租车 · 沪A</small><b>— —</b></div><div class="bags" id="tBags"></div><div class="car" id="taxi" style="left:110%;top:47%;width:46%">${TAXI_SVG}</div>`+chDiv('cDrv','left:76%;top:34%;height:58%',person(NPC.driver))+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg({bag:1}),10),
+  const mine=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3);
+  const dec1=[mine[1],mine[0],mine[2]],dec2=[mine[0],mine[1],mine[2]===9?8:mine[2]+1];
+  const cars=shuffle([dec1,dec2]);cars.splice(1+Math.floor(Math.random()*2),0,mine);
+  X={mist:[],mine,cars,ci:0,phone:digs(8)};beginStop(X.mist);
+  setupPlay('出租车','Остановка 2 · Такси','',BG_TAXI+`<div class="sms" id="tMsg"><small>📱 Сообщение от школы</small><b>你的出租车：<span class="zh">沪A·${zhD(mine)}</span></b><b>学校电话：<span class="zh">${zhD(X.phone)}</span></b></div><div class="car" id="taxi" style="left:110%;top:47%;width:46%">${TAXI_SVG}<span class="plate">沪A·<i></i></span></div>`+chDiv('cDrv','left:76%;top:34%;height:58%',person(NPC.driver))+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg({bag:1}),10),
     {driver:{el:'#cDrv',name:'师傅 · таксист',voice:'driver',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'12%'}}});
-  $('#cDrv').classList.add('gone');tBar();guide('#pGuide','dolly','Нужно доехать до школы. Ждём такси на стоянке 出租车…');
-  walkIn('#cMe','4%',1400);
-  act(()=>{fx.honk();drive('#taxi','34%',1600)},1700);
-  act(()=>{$('#cDrv').classList.remove('gone');$('#cDrv').classList.add('hop')},500);
-  say('driver',T.hi);
-  act(()=>{guide('#pGuide','love','Подъехало такси. Водитель (师傅 shīfu) здоровается — ответь!');
-    choose('你好！',[T.hi,T.bkq,T.mgx],0,{tag:'greet',mist:X.mist,npc:'#cDrv',why:l=>l===T.bkq?'不客气 — «не за что», это ответ на спасибо.':'没关系 — «ничего страшного», это ответ на извинение.',onOk:()=>act(tRound,200)})});
+  $('#cDrv').classList.add('gone');tBar();
+  guide('#pGuide','dolly','Школа прислала номер твоего такси. Найди его!');
+  walkIn('#cMe','4%',1300);act(tCar,200);
 }
-function tBar(){$('#mbar').innerHTML=`<b class="lbl">任务</b><span>Числа 1–10</span><span class="mi">${X.i}/${X.rounds.length}</span>${X.bags?`<span class="mi">${'🧳'.repeat(Math.min(4,X.bags))}</span>`:''}`}
-function tRound(){
-  if(X.i>=X.rounds.length){tEnd();return}
-  const r=X.rounds[X.i],n=r.n;X.tries=0;X.lock=false;tBar();hideBub();
-  const digits=shuffle([n,...shuffle([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,3)]);
-  const lead=$('#tMeter');
-  if(r.k==='ear'){lead.innerHTML='<small>Слушай водителя</small><b>?</b>';
-    push(done=>{const d=$('#cDrv');d.classList.add('talk');setTimeout(()=>speak(NUMZH[n]+'。',VO.driver,()=>{d.classList.remove('talk');done()}),400)});
-    act(()=>{guide('#pGuide','love',X.i?'Какое число сказал водитель?':'Водитель грузит чемоданы и считает их. Какое число он сказал?');
-      options($('#pCtl'),digits.map(d=>({zh:String(d),cls:'num',act:b=>tPick(b,r,d===n,String(d))})),12);tReplay(n)})}
-  else if(r.k==='read'){lead.innerHTML=`<small>Номер машины</small><b class="zh">${NUMZH[n]}</b>`;fx.pop();
-    guide('#pGuide','love','На табло номер иероглифом. Какая это цифра?');
-    options($('#pCtl'),digits.map(d=>({zh:String(d),cls:'num',act:b=>tPick(b,r,d===n,String(d))})),12)}
-  else{lead.innerHTML=`<small>Набери на счётчике</small><b>${n}</b>`;fx.pop();
-    const conf=n===8?['人','入','六']:n===10?['千','七','一']:null;
-    const zs=shuffle([n,...(conf?[]:shuffle([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,3))]);
-    const list=conf?shuffle([{zh:NUMZH[n],py:NUMPY[n],ok:1},...conf.map(c=>({zh:c,py:c==='人'?'rén':c==='入'?'rù':c==='六'?'liù':c==='千'?'qiān':c==='七'?'qī':'yī'}))]):zs.map(d=>({zh:NUMZH[d],py:NUMPY[d],ok:d===n}));
-    guide('#pGuide','love',n===8||n===10?'Осторожно, похожие иероглифы! Какой из них — это число?':'Как написать это число иероглифом?');
-    options($('#pCtl'),list.map(x=>({zh:x.zh,py:x.py,act:b=>tPick(b,r,!!x.ok,x.zh)})),12)}
+function tBar(){$('#mbar').innerHTML=`<b class="lbl">任务</b><span>${X.found?'Дай водителю телефон школы':'Найди своё такси'}</span><span class="mi">沪A·${zhD(X.mine)}</span>`}
+function tCar(){
+  const c=X.cars[X.ci],ok=c.join('')===X.mine.join('');hideBub();
+  act(()=>{$('#taxi .plate i').textContent=c.join('');$('#taxi').style.transition='none';$('#taxi').style.left='110%';void $('#taxi').offsetWidth;fx.honk();drive('#taxi','34%',1500)},1600);
+  act(()=>{guide('#pGuide','love',`Номер этой машины — <b>${c.join('')}</b>. Это твоё такси (<b>${zhD(X.mine)}</b>)?`);
+    options($('#pCtl'),[{zh:'是！ Моё',py:'shì',ok},{zh:'不是 · Не моё',py:'bú shì',ok:!ok}].map(x=>({zh:x.zh,py:x.py,act:b=>{
+      if(x.ok){$('#pCtl').innerHTML='';fx.ok();
+        if(ok){X.found=true;tBar();guide('#pGuide','dolly',`Верно! ${zhD(X.mine)} = ${X.mine.join('')}.`,'good');act(tDriver,300)}
+        else{guide('#pGuide','dolly',`Верно, ${c.join('')} — не твоя. Ждём дальше.`,'good');act(()=>drive('#taxi','-60%',1300),300);act(()=>{X.ci++;tCar()},1300)}
+        return}
+      b.classList.add('wrong');fx.bad();if(!X['c'+X.ci]){X['c'+X.ci]=1;X.mist.push({txt:`Номер ${c.join('')} и ${zhD(X.mine)}: ${ok?'не узнал(а) своё такси':'сел(а) не в ту машину'}`,tag:'num'})}
+      guide('#pGuide','love',`Сравни по цифрам: ${X.mine.map(d=>`${NUMZH[d]} = ?`).join(', ')}`,'bad')}})),12)});
 }
-function tReplay(n){const rp=mk('button','btn white','▶ Ещё раз');rp.style.cssText='width:100%;margin-top:8px';rp.onclick=()=>{ac();speak(NUMZH[n]+'。',VO.driver)};$('#pCtl').appendChild(rp)}
-function tPick(b,r,ok,got){
-  if(X.lock)return;const n=r.n;
-  if(ok){X.lock=true;timerStop();b.classList.add('main');fx.ok();
-    $('#tMeter').innerHTML=`<small>${NUMPY[n]}</small><b><span class="zh">${NUMZH[n]}</span> = ${n}</b>`;
-    if(r.k==='ear'){X.bags++;$('#tBags').insertAdjacentHTML('beforeend',`<i class="bag">${BAG_SVG}</i>`)}
-    guide('#pGuide','dolly',`${pick(['Верно!','对！','Отлично!'])} <b>${NUMZH[n]}</b> ${NUMPY[n]} = ${n}.`,'good');
-    speak(NUMZH[n]+'。',VO.driver);X.i++;setTimeout(tRound,1500);return}
-  b.classList.add('wrong');fx.bad();X.tries++;
-  if(X.tries===1)X.mist.push({txt:`Число ${n} (${NUMZH[n]} ${NUMPY[n]}): ${G('выбрала','выбрал')} ${got}`,tag:'num'});
-  const tip={'人':'人 rén — «человек», а 八 — две черты, расходятся вниз.','入':'入 rù — «входить». У 八 черты не соприкасаются.','千':'千 qiān — «тысяча». 十 — простой крестик.'}[got];
-  if(X.tries>=2){X.lock=true;timerStop();$('#tMeter').innerHTML=`<small>${NUMPY[n]}</small><b><span class="zh">${NUMZH[n]}</span> = ${n}</b>`;guide('#pGuide','love',`Правильно: <b>${NUMZH[n]} ${NUMPY[n]} = ${n}</b>. Запомни!`,'bad');speak(NUMZH[n]+'。',VO.driver);X.i++;setTimeout(tRound,2300);return}
-  guide('#pGuide','love',tip||(r.k==='ear'?'Послушай ещё раз — нажми «▶ Ещё раз».':'Посчитай черты ещё раз: 一 二 三 四 五 六 七 八 九 十.'),'bad');
+function tDriver(){
+  act(()=>{const d=$('#cDrv');d.classList.remove('gone');d.classList.add('hop')},500);
+  say('driver',L('学校电话？','Xuéxiào diànhuà?','Телефон школы?'));
+  act(()=>{guide('#pGuide','love','Водитель не знает дорогу. Набери телефон школы цифрами.');tKeypad()});
+}
+function tKeypad(){
+  const box=$('#pCtl');box.innerHTML='';const w=mk('div','kpad');
+  w.innerHTML=`<div class="kdisp" id="kd"></div><div class="kkeys">${[1,2,3,4,5,6,7,8,9].map(d=>`<button class="btn white" data-d="${d}">${d}</button>`).join('')}<button class="btn white" data-d="del">⌫</button></div>`;
+  box.appendChild(w);let typed=[],bad=0;
+  const draw=()=>{$('#kd').innerHTML=X.phone.map((d,i)=>`<span class="${i<typed.length?'on':''}">${i<typed.length?typed[i]:'_'}</span>`).join('')};draw();
+  w.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;ac();
+    if(b.dataset.d==='del'){typed.pop();draw();return}
+    const d=+b.dataset.d,need=X.phone[typed.length];
+    if(d!==need){fx.bad();bad++;if(bad===1)X.mist.push({txt:`Телефон: ${NUMZH[need]} — ${G('нажала','нажал')} ${d}, нужно ${need}`,tag:'num'});guide('#pGuide','love',`Следующая цифра — <b>${NUMZH[need]}</b>. Это сколько?`,'bad');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);return}
+    fx.tile();typed.push(d);draw();
+    if(typed.length===X.phone.length){timerStop();fx.ok();box.innerHTML='';act(tCheck,300)}};
+  timer(box,40);
+}
+function tCheck(){
+  const wrong=Math.random()<.5,said=X.phone.slice();if(wrong){const k=Math.floor(Math.random()*8);said[k]=said[k]===9?1:said[k]+1}
+  say('driver',L(zhD(said)+'？',said.map(d=>NUMPY[d]).join(' ')+'?',''));
+  act(()=>{guide('#pGuide','love','Водитель повторяет номер. Он сказал правильно?');
+    options($('#pCtl'),[{zh:'是 · Да, правильно',ok:!wrong},{zh:'不是 · Нет, ошибка',ok:wrong}].map(x=>({zh:x.zh,act:b=>{
+      if(x.ok){$('#pCtl').innerHTML='';fx.ok();
+        if(wrong){guide('#pGuide','dolly','Точно! Он ошибся. Водитель набирает правильный номер.','good');say('driver',L('对不起！','Duìbuqǐ!','Ой, извините!'))}
+        act(tEnd,300);return}
+      b.classList.add('wrong');fx.bad();if(!X.ck){X.ck=1;X.mist.push({txt:`Водитель сказал ${zhD(said)}, номер ${zhD(X.phone)} — ${wrong?'не заметил(а) ошибку':'нашёл(ла) ошибку, которой не было'}`,tag:'num'})}
+      guide('#pGuide','love','Нажми на облачко водителя и послушай ещё раз — сравни с сообщением.','bad')}})),20)});
 }
 function tEnd(){
-  $('#pCtl').innerHTML='';$('#tMeter').innerHTML='<small>出租车</small><b>OK!</b>';
-  act(()=>guide('#pGuide','dolly','Чемоданы в багажнике! Поблагодари водителя.','good'));
-  act(()=>choose('Скажи спасибо',[T.thx,T.bkq,T.sorry],0,{tag:'polite',mist:X.mist,npc:'#cDrv',why:l=>l===T.bkq?'不客气 — ответ на «спасибо». Сначала скажи сам: 谢谢！':'对不起 — «извините». Нужно «спасибо» — 谢谢！',onOk:()=>{
+  act(()=>guide('#pGuide','dolly','Приехали к школе!'),1200);
+  act(()=>choose('Скажи спасибо',[T.thx,T.bkq,T.mgx],0,{tag:'polite',mist:X.mist,npc:'#cDrv',why:l=>l===T.bkq?'不客气 — ответ на «спасибо».':'没关系 — ответ на извинение.',onOk:()=>{
     say('driver',T.bkqBye);
     act(()=>{walkTo('#cMe','30%',900);walkTo('#cDrv','58%',700)},1000);
-    act(()=>{$('#cMe').classList.add('gone');$('#cDrv').classList.add('gone');$('#tBags').innerHTML=''},400);
+    act(()=>{$('#cMe').classList.add('gone');$('#cDrv').classList.add('gone')},400);
     act(()=>{fx.honk();drive('#taxi','112%',1500)},1600);
-    act(()=>results('taxi',X.mist,'Такси едет в школу!'),100)}}));
+    act(()=>results('taxi',X.mist,'Ты доехал(а) до школы!'),100)}}));
 }
 
-/* ================= STOP 3: SCHOOL GATE (знакомство) ================= */
-let S={};
-function startGate(){
-  S={mist:[]};beginStop(S.mist);
-  setupPlay('学校门口','Остановка 3 · У ворот школы','<b class="lbl">任务</b><span>Познакомься с одноклассником</span><span class="mi">你叫什么名字？</span>',BG_GATE+ambient(36,26,3)+chDiv('cMing','left:112%;top:34%;height:62%',person(NPC.ming),9)+chDiv('cTeach','left:43%;top:30%;height:58%',person(NPC.teacher),8)+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg({bag:1}),10),
-    {ming:{el:'#cMing',name:'王小明 · Сяомин',voice:'ming',tail:'tr',pos:{right:'2%',top:'2%'}},teacher:{el:'#cTeach',name:'王老师 · учительница',voice:'teacher',tail:'tc',pos:{left:'22%',right:'22%',top:'2%',maxWidth:'none',textAlign:'center'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'10%'}}});
-  $('#cTeach').classList.add('gone');guide('#pGuide','dolly','Такси привезло тебя к школе 上海中文学校!');
-  walkIn('#cMe','8%',1400);walkIn('#cMing','66%',1500);
-  say('ming',T.hi);
-  act(()=>{guide('#pGuide','love','У ворот школы стоит парень. Это твой новый одноклассник! Поздоровайся.');
-    choose('你好！',[T.hi,T.bye,T.bkq],0,{tag:'greet',mist:S.mist,npc:'#cMing',why:l=>l===T.bye?'再见 — прощание. При встрече: 你好！':'不客气 — «не за что». При встрече: 你好！',onOk:g2})});
-}
-function g2(){
-  say('ming',T.nameQ);
-  act(()=>{guide('#pGuide','love','Он спрашивает, как тебя зовут. Что ответишь?');
-    choose('你叫什么名字？',[T.myName(),T.hen,T.woLs],0,{tag:'name',mist:S.mist,npc:'#cMing',why:l=>l===T.hen?'我很好 — «у меня всё хорошо». Спросили имя → 我叫…':'我是老师 — «я учитель». Спросили имя → 我叫…',onOk:g3})});
-}
-function g3(){
-  act(()=>guide('#pGuide','dolly','Теперь спроси его имя!'));
-  act(()=>build({mist:S.mist,npc:'#cMing',line:T.nameQ,task:'Спроси: «Как тебя зовут?»',hint:'Собери вопрос из кубиков: «Как тебя зовут?»',target:'你叫什么名字',tiles:['你','叫','什么','名字','吗','我','是'],
-    why:a=>a.includes('吗')?{m:'В вопросе уже есть <b>什么</b> («что») — 吗 не нужен.',tag:'ma'}:a.includes('我')?{m:'Спрашиваем про него — нужно <b>你</b> («ты»), а не 我.',tag:'order'}:{m:'Порядок: <b>你 + 叫 + 什么 + 名字</b> (ты + зовёшься + какое + имя).',tag:'order'},onDone:g4}));
-}
-function g4(){
-  say('ming',T.mingName);
-  act(()=>{guide('#pGuide','love','Он сказал «我姓王，叫王小明». Какая у него <b>фамилия</b>?');
-    options($('#pCtl'),shuffle([{zh:'王',py:'Wáng',ok:1},{zh:'小明',py:'Xiǎomíng'},{zh:'王小明',py:'Wáng Xiǎomíng'}]).map(x=>({zh:x.zh,py:x.py,act:b=>{
-      if(x.ok){$('#pCtl').innerHTML='';fx.ok();guide('#pGuide','dolly','Верно! <b>姓</b> — фамилия. В Китае фамилия идёт <b>первой</b>: 王小明 = Ван (фамилия) + Сяомин (имя).','good');setTimeout(g5,1900);return}
-      b.classList.add('wrong');fx.bad();if(!S.xf){S.xf=1;S.mist.push({txt:`姓 (фамилия) Ван Сяомина: ${G('выбрала','выбрал')} ${x.zh}`,tag:'xing'})}
-      guide('#pGuide','love',x.zh==='小明'?'小明 — это имя. Фамилию называют после <b>姓</b>.':'王小明 — полное имя (после 叫). Фамилия — после <b>姓</b>.','bad')}})),15)});
-}
-function g5(){
-  say('ming',T.rsn);
-  act(()=>build({mist:S.mist,npc:'#cMing',line:T.rsn,task:'Ответь: «Приятно познакомиться!»',hint:'Он рад знакомству. Скажи то же самое — собери фразу.',target:'认识你很高兴',tiles:['认识','你','很','高兴','吗','不','是'],
-    why:a=>a.includes('吗')?{m:'Это не вопрос — 吗 не нужен.',tag:'ma'}:a.includes('不')?{m:'不 — «не». Мы рады, так что 不 не нужно!',tag:'order'}:a.includes('是')?{m:'Перед прилагательным 高兴 ставят <b>很</b>, а не 是.',tag:'order'}:{m:'Порядок: <b>认识你</b> (знакомство с тобой) + <b>很高兴</b> (очень радует).',tag:'order'},onDone:g6}));
-}
-function g6(){
-  act(()=>emote($('#cMing'),'heart'));
-  act(()=>{const t=$('#cTeach');t.classList.remove('gone');t.classList.add('hop')},600);
-  act(()=>{guide('#pGuide','love','Из школы выходит учительница 王老师. Поздоровайся с ней вежливо!');
-    choose('Поздоровайся с учителем',[T.lshh,T.haoma,T.bye],0,{tag:'greet',mist:S.mist,npc:'#cTeach',why:l=>l===T.bye?'再见 — прощание.':'你好吗 — «как дела?», так здороваются с друзьями. Учителю говорят 老师好！',onOk:g7})});
-}
-function g7(){
-  say('teacher',T.nimen);say('teacher',T.xsQ);
-  act(()=>build({mist:S.mist,npc:'#cTeach',line:T.woXs,task:'Ответь: «Я студент(ка)»',hint:'Учительница спрашивает: «Ты студент?» Ответь полным предложением.',target:'我是学生',accept:['我是学生','是我是学生'],tiles:['我','是','学生','老师','吗','不'],
-    why:a=>a.includes('吗')?{m:'Это ответ, а не вопрос — 吗 не нужен.',tag:'ma'}:a.includes('不')?{m:'Ты студент, значит 不 («не») не нужно.',tag:'bu'}:a.includes('老师')?{m:'老师 — учитель. Ты — <b>学生</b>.',tag:'order'}:{m:'Порядок: <b>我 + 是 + 学生</b>.',tag:'order'},onDone:()=>{
-      say('teacher',T.henhao2);act(()=>{walkTo('#cMe','40%',1300);walkTo('#cMing','46%',1300)},1400);act(()=>{$('#cMe').classList.add('gone');$('#cMing').classList.add('gone');$('#cTeach').classList.add('gone')},300);
-      act(()=>results('gate',S.mist,'Ты знаешь, как знакомиться по-китайски!'),200)}}));
-}
-
-/* ================= STOP 4: CLASSROOM (是 / 不 / 的 / 呢 / 吗, 他 / 她) ================= */
+/* ================= STOP 3: CLASSROOM — китайское имя (урок 3) ================= */
 let K={};
+const CNAMES={f:[['林月','Lín Yuè'],['王丽','Wáng Lì'],['李美','Lǐ Měi']],m:[['林明','Lín Míng'],['王伟','Wáng Wěi'],['李文','Lǐ Wén']]};
+function kBoard(){$('#kBoard').innerHTML=`<small>中文名字 · китайские имена</small>${K.rows.map(r=>`<div class="kr${r.new?' pop':''}"><span>${r.who}</span><b class="zh">${r.zh||'？'}</b></div>`).join('')}`;K.rows.forEach(r=>r.new=0)}
 function startClass(){
-  K={mist:[]};beginStop(K.mist);
-  setupPlay('教室','Остановка 4 · Класс','<b class="lbl">任务</b><span>Урок китайского</span><span class="mi">他 · 她</span><span class="mi">是 · 不是</span><span class="mi">的 · 呢</span>',BG_CLASS+chDiv('cTeach','left:30%;top:22%;height:60%',person(NPC.teacher))+chDiv('cMing','left:6%;top:36%;height:56%',person(NPC.ming),9)+chDiv('cAnna','left:56%;top:36%;height:56%',person(NPC.anna),9)+chDiv('cMe','left:112%;top:34%;height:64%',meSvg(),13)+DESKS,
-    {teacher:{el:'#cTeach',name:'王老师 · учительница',voice:'teacher',tail:'tc',pos:{left:'22%',right:'22%',top:'2%',maxWidth:'none',textAlign:'center'}},anna:{el:'#cAnna',name:'安娜 · Анна',voice:'anna',tail:'tc',pos:{left:'30%',right:'6%',top:'2%',maxWidth:'none',textAlign:'center'}},me:{el:'#cMe',name:esc(P.name),tail:'tr',pos:{right:'2%',top:'8%'}}});
-  guide('#pGuide','dolly','Заходим в класс — сейчас начнётся первый урок!');walkIn('#cMe','76%',1400);
+  K={mist:[],rows:[{who:'我',zh:''},{who:'他 · Сяомин',zh:''},{who:'她 · Анна',zh:''}]};beginStop(K.mist);
+  setupPlay('教室','Остановка 3 · Китайское имя','<b class="lbl">任务</b><span>Заполни доску с китайскими именами</span>',BG_CLASS+'<div class="kboard" id="kBoard"></div>'+chDiv('cTeach','left:30%;top:22%;height:60%',person(NPC.teacher))+chDiv('cMing','left:6%;top:36%;height:56%',person(NPC.ming),9)+chDiv('cAnna','left:56%;top:36%;height:56%',person(NPC.anna),9)+chDiv('cMe','left:112%;top:34%;height:64%',meSvg(),13)+DESKS,
+    {teacher:{el:'#cTeach',name:'老师 · учительница',voice:'teacher',tail:'tl',pos:{right:'2%',top:'2%',maxWidth:'40%'}},anna:{el:'#cAnna',name:'安娜 · Анна',voice:'anna',tail:'tr',pos:{right:'2%',top:'2%',maxWidth:'40%'}},me:{el:'#cMe',name:esc(P.name),tail:'tr',pos:{right:'2%',top:'2%',maxWidth:'40%'}}});
+  kBoard();guide('#pGuide','dolly','Первый урок! Сегодня все получат китайские имена.');
+  walkIn('#cMe','76%',1400);
   say('teacher',T.classHi);
-  act(()=>{guide('#pGuide','love','Начинается урок! Учительница здоровается с классом. Ответь ей.');
-    choose('同学们好！',[T.lshh,T.tongxue,T.bye],0,{tag:'greet',mist:K.mist,npc:'#cTeach',why:l=>l===T.bye?'再见 — прощание.':'同学好 — так здороваются с одноклассником. Учителю: 老师好！',onOk:k2})});
+  act(()=>choose('同学们好！',[T.lshh,T.haoma,T.bye],0,{tag:'greet',mist:K.mist,npc:'#cTeach',why:l=>l===T.bye?'再见 — прощание.':'你好吗 — «как дела?». Учителю говорят 老师好！',onOk:k2}));
 }
 function k2(){
-  say('teacher',T.teachIntro);
-  act(()=>spot('#cMing',true));
-  say('teacher',T.taLsQ);
-  act(()=>{guide('#pGuide','love','Учительница показывает на <b>Сяомина</b>. Он учитель? (Он — 他 tā)');
-    choose('他是老师吗？',[T.taBu,T.taShi,T.ta2Bu],0,{tag:'shi',mist:K.mist,npc:'#cTeach',why:l=>l===T.taShi?'Сяомин — студент, не учитель. Нужно 不是.':'她 — «она». Про Сяомина говорим <b>他</b> — «он».',onOk:()=>{act(()=>spot('#cMing',false));say('teacher',T.taXs);act(k3)}})});
+  say('teacher',L('你的中文名字是什么？','Nǐ de Zhōngwén míngzi shì shénme?','Какое у тебя китайское имя?'));
+  act(()=>{guide('#pGuide','love','У тебя ещё нет китайского имени. Выбери себе одно!');
+    const box=$('#pCtl');box.innerHTML='';const g=mk('div','opts');
+    CNAMES[P.look.g==='m'?'m':'f'].forEach(([zh,py])=>{const b=mk('button','opt');b.innerHTML=`<span class="zh">${zh}</span><span class="py keep">${py}</span>`;b.onclick=()=>{ac();fx.sparkle&&fx.sparkle();P.cname=[zh,py];save();box.innerHTML='';
+      K.rows[0].zh=zh;K.rows[0].new=1;kBoard();say('me',L('我的中文名字是'+zh+'。','Wǒ de Zhōngwén míngzi shì '+py+'.','Моё китайское имя — '+zh+'.'));act(k3)};g.appendChild(b)});
+    box.appendChild(g)});
 }
 function k3(){
-  act(()=>spot('#cAnna',true));
-  say('teacher',T.ta2XsQ);
-  act(()=>build({mist:K.mist,npc:'#cTeach',line:T.ta2Xs,task:'Ответь: «Она студентка»',hint:'Теперь учительница показывает на <b>Анну</b>. Ответь: «Она студентка».',target:'她是学生',accept:['她是学生','是她是学生'],tiles:['她','是','学生','他','吗','不'],
-    why:a=>a.includes('他')?{m:'Анна — девушка: <b>她</b>. 他 — про мужчину. Читаются одинаково — tā.',tag:'ta'}:a.includes('吗')?{m:'Это ответ — 吗 не нужен.',tag:'ma'}:a.includes('不')?{m:'Анна — студентка, 不 не нужно.',tag:'bu'}:{m:'Порядок: <b>她 + 是 + 学生</b>.',tag:'order'},onDone:()=>{act(()=>spot('#cAnna',false));act(k4)}}));
+  const [zh,py]=P.cname,sur=zh[0],given=zh.slice(1),spy=py.split(' ')[0];
+  say('teacher',L('你姓什么？','Nǐ xìng shénme?','Какая у тебя фамилия?'));
+  act(()=>{guide('#pGuide','love',`В имени <b>${zh}</b> первый иероглиф — фамилия.`);
+    choose('你姓什么？',[L('我姓'+sur+'。','Wǒ xìng '+spy+'.','Моя фамилия — '+sur+'.'),L('我姓'+zh+'。','Wǒ xìng '+py+'.','(фамилия + имя)'),L('我叫'+sur+'。','Wǒ jiào '+spy+'.','(叫 — это имя)')],0,{tag:'xing',mist:K.mist,npc:'#cTeach',why:(l,i)=>i===1?`姓 — только фамилия: <b>${sur}</b>. ${zh} — полное имя.`:`Про фамилию отвечают <b>我姓…</b>, а 叫 — для имени.`,onOk:k4})});
 }
 function k4(){
-  say('anna',T.niLsQ);
-  act(()=>build({mist:K.mist,npc:'#cAnna',line:T.woBuLs,task:'Ответь: «Я не учитель»',hint:'Анна спрашивает тебя: «Ты учитель?» Ответь: «Я не учитель».',target:'我不是老师',tiles:['我','不','是','老师','很','吗'],
-    why:a=>/是不/.test(a)?{m:'不 ставится <b>перед</b> 是: <b>不是</b>.',tag:'bu'}:a.includes('吗')?{m:'Это ответ — 吗 не нужен.',tag:'ma'}:a.includes('很')?{m:'很 — «очень», здесь не нужно.',tag:'order'}:!a.includes('不')?{m:'Ты <b>не</b> учитель — добавь 不.',tag:'bu'}:{m:'Порядок: <b>我 + 不是 + 老师</b>.',tag:'bu'},onDone:k5}));
+  act(()=>spot('#cMing',true));
+  say('teacher',L('他的中文名字是什么？','Tā de Zhōngwén míngzi shì shénme?','Какое у него китайское имя?'));
+  act(()=>{guide('#pGuide','love','Учительница показывает на Сяомина. На его тетради написано 王小明.');
+    choose('他的中文名字是什么？',[L('他的中文名字是王小明。','Tā de Zhōngwén míngzi shì Wáng Xiǎomíng.','Его китайское имя — Ван Сяомин.'),L('她的中文名字是王小明。','Tā de Zhōngwén míngzi shì Wáng Xiǎomíng.','(她 — она)'),L('我的中文名字是王小明。','Wǒ de Zhōngwén míngzi shì Wáng Xiǎomíng.','(我的 — моё)')],0,{tag:'ta',mist:K.mist,npc:'#cTeach',why:(l,i)=>i===1?'Сяомин — парень: <b>他</b>的. 她 — она.':'我的 — «моё». Про Сяомина: <b>他的</b>.',onOk:()=>{act(()=>{spot('#cMing',false);K.rows[1].zh='王小明';K.rows[1].new=1;kBoard();fx.pop()});act(k5)}})});
 }
 function k5(){
-  say('anna',T.woXsNe);
-  act(()=>{guide('#pGuide','love','Анна: «Я студентка, <b>а ты?</b>» (呢 — «а ты?»). Что ответишь?');
-    choose('我是学生，你呢？',[T.woXs,T.niNe,T.woBuXs],0,{tag:'ne',mist:K.mist,npc:'#cAnna',why:l=>l===T.niNe?'你呢 — это вопрос «а ты?». Анна уже спросила тебя — ответь о себе.':'Ты ведь студент! Скажи 我是学生。',onOk:k6})});
+  act(()=>spot('#cAnna',true));
+  say('teacher',L('她呢？','Tā ne?','А у неё?'));
+  act(()=>build({mist:K.mist,npc:'#cTeach',line:L('她的中文名字是安娜。','Tā de Zhōngwén míngzi shì Ānnà.','Её китайское имя — Анна.'),task:'Ответь: «Её китайское имя — 安娜»',hint:'«她呢？» — «а у неё?». Её зовут 安娜.',target:'她的中文名字是安娜',tiles:['她','的','中文','名字','是','安娜','他','呢'],
+    why:a=>a.includes('他')?{m:'Анна — девушка: <b>她</b>.',tag:'ta'}:a.includes('呢')?{m:'呢 — для вопроса «а у неё?». В ответе не нужен.',tag:'ne'}:!a.includes('的')?{m:'«Её» = <b>她的</b>.',tag:'de'}:/的她/.test(a)?{m:'的 стоит после владельца: <b>她的</b>.',tag:'de'}:{m:'Порядок: <b>她的 + 中文名字 + 是 + 安娜</b>.',tag:'de'},onDone:()=>{act(()=>{spot('#cAnna',false);K.rows[2].zh='安娜';K.rows[2].new=1;kBoard();fx.pop()});k6()}}));
 }
 function k6(){
-  act(()=>emote($('#cAnna'),'heart'));
-  say('anna',T.zwQ);
-  act(()=>build({mist:K.mist,npc:'#cAnna',line:T.wodeLs,task:'Скажи: «Она моя учительница китайского»',hint:'Анна спрашивает про учительницу. Ответь: «Она <b>моя</b> учительница китайского» (мой = 我的).',target:'她是我的中文老师',accept:['她是我的中文老师','是她是我的中文老师'],tiles:['她','是','我','的','中文','老师','他','吗'],
-    why:a=>/的我/.test(a)?{m:'的 стоит <b>после</b> владельца: <b>我的</b> = мой.',tag:'de'}:a.includes('他')?{m:'Учительница — женщина: <b>她</b>.',tag:'ta'}:a.includes('吗')?{m:'Это ответ — 吗 не нужен.',tag:'ma'}:!a.includes('的')?{m:'«Моя» = <b>我的</b>. Не забудь 的!',tag:'de'}:{m:'Порядок: <b>她 + 是 + 我的 + 中文老师</b>.',tag:'de'},onDone:()=>{
-      act(()=>emote($('#cTeach'),'heart'));say('teacher',T.henhao2);act(()=>results('class',K.mist,'Урок окончен — 你是好学生！'),300)}}));
+  say('anna',L(`${P.cname[0]}，你好！`,`${P.cname[1]}, nǐ hǎo!`,`Привет, ${P.cname[0]}!`));
+  act(()=>{emote($('#cAnna'),'heart');emote($('#cTeach'),'heart')});
+  say('teacher',T.henhao2);
+  act(()=>results('class',K.mist,`Теперь у тебя есть китайское имя — ${P.cname[0]}!`),300);
 }
 
 /* ================= STOP 5: EVENING (вежливые фразы) ================= */
 let E={};
 const EV=[
- {k:'bump',who:'p1',say:'sorry2',ans:[T.mgx,T.bkq,T.thx],ru:'Прохожий врезался в тебя и извиняется. Что ответишь?',why:l=>l===T.bkq?'不客气 — ответ на «спасибо». На извинение: 没关系！':'谢谢 — «спасибо». На извинение отвечают 没关系！'},
- {k:'phone',who:'p4',say:null,ans:[T.thx,T.sorry,T.bye],ru:'Девушка подняла твой телефон и отдаёт тебе. Что скажешь?',why:l=>l===T.sorry?'对不起 — «извините». Тебе помогли — скажи 谢谢！':'再见 — прощание. Тебе помогли — 谢谢！',reply:'bkq'},
- {k:'step',who:'p3',say:null,ans:[T.sorry,T.mgx,T.thx],ru:'Ой! Ты нечаянно наступил(а) прохожему на ногу. Что скажешь?',why:l=>l===T.mgx?'没关系 — ответ на извинение. Извиниться: 对不起。':'谢谢 — «спасибо». Нужно извиниться: 对不起。',reply:'mgx'},
- {k:'teacher',who:'teacher',say:'haoma',ans:[T.henhao,T.myName,T.shi],ru:'Навстречу идёт учительница. Она спрашивает «你好吗？» — «Как дела?»',why:l=>l===T.shi?'是 — «да». На «как дела?» ответь: 我很好，谢谢！':'Она спросила не имя, а как дела. Ответь: 我很好，谢谢！'},
- {k:'ming',who:'ming',say:'bye',ans:[T.bye,T.hi,T.bkq],ru:'Сяомин идёт домой и прощается. Ответь ему.',why:l=>l===T.hi?'你好 — при встрече. При прощании: 再见！':'不客气 — «не за что». При прощании: 再见！'}
+ {k:'bump',who:'p1',say:'sorry2',ans:[T.mgx,T.bkq,T.thx],ru:'Прохожий врезался в тебя.',why:l=>l===T.bkq?'不客气 — ответ на «спасибо». На извинение: 没关系！':'谢谢 — «спасибо». На извинение отвечают 没关系！'},
+ {k:'phone',who:'p4',say:null,ans:[T.thx,T.sorry,T.bye],ru:'Девушка подняла твой телефон.',why:l=>l===T.sorry?'对不起 — «извините». Тебе помогли — скажи 谢谢！':'再见 — прощание. Тебе помогли — 谢谢！',reply:'bkq'},
+ {k:'step',who:'p3',say:null,ans:[T.sorry,T.mgx,T.thx],ru:'Ой! Ты наступил(а) кому-то на ногу.',why:l=>l===T.mgx?'没关系 — ответ на извинение. Извиниться: 对不起。':'谢谢 — «спасибо». Нужно извиниться: 对不起。',reply:'mgx'},
+ {k:'teacher',who:'teacher',say:'haoma',ans:[T.henhao,T.myName,T.shi],ru:'Навстречу идёт учительница.',why:l=>l===T.shi?'是 — «да». На «как дела?» ответь: 我很好，谢谢！':'Она спросила не имя, а как дела. Ответь: 我很好，谢谢！'},
+ {k:'ming',who:'ming',say:'bye',ans:[T.bye,T.hi,T.bkq],ru:'Сяомин идёт домой.',why:l=>l===T.hi?'你好 — при встрече. При прощании: 再见！':'不客气 — «не за что». При прощании: 再见！'}
 ];
 function startEvening(){
   E={mist:[],i:0};beginStop(E.mist);
   setupPlay('晚上','Остановка 5 · Вечер на набережной','',BG_EVENING+ambient(40,24,3)+chDiv('cNpc','left:112%;top:36%;height:60%',person(NPC.p1),9)+chDiv('cMe','left:-30%;top:36%;height:62%',meSvg(),10),
     {npc:{el:'#cNpc',name:'',voice:'passer',tail:'tr',pos:{right:'2%',top:'2%'}},me:{el:'#cMe',name:esc(P.name),tail:'tl',pos:{left:'2%',top:'10%'}}});
-  eBar();guide('#pGuide','dolly','Вечер. Гуляем по набережной…');walkIn('#cMe','14%',1500);
-  act(()=>guide('#pGuide','dolly','Вечер на набережной 外滩 Вайтань! Напротив — башня 东方明珠 «Восточная жемчужина». Будь вежлив(а) с прохожими.'),1200);
+  eBar();walkIn('#cMe','14%',1500);
+  act(()=>guide('#pGuide','dolly','Набережная 外滩. Напротив — башня 东方明珠.'),1200);
   act(eRound);
 }
 function eBar(){$('#mbar').innerHTML=`<b class="lbl">任务</b><span>Вежливые фразы</span><span class="mi">${E.i}/${EV.length}</span>`}
 function eRound(){
-  if(E.i>=EV.length){act(()=>{walkTo('#cMe','112%',1600)},1700);act(()=>results('evening',E.mist,`Глава 1 пройдена! Первый день в Шанхае позади. Дальше — глава 2 «Общежитие».`),100);return}
+  if(E.i>=EV.length){act(()=>{walkTo('#cMe','112%',1600)},1700);act(()=>results('evening',E.mist,`Глава 1 пройдена! Дальше — глава 2 «Общежитие».`),100);return}
   const e=EV[E.i];eBar();hideBub();
   const nm={p1:'прохожий',p4:'девушка',p3:'прохожий',teacher:'王老师 · учительница',ming:'王小明 · Сяомин'}[e.who];
   const voice={p1:'passer',p4:'passer2',p3:'passer',teacher:'teacher',ming:'ming'}[e.who];
@@ -1346,8 +1320,8 @@ function eRound(){
 }
 
 /* ================= router ================= */
-const TRIP={airport:['plane',{zh:'飞往上海',ru:'Летим в Шанхай…'}],taxi:['walk',{zh:'出租车',ru:'Идём к стоянке такси'}],gate:['taxi',{zh:'去学校',ru:'Едем в школу'}],class:['walk',{zh:'教室',ru:'Идём в класс'}],evening:['walk',{zh:'外滩',ru:'Гуляем по набережной'}]};
-function openStop(id,again){const f=({airport:startAirport,taxi:startTaxi,gate:startGate,class:startClass,evening:startEvening})[id];if(again){f();return}const t=TRIP[id];stopVoice();trip(t[0],t[1],f)}
+const TRIP={airport:['plane',{zh:'飞往上海',ru:'Летим в Шанхай…'}],taxi:['walk',{zh:'出租车',ru:'Идём к стоянке такси'}],class:['walk',{zh:'教室',ru:'Идём в класс'}],evening:['walk',{zh:'外滩',ru:'Гуляем по набережной'}]};
+function openStop(id,again){const f=({airport:startAirport,taxi:startTaxi,class:startClass,evening:startEvening})[id];if(again){f();return}const t=TRIP[id];stopVoice();trip(t[0],t[1],f)}
 
 const ILL={
  airport:`<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMax meet"><rect width="200" height="140" fill="#9fdcff"/><g fill="#fff"><ellipse cx="40" cy="30" rx="22" ry="8"/><ellipse cx="150" cy="22" rx="26" ry="8"/></g><g transform="translate(36 40) rotate(-12)" stroke="#3b1a2e" stroke-width="3"><path d="M0 20Q8 8 32 9H104Q122 10 124 20Q122 30 104 31H32Q8 32 0 20Z" fill="#fff"/><path d="M48 20L74 -8H86L76 20Z" fill="#ff4f9a"/><path d="M102 12L118 -8H126L122 16Z" fill="#ff4f9a"/></g><rect y="108" width="200" height="32" fill="#97a5b5"/><path d="M0 124H200" stroke="#fff" stroke-width="3" stroke-dasharray="16 10"/><rect x="58" y="84" width="84" height="22" rx="5" fill="#14213d" stroke="#3b1a2e" stroke-width="3"/><text x="100" y="101" text-anchor="middle" font-family="ZCOOL KuaiLe,Noto Sans SC" font-size="16" fill="#ffd34d">机场</text></svg>`,
