@@ -6,8 +6,8 @@
   if(window.NMMusic)return;
   var KEY='nm_music',on=true;
   try{on=localStorage.getItem(KEY)!=='off'}catch(e){}
-  var ctx=null,master=null,duckG=null,timer=null,nextT=0,step=0,started=false,ducked=false;
-  var BASE=0.06;            // общая громкость — тихо
+  var an=null,ctx=null,master=null,duckG=null,timer=null,nextT=0,step=0,started=false,ducked=false;
+  var BASE=0.16;            // общая громкость — негромко
   var BPM=68,SPB=60/BPM/2;   // восьмые
   // ре-мажорная пентатоника: D E F# A B
   var SCALE=[62,64,66,69,71,74,76,78,81,83];
@@ -29,6 +29,7 @@
     // лёгкое «эхо»
     var dl=ctx.createDelay();dl.delayTime.value=SPB*3;var fb=ctx.createGain();fb.gain.value=0.28;
     master.connect(lp);lp.connect(duckG);duckG.connect(ctx.destination);
+    an=ctx.createAnalyser();an.fftSize=512;duckG.connect(an);
     lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(duckG);
     return true;
   }
@@ -60,23 +61,32 @@
     }
   }
   function fade(to,sec){if(!ctx)return;var g=master.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(to,t+sec)}
+  // iOS: звук из браузера глушится беззвучным режимом и стартует только по касанию.
+  // Переключаем аудиосессию в «воспроизведение» и держим тихий <audio>, чтобы Web Audio не молчал.
+  var keep=null;
+  function unlockIOS(){
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+    if(!keep){try{keep=new Audio('data:audio/wav;base64,UklGRsQPAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAPAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA');keep.loop=true;keep.setAttribute('playsinline','');keep.__nm=2;var pp=op.call(keep);if(pp&&pp.catch)pp.catch(function(){})}catch(e){}}
+  }
   function start(){
-    if(!on||!init())return;
-    if(ctx.state==='suspended')ctx.resume();
+    if(!on)return;unlockIOS();
+    if(!init())return;
+    if(ctx.state!=='running'){try{var r=ctx.resume();if(r&&r.catch)r.catch(function(){})}catch(e){}}
     if(!timer){nextT=ctx.currentTime+0.1;timer=setInterval(sched,200);sched()}
     fade(BASE,2.5);started=true;
   }
-  function stop(){if(!ctx)return;fade(0,0.8);setTimeout(function(){if(!on&&timer){clearInterval(timer);timer=null}},900)}
+  function stop(){if(keep)keep.pause();if(!ctx)return;fade(0,0.8);setTimeout(function(){if(!on&&timer){clearInterval(timer);timer=null}},900)}
   function duck(d){if(!ctx||d===ducked)return;ducked=d;var g=duckG.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(d?0.3:1,t+(d?0.15:0.8))}
   function set(v){on=!!v;try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}if(on)start();else stop();sync()}
   // первый жест пользователя — старт
-  var kick=function(){if(on&&!started)start()};
-  ['pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,kick,{passive:true})});
+  // каждое касание проверяет, что звук идёт (iOS засчитывает именно touchend/click)
+  var kick=function(){if(!on)return;if(!started||!ctx||ctx.state!=='running')start()};
+  ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(e){addEventListener(e,kick,{passive:true,capture:true})});
   // пауза в фоне
-  document.addEventListener('visibilitychange',function(){if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
+  document.addEventListener('visibilitychange',function(){if(!ctx)return;if(document.hidden){ctx.suspend();if(keep)keep.pause()}else if(on){ctx.resume();if(keep){var pp=op.call(keep);if(pp&&pp.catch)pp.catch(function(){})}}});
   // притихать, когда звучит голос (записи или синтез речи)
   var playing=0,P=HTMLMediaElement.prototype,op=P.play;
-  P.play=function(){var a=this;if(!a.__nm){a.__nm=1;var dn=function(){playing=Math.max(0,playing-1)};a.addEventListener('ended',dn);a.addEventListener('pause',dn);a.addEventListener('error',dn)}playing++;return op.apply(this,arguments)};
+  P.play=function(){var a=this;if(a.__nm===2)return op.apply(this,arguments);if(!a.__nm){a.__nm=1;var dn=function(){playing=Math.max(0,playing-1)};a.addEventListener('ended',dn);a.addEventListener('pause',dn);a.addEventListener('error',dn)}playing++;return op.apply(this,arguments)};
   setInterval(function(){var s=!!(window.speechSynthesis&&speechSynthesis.speaking)||playing>0||!!document.querySelector('.ch.talk');duck(s)},150);
   // переключатель в панели «Звук»
   var sw=null;
@@ -91,5 +101,5 @@
     sync();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSwitch);else addSwitch();
-  window.NMMusic={set:set,get:function(){return on},start:start,duck:duck};
+  window.NMMusic={set:set,get:function(){return on},start:start,duck:duck,state:function(){return ctx?ctx.state:'none'},level:function(){if(!an)return 0;var d=new Float32Array(an.fftSize);an.getFloatTimeDomainData(d);var m=0;for(var i=0;i<d.length;i++)m=Math.max(m,Math.abs(d[i]));return m}};
 })();
