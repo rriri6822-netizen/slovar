@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nihao Mickey · 谁最…？ Кто самый…?</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+SC:wght@500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3b1a2e;--pink:#ff4f9a;--pink-d:#c42368;--pink2:#ffe3f0;--yel:#ffd34d;--teal:#19b9cc;--good:#22b573;--red:#d42534;--soft:#80506c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:linear-gradient(#fff6fb,#ffd0e5);color:var(--ink);font:700 16px/1.3 Nunito,"Noto Sans SC",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.zh{font-family:"Noto Sans SC",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0d8796;outline-offset:2px}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.hud{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--pink-d);border-bottom:4px solid var(--ink);color:#fff}
+.hud a,.hud button{flex:none;display:grid;place-items:center;min-width:44px;height:42px;padding:0 10px;border:3px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;font-weight:900;font-size:14px}
+.hud .t{flex:1;text-align:center;font:400 22px/1 "ZCOOL KuaiLe","Noto Sans SC",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr{flex:1;min-height:0;display:none}.scr.on{display:flex}
+.btn{border:3px solid var(--ink);background:var(--yel);border-radius:16px;padding:8px 16px;min-height:46px;font-weight:900;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.w{background:#fff}.btn.p{background:var(--pink-d);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+/* карта */
+#map{flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;width:100%;max-width:860px;margin:auto}
+.hello{display:flex;align-items:center;gap:12px}.hello img{width:92px;height:auto;flex:none}.hello h1{margin:0;font-size:22px;line-height:1.15}.hello p{margin:4px 0 0;font-size:15px}
+.stops{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.stop{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;text-align:left;border:3px solid var(--ink);border-radius:18px;background:#fff;padding:12px;box-shadow:0 4px 0 var(--ink)}
+.stop .n{grid-row:1/4;display:grid;place-items:center;width:54px;height:54px;border-radius:14px;border:3px solid var(--ink);font:700 24px "Noto Sans SC"}
+.stop b{font-size:18px;font-weight:900}.stop small{font-size:14px;color:var(--soft)}.stop .s{font-size:17px;color:#a86a00;letter-spacing:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.seg{display:flex;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff}.seg button{border:0;background:none;min-height:42px;padding:0 14px;font-weight:900}.seg [aria-pressed=true]{background:var(--teal)}
+#nameBox input{font:inherit;border:3px solid var(--ink);border-radius:14px;min-height:46px;padding:0 12px;width:190px;user-select:text;-webkit-user-select:text;font-size:16px}
+/* игра */
+#play{flex-direction:column;gap:8px;padding:8px;width:100%;max-width:1300px;margin:0 auto}
+#line{flex:1;min-height:0;display:grid;border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:#cfe3ee}
+.r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);min-height:0}
+.pp{position:relative;border:0;padding:0;background:repeating-linear-gradient(to top,transparent 0 calc(var(--u)*50 - 2px),#8fb3c6 calc(var(--u)*50 - 2px) calc(var(--u)*50)) 0 0/100% calc(100% - var(--tag)) no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden}
+.pp .f{display:block;line-height:0;transform-origin:50% 100%}.pp svg{display:block;overflow:visible}
+.pp .tg{width:100%;height:var(--tag);background:#17324d;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.12;flex:none}
+.tg .zh{font-size:17px;font-weight:700}.tg i{font:800 11px/1.15 Nunito,sans-serif;font-style:normal;white-space:nowrap}.tg em{font:900 13px/1.15 Nunito,"Noto Sans SC";color:var(--yel)}
+.pp .st{position:absolute;bottom:calc(var(--tag) + 3px);left:50%;transform:translateX(-50%);background:var(--yel);border:2px solid var(--ink);border-radius:9px;padding:0 6px;font:700 15px/1.3 "Noto Sans SC";width:max-content;max-width:96%;text-align:center;word-break:keep-all;z-index:2}
+.pp.spot{background-color:#fff0b8}.pp.spot .f{animation:hop .9s ease-in-out infinite}
+.pp.ok{background-color:#b9f0d2}.pp.ok .f{animation:hop .5s ease 2}.pp.no{background-color:#ffc9cf}.pp.no .f{animation:shk .35s}
+#line.pick .pp:hover .f{transform:scale(1.04)}#line:not(.pick) .pp{cursor:default}
+#line.tiny .st{display:none}
+@keyframes hop{40%{transform:translateY(-5%)}}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.side{flex:none;display:flex;flex-direction:column;gap:8px}
+.ask,.msg,.acts,#work{flex:none}.ask{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px 10px;min-height:76px}
+.ask>img{width:52px;height:46px;object-fit:contain;flex:none}.ask .tx{flex:1}
+.ask .zh{font-size:23px;font-weight:700;line-height:1.2}.ask .py{font-size:15px}.ask .ru{font-size:14px;color:var(--soft)}
+.ask .hid{font-size:16px}
+.say{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--teal);display:grid;place-items:center;padding:0}.say svg{width:24px;height:24px}
+.msg{min-height:40px;font-size:15px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.75)}
+.msg.bad{background:#ffe0e3;color:#8f1220}.msg.good{background:#d3f7e2;color:#0d5a37}
+.msg .zh{font-size:1.1em}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--ink);min-height:48px;min-width:52px;padding:2px 12px;text-align:center;line-height:1.1}
+.tile .zh{display:block;font-size:20px;font-weight:700}.tile i{font:800 12px Nunito,sans-serif;font-style:normal}.tile.used{visibility:hidden}
+.slot{min-height:58px;border:3px dashed var(--soft);border-radius:16px;padding:4px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.5);font-size:14px;color:var(--soft)}
+.slot .tile{color:var(--ink)}
+.acts{display:flex;gap:8px;justify-content:center}.acts .btn{flex:1;max-width:300px}
+.bar{height:8px;border-radius:9px;background:#fff;border:2px solid var(--ink);overflow:hidden;flex:none}.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+body.master .py,body.master .ru,body.master .tile i,body.master .tg i{display:none!important}
+@media (min-aspect-ratio:13/10) and (max-height:520px){#play{flex-direction:row}#line{flex:1.35}.side{flex:1;justify-content:center;overflow:auto}#play .bar{display:none}.ask{min-height:60px}.ask>img{display:none}.hud{padding:2px 8px}.hello img{width:64px}#map{gap:7px;padding:6px 12px}.stop{padding:5px 10px}.stops{grid-template-columns:1fr 1fr}.stop .n{width:44px;height:44px}.slot{min-height:54px}.tile{padding:2px 8px}.msg{min-height:30px;padding:5px 10px;font-size:14px}.side{gap:5px}.slot{min-height:52px!important}.tile{min-height:44px;min-width:42px;padding:1px 6px}.tiles{gap:5px}.tile .zh{font-size:18px}.ask{padding:3px 8px}.ask .zh{font-size:20px}#map #nameBox input{min-height:40px}.stop small{font-size:13px}.hello p{font-size:14px;margin:0}}
+@media (min-width:900px) and (min-height:600px){.ask .zh{font-size:30px}.ask .py{font-size:18px}.ask .ru,.msg{font-size:17px}.tg .zh{font-size:23px}.tg i{font-size:14px}.tg em{font-size:16px}.tile .zh{font-size:26px}.tile i{font-size:15px}.hello img{width:130px}.hello h1{font-size:30px}.pp .st{font-size:19px}}
+@media (max-width:400px){.tg i{letter-spacing:-.4px}.pp .st{font-size:12px;padding:0 3px}.words small{font-size:11px}.stops{gap:8px}.stop{grid-template-columns:1fr;padding:8px}.stop .n{grid-row:auto;width:42px;height:42px;font-size:20px;margin-bottom:3px}.stop small{font-size:13px}.stop b{font-size:16px}.hello img{width:74px}.hello h1{font-size:19px}.hello p{font-size:14px}#map{gap:9px}.tile{padding:2px 9px}.hud .t{font-size:18px}}
+@media (max-width:400px) and (max-height:600px){.hello img,.stop .n{display:none}.tile{min-height:44px}.tile .zh{font-size:18px}.slot{min-height:54px}.ask{min-height:64px}.ask>img{display:none}#map{gap:7px;padding:8px}.r.off{display:none}.tiles{gap:5px}.msg{padding:5px 8px;font-size:14px;min-height:30px}.side{gap:5px}body.fix .ask{display:none}}
+/* окна */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(59,26,46,.6);padding:10px}.modal.on{display:grid}
+.box{background:#fff;border:4px solid var(--ink);border-radius:22px;padding:14px;width:min(560px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.box h2{margin:0;font-size:21px}.box p{margin:0}.box ul{margin:0;padding-left:20px;font-size:15px}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.words button{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:5px 3px;min-height:64px;line-height:1.15}.words button.new{background:#fff3c4}
+.words .zh{display:block;font-size:21px;font-weight:700}.words i{display:block;font:800 13px Nunito,sans-serif;font-style:normal}.words small{font-size:12px;color:var(--soft)}
+.big{font-size:40px;letter-spacing:6px;color:#e7cfdc;text-align:center;line-height:1}.big b{color:#eba900}
+#rTa{width:100%;height:120px;font:14px/1.3 system-ui;user-select:text;-webkit-user-select:text}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hud">
+  <a href="/me/#games" id="toMe" aria-label="В кабинет, к играм">← Игры</a>
+  <button id="toMap" hidden aria-label="К этапам">← Этапы</button>
+  <div class="t" id="hudT">谁最…？</div>
+  <button id="modeBtn" aria-label="Режим подсказок">Новичок</button>
+</header>
+<main class="scr on" id="map">
+  <div class="hello"><img src="/img/pair.webp" alt="Лав и Долли"><div><h1>Кастинг в Шанхае</h1><p id="hi">Лав снимает кино, Долли ведёт список актёров. Помоги им разобраться, кто здесь самый-самый.</p></div></div>
+  <div class="stops" id="stops"></div>
+  <div class="row"><button class="btn" id="wordsBtn">Слова и правило</button>
+    <div class="seg" role="group" aria-label="Режим"><button data-m="novice">Новичок</button><button data-m="master">Мастер</button></div></div>
+  <label class="row" id="nameBox" hidden>Как тебя зовут? <input id="nameIn" maxlength="24" autocomplete="off"></label>
+</main>
+<main class="scr" id="play">
+  <div id="line"></div>
+  <div class="side">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="ask"><img id="askImg" src="/img/love.webp" alt=""><div class="tx" id="askT" aria-live="polite"></div>
+      <button class="say" id="sayBtn" aria-label="Послушать ещё раз"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.500 5.500a8.500 8.500 0 0 1 0 13" stroke="currentColor" stroke-width="2.200" fill="none"/></svg></button></div>
+    <div id="work"></div>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="acts" id="acts"></div>
+  </div>
+</main>
+</div>
+<div class="modal" id="words" role="dialog" aria-modal="true" aria-label="Слова и правило"><div class="box">
+  <h2>Кто + <span class="zh">最</span> + какой</h2>
+  <p><span class="zh">大龙最高。</span> Далун самый высокий.<br>Ни <span class="zh">很</span>, ни <span class="zh">是</span> здесь не нужны.</p>
+  <div class="words" id="wList"></div>
+  <p style="font-size:14px">Нажми на слово, чтобы послушать. Жёлтые слова новые.</p>
+  <button class="btn" id="wClose">Понятно</button></div></div>
+<div class="modal" id="res" role="dialog" aria-modal="true" aria-label="Итоги"><div class="box">
+  <div class="big" id="rS"></div><h2 id="rT" style="text-align:center"></h2><p id="rP"></p><div id="rL"></div>
+  <p id="rSaved" hidden></p><textarea id="rTa" hidden readonly aria-label="Итоги для учителя"></textarea>
+  <div class="row"><button class="btn w" id="rAgain">Ещё раз</button><button class="btn w" id="rCopy">Скопировать для учителя</button><button class="btn p" id="rNext"></button></div></div></div>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),D=window.LD,by=Object.fromEntries(D.P.map(p=>[p.id,p]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const Z=s=>`<span class="zh">${s}</span>`;
+window.__miss=[];
+/* ---- сохранение ---- */
+const KEY='nm_lineup_v1';let S={stars:{},mode:'novice',name:''};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));const h=JSON.parse(localStorage.getItem('nm_hero')||'null');if(h&&h.name)S.name=h.name}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* ---- голос: один проигрыватель, чтобы звук работал на iPhone ---- */
+const au=new Audio();let sayN=0;
+function say(t,v=47){const i=D.VO[v+'|'+t];if(i==null){window.__miss.push(v+'|'+t);return Promise.resolve()}
+  const n=++sayN;au.src='a/'+String(i).padStart(2,'0')+'.mp3';
+  return new Promise(ok=>{const end=()=>{clearTimeout(tm);ok(n===sayN)};const tm=setTimeout(end,7000);au.onended=end;au.onerror=end;const p=au.play();if(p)p.catch(end)})}
+const hush=()=>{sayN++;au.pause()};
+/* ---- этапы ---- */
+const STOPS=[
+ {id:'cast',zh:'选',ru:'Выбор',d:'Лав зовёт актёра. Кого?',c:'#ffd34d'},
+ {id:'say',zh:'说',ru:'Описание',d:'Опиши актёра фразой',c:'#8be0ea'},
+ {id:'check',zh:'查',ru:'Проверка',d:'Долли напутала в списке',c:'#b9f0d2'},
+ {id:'call',zh:'听',ru:'Звонок',d:'Узнай, кто говорит, и ответь о себе',c:'#ffb3d3'}];
+const TIPS={hen:'После 最 не ставим 很: 大龙最高',shi:'是 перед прилагательным не нужно: 大龙最高',ord:'Порядок: кто + 最 + какой',word:'Повтори прилагательные в «Слова и правило»'};
+let C=null;
+function show(id){$('#map').classList.toggle('on',id==='map');$('#play').classList.toggle('on',id==='play');$('#toMap').hidden=id==='map';$('#toMe').hidden=id!=='map'}
+function map(){hush();C=null;show('map');$('#hudT').textContent='谁最…？';
+  $('#stops').innerHTML=STOPS.map(s=>{const k=S.stars[s.id]||0;return `<button class="stop" id="stop-${s.id}" data-stop="${s.id}"><span class="n" style="background:${s.c}" aria-hidden="true">${s.zh}</span><b>${s.ru}</b><small>${s.d}</small><span class="s" aria-label="${k} из 3 звёзд">${'★'.repeat(k)}${'☆'.repeat(3-k)}</span></button>`}).join('');
+  $('#nameBox').hidden=!!S.name}
+function mode(m){if(C&&m!=='master')C.cap=true;S.mode=m;save();document.body.classList.toggle('master',m==='master');$('#modeBtn').textContent=m==='master'?'Мастер':'Новичок';document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(C)size()}
+/* ---- ряд актёров ---- */
+function lineup(){C.ord=mix(D.P);draw()}
+function draw(){const w=$('#line').clientWidth,h=$('#line').clientHeight,rows=w>=560&&(w/h>2.2||innerHeight>=560&&w>h*1.5)?1:2;$('#line').dataset.rows=rows;
+  $('#line').style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;const n=10/rows;let o='';
+  for(let r=0;r<rows;r++)o+='<div class="r">'+C.ord.slice(r*n,r*n+n).map(p=>`<button class="pp" data-p="${p.id}" id="p-${p.id}" aria-label="${p.zh}, ${p.ru}, ${p.age} лет"><span class="f"><svg viewBox="0 0 ${p.w} ${p.h}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.svg}</svg></span><span class="tg"><span class="zh">${p.zh}</span><i>${p.py}</i><em>${p.age} 岁</em></span></button>`).join('')+'</div>';
+  $('#line').innerHTML=o;size();for(const k in C.st||{})stamp(k,C.st[k])}
+function size(){const L=$('#line'),rows=+L.dataset.rows||1,big=innerWidth>=900&&innerHeight>=600,tag=big?66:(S.mode==='master'?38:50),rh=L.clientHeight/(L.querySelector('.r.off')?1:rows),cw=L.clientWidth/(10/rows);
+  const u=Math.min((rh-tag-6)/205,cw/86);L.style.setProperty('--tag',tag+'px');L.style.setProperty('--u',u+'px');L.classList.toggle('tiny',u*170<76);
+  L.querySelectorAll('.pp').forEach(b=>{const p=by[b.dataset.p],s=b.querySelector('svg');s.style.height=p.h/2*u+'px';s.style.width=p.w/2*u+'px'})}
+new ResizeObserver(()=>{if(!C||!C.ord||!$('#line').clientHeight)return;const w=$('#line').clientWidth,h=$('#line').clientHeight,rows=w>=560&&(w/h>2.2||innerHeight>=560&&w>h*1.5)?1:2;
+  if(rows!=$('#line').dataset.rows){const sp=[...document.querySelectorAll('.pp.spot,.pp.ok')].map(b=>[b.dataset.p,b.classList.contains('ok')?'ok':'spot']);draw();sp.forEach(([i,c])=>cls(i,c))}else size()}).observe($('#line'));
+function stamp(id,t){const b=$('#p-'+id);if(!b)return;const o=b.querySelector('.st');if(o)o.remove();b.insertAdjacentHTML('beforeend',`<span class="st">${t}</span>`)}
+const cls=(id,c,on=true)=>{const b=$('#p-'+id);if(b)b.classList.toggle(c,on)};
+const only=id=>{const t=innerWidth<=400&&innerHeight<=600;document.querySelectorAll('.r').forEach(r=>r.classList.toggle('off',t&&!!id&&!r.querySelector('#p-'+id)));$('#line').style.gridTemplateRows=t&&id?'minmax(0,1fr)':`repeat(${$('#line').dataset.rows},minmax(0,1fr))`;size()};
+const wipe=()=>document.querySelectorAll('.pp').forEach(b=>b.classList.remove('ok','no','spot'));
+function ask(zh,py,ru,v,img,hide){C.v=()=>say(zh,v);$('#askImg').src='/img/'+(img||'love')+'.webp';
+  const full=`<div class="zh">${zh}</div><div class="py">${py}</div><div class="ru">${ru}</div>`;
+  if(hide){$('#askT').innerHTML='<div class="hid">Слушай. Если трудно, <button class="btn w" id="peek" style="min-height:40px;padding:2px 10px">покажи текст</button></div>';$('#peek').onclick=()=>{$('#askT').innerHTML=full}}else $('#askT').innerHTML=full;C.full=full;
+  return C.v()}
+const reveal=()=>{$('#askT').innerHTML=C.full};
+function msg(t,k=''){document.body.classList.toggle('fix',k==='bad'&&!!C&&C.id==='say');$('#msg').className='msg '+k;$('#msg').innerHTML=t}
+function acts(a){$('#acts').innerHTML='';a.forEach(([t,f,c,id])=>{const b=document.createElement('button');b.className='btn '+(c||'');b.textContent=t;if(id)b.id=id;b.onclick=f;$('#acts').append(b)})}
+const miss=(txt,tag)=>C.mist.push({txt,tag});
+function next(){C.i++;C.err=0;wipe();if(C.i>=C.q.length)return finish();$('#bar').style.width=C.i/C.q.length*100+'%';C.step(C.q[C.i])}
+const nextBtn=()=>acts([['Дальше →',next,'p','next']]);
+function start(id){hush();$('#res').classList.remove('on');C={id,i:-1,mist:[],cap:S.mode!=='master',err:0,st:{}};show('play');$('#hudT').textContent=STOPS.find(s=>s.id===id).ru;$('#work').innerHTML='';msg('');acts([]);
+  ({cast,say:describe,check,call})[id]();lineup();next()}
+const pick=on=>$('#line').classList.toggle('pick',on);
+$('#line').onclick=e=>{const b=e.target.closest('.pp');if(b&&C&&C.tap)C.tap(b.dataset.p)};
+$('#sayBtn').onclick=()=>C&&C.v&&C.v();
+const sup=(a,p)=>`${Z('最'+a)} — «самый ${D.ADJ[a][1].replace(' (о росте)','').replace(' (о мужчине)','')}»`.replace('самый красивая','самая красивая');
+/* 1. Лав зовёт актёра: на слух найти в ряду */
+function cast(){const who={高:'long',矮:'bao',胖:'li',瘦:'lin',老:'nai',年轻:'bao',累:'zhang',热情:'anna',酷:'jie'};C.q=mix(D.CAST);
+  C.step=a=>{pick(true);acts([]);msg('Нажми на актёра в ряду.');ask(`谁最${a}？`,`shéi zuì ${D.ADJ[a][0]}?`,`Кто самый ${D.ADJ[a][1]}?`,48,'love',S.mode==='master');
+    C.tap=id=>{const p=by[id],t=who[a];if(id===t){C.tap=null;pick(false);reveal();document.querySelectorAll('.pp').forEach(b=>b.classList.remove('no','spot'));cls(id,'ok');C.st[id]=C.st[id]?C.st[id]+' '+a:'最'+a;stamp(id,C.st[id]);msg(`Верно: ${Z(p.zh+'最'+a+'。')}`,'good');say(`${p.zh}最${a}。`);nextBtn()}
+      else{if(!C.err)miss(`谁最${a}？ Выбрано ${p.zh}, нужно ${by[t].zh}`,'word');C.err++;cls(id,'no');setTimeout(()=>cls(id,'no',false),600);reveal();msg(`Это ${Z(p.zh)}. А нужен ${sup(a)}.`+(C.err>1?' Смотри, кто подпрыгивает.':''),'bad');if(C.err>1)cls(t,'spot')}}}}
+/* 2. Собрать фразу об актёре */
+function describe(){pick(false);C.tap=null;C.q=mix(D.P.map(p=>p.id)).slice(0,7);
+  const obj=['高','胖','瘦','老','累'];
+  C.step=id=>{const p=by[id],right=[p.a].concat(id==='bao'?['矮']:[]),wrong=mix(obj.filter(a=>!right.includes(a))).slice(0,2),extra=C.i%2?'是':'很';
+    only(id);cls(id,'spot');const q=p.g==='f'?'她怎么样？':'他怎么样？';
+    ask(q,p.g==='f'?'tā zěnmeyàng?':'tā zěnmeyàng?',(p.g==='f'?'Какая она?':'Какой он?')+' Скажи с «самый».',48,'love');
+    const T=mix([[p.zh,p.py],['最','zuì'],[extra,extra==='是'?'shì':'hěn'],[p.a,D.ADJ[p.a][0]],...wrong.map(a=>[a,D.ADJ[a][0]])]);let put=[];
+    $('#work').innerHTML='<div class="slot" id="slot"></div><div class="tiles" id="tiles" style="margin-top:8px"></div>';msg('Собери фразу об актёре, который подпрыгивает.');
+    const tile=(i,u)=>`<button class="tile${u?' used':''}" data-t="${i}"><span class="zh">${T[i][0]}</span><i>${T[i][1]}</i></button>`;
+    const dr=()=>{$('#slot').innerHTML=put.length?put.map(i=>tile(i)).join(''):'Нажимай на слова по порядку';$('#tiles').innerHTML=T.map((_,i)=>tile(i,put.includes(i))).join('');const b=$('#done');if(b)b.disabled=put.length<2};
+    $('#tiles').onclick=e=>{const b=e.target.closest('.tile');if(b&&put.length<5){put.push(+b.dataset.t);dr()}};
+    $('#slot').onclick=e=>{const b=e.target.closest('.tile');if(b){put=put.filter(i=>i!==+b.dataset.t);dr()}};
+    acts([['Готово',()=>{const w=put.map(i=>T[i][0]),ans=w.join(''),good=p.zh+'最'+p.a;
+      if(ans===good){$('#slot').onclick=$('#tiles').onclick=null;$('#tiles').innerHTML='';C.st[id]='最'+p.a;stamp(id,C.st[id]);cls(id,'spot',false);cls(id,'ok');msg('Верно! Повтори вслух за голосом.','good');C.v=()=>say(good+'。');C.v();nextBtn();return}
+      let t,tag;if(w.includes('很')){t='После '+Z('最')+' слово '+Z('很')+' не нужно: «самый» уже сказано.';tag='hen'}else if(w.includes('是')){t=Z('是')+' перед прилагательным не нужно.';tag='shi'}
+      else if(w.some(x=>wrong.includes(x))){const x=w.find(x=>wrong.includes(x));t=`${Z(x)} значит «${D.ADJ[x][1]}». Посмотри на актёра ещё раз.`;tag='word'}
+      else{t=`Порядок такой: кто + ${Z('最')} + какой.`;tag='ord'}
+      if(!C.err)miss(`${ans} → ${good}`,tag);C.err++;if(C.err>1)t+=` Ответ: ${Z(good)}.`;msg(t,'bad')},'','done']]);dr()}}
+/* 3. Список Долли: верно или исправить */
+function check(){pick(false);C.tap=null;C.q=mix(D.CHECK.filter(x=>x[2])).slice(0,5).concat(mix(D.CHECK.filter(x=>!x[2])).slice(0,3));C.q=mix(C.q);
+  C.step=([id,a,fix])=>{const p=by[id];$('#work').innerHTML='';ask(`${p.zh}最${a}。`,`${p.py} zuì ${D.ADJ[a][0]}.`,`${p.ru[0].toUpperCase()+p.ru.slice(1)}: самый ${D.ADJ[a][1]}`.replace('бабушка','Бабушка').replace(/(Ван: )самый (\S+)ый|(Ван: )самый (\S+)ой/,(m,x,y,x2,y2)=>`${x||x2}самая ${y||y2}ая`),47,'dolly',S.mode==='master');msg('Долли записала так. Верно?');
+    const done=()=>{const f=fix||a;reveal();C.st[id]='最'+f;stamp(id,C.st[id]);wipe();cls(id,'ok');$('#work').innerHTML='';msg(`${Z(p.zh+'最'+f+'。')} Теперь в списке порядок.`,'good');C.v=()=>say(`${p.zh}最${f}。`);C.v();nextBtn()};
+    const tell=yes=>{if(yes===!fix)return fix?repair():done();
+      if(!C.err)miss(fix?`${p.zh}最${a}: это неверно, нужно ${p.zh}最${fix}`:`${p.zh}最${a}: это верно`,'word');C.err++;reveal();cls(id,'spot');
+      msg(fix?`Посмотри на ${Z(p.zh)}: ${Z(a)} значит «${D.ADJ[a][1]}».`:`Всё верно: ${Z(a)} значит «${D.ADJ[a][1]}».`,'bad')};
+    const repair=()=>{reveal();cls(id,'spot');acts([]);msg(`Не ${Z(a)}, а какой? Исправь список.`);const o=mix([fix,a,mix(['高','胖','瘦','累','老'].filter(x=>x!==fix&&x!==a))[0]]);
+      $('#work').innerHTML='<div class="tiles">'+o.map(x=>`<button class="tile" data-x="${x}"><span class="zh">${p.zh}最${x}</span><i>${p.py} zuì ${D.ADJ[x][0]}</i></button>`).join('')+'</div>';
+      $('#work').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;if(x===fix){$('#work').onclick=null;done()}else{if(!C.err)miss(`${p.zh}最${x} → ${p.zh}最${fix}`,'word');C.err++;msg(`${Z(x)} значит «${D.ADJ[x][1]}». Попробуй ещё.`,'bad')}}};
+    acts([['对 Верно',()=>tell(true),'','yes'],['不对 Неверно',()=>tell(false),'w','no']])}}
+/* 4. Звонок: узнать актёра по голосу; потом ответить о себе */
+function call(){C.q=mix(D.RIDDLE).slice(0,6).concat(['cute','tall','young']);
+  C.step=x=>{if(typeof x==='string')return mine(x);const [id,zh,py,ru]=x;pick(true);acts([]);$('#work').innerHTML='';msg('Кто звонит? Нажми на актёра.');ask(zh,py,ru,by[id].v,'dolly',true);
+    C.tap=k=>{const p=by[id];if(k===id){C.tap=null;pick(false);reveal();wipe();cls(id,'ok');msg(`Да, это ${Z(p.zh)}!`,'good');C.v();nextBtn()}
+      else{if(!C.err)miss(`«${zh}» Это ${p.zh}, а не ${by[k].zh}`,'word');C.err++;cls(k,'no');setTimeout(()=>cls(k,'no',false),600);msg(C.err>1?'Прочитай текст и посмотри, кто подпрыгивает.':`Это не ${Z(by[k].zh)}. Послушай ещё раз: возраст подписан под каждым.`,'bad');if(C.err>1){reveal();cls(id,'spot')}else C.v()}}};
+  const mine=k=>{wipe();const end=z=>{msg(`Скажи вслух: ${Z(z)}`,'good');C.v=()=>say(z);C.v();nextBtn()};
+    if(k==='cute'){pick(true);acts([]);msg(`${Z('觉得')} juéde: «считать, думать». Здесь нет неверного ответа.`);ask('你觉得谁最可爱？','nǐ juéde shéi zuì kě’ài?','Как ты думаешь, кто самый милый?',48,'love');C.tap=id=>{C.tap=null;pick(false);cls(id,'ok');end(`我觉得${by[id].zh}最可爱。`)};return}
+    pick(false);C.tap=null;acts([]);const a=k==='tall'?'高':'年轻';ask(`你家谁最${a}？`,`nǐ jiā shéi zuì ${D.ADJ[a][0]}?`,`Кто у тебя в семье самый ${D.ADJ[a][1]}?`,48,'love');msg('Ответь о своей семье.');
+    $('#work').innerHTML='<div class="tiles">'+D.FAMILY.map(f=>`<button class="tile" data-f="${f[0]}" aria-label="${f[2]}"><span class="zh">${f[0]}</span><i>${f[1]}</i></button>`).join('')+'</div>';
+    $('#work').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;$('#work').onclick=null;$('#work').innerHTML='';const f=b.dataset.f;end(`${f==='我'?'':'我'}${f}最${a}。`)}}}
+/* ---- итоги ---- */
+function finish(){hush();const n=C.mist.length,raw=n<=1?3:n<=3?2:1,st=C.cap?Math.min(2,raw):raw,s=STOPS.find(x=>x.id===C.id),i=STOPS.indexOf(s),m=C.mist,cap=C.cap;
+  S.stars[s.id]=Math.max(S.stars[s.id]||0,st);save();
+  $('#rS').innerHTML=[0,1,2].map(k=>k<st?'<b>★</b>':'★').join('');$('#rT').innerHTML=Z(st===3?'太棒了！':st===2?'很好！':'加油！');
+  $('#rP').textContent=n?`Ошибок: ${n}.`:'Ни одной ошибки.';if(cap&&raw===3)$('#rP').textContent+=' Третью звезду дают в режиме «Мастер»: без пиньиня и перевода.';
+  const tags=[...new Set(m.map(x=>x.tag))];$('#rL').innerHTML=n?`<ul>${m.map(x=>`<li>${esc(x.txt)}</li>`).join('')}</ul><p style="margin-top:6px"><b>Повторить:</b> ${tags.map(t=>TIPS[t]).join('. ')}.</p>`:'';
+  const d=new Date();$('#rTa').value=`Nihao Mickey · «Кто самый…?» 谁最…？\nУченик: ${S.name||'—'}\nЭтап: ${s.ru}\nЗвёзды: ${st}/3 (режим: ${cap?'Новичок':'Мастер'})\nОшибок: ${n}${m.map(x=>'\n• '+x.txt).join('')}\nДата: ${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}`;
+  $('#rTa').hidden=true;$('#rCopy').textContent='Скопировать для учителя';const last=i===STOPS.length-1;$('#rNext').textContent=last?'К этапам':`Дальше: ${STOPS[i+1].ru} →`;
+  $('#rNext').onclick=()=>{$('#res').classList.remove('on');last?map():start(STOPS[i+1].id)};$('#rAgain').onclick=()=>{$('#res').classList.remove('on');start(s.id)};
+  $('#res').classList.add('on');$('#rNext').focus();cloud(s.id,st,m,cap)}
+const NM_API="https://script.google.com/macros/s/AKfycby0VlIFWX8RGrJPOwrkZnwaATEuvcn04RWazptkG_SaBefE92KgxRVFk3z3_PPSacgs/exec";
+function cloud(stop,st,m,cap){const el=$('#rSaved');el.hidden=true;let tok=null;try{tok=localStorage.getItem('nm-token')}catch(e){}
+  if(!tok||!/nihaomickey\.com$|^localhost$/.test(location.hostname))return;const no=()=>{el.textContent='В кабинет не сохранилось. Скопируй итоги и отправь учителю.'};
+  el.textContent='Сохраняю в кабинет…';el.hidden=false;
+  fetch(NM_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'game.save',token:tok,game:'lineup',stop,stars:st,mode:cap?'novice':'master',mist:m.map(x=>x.txt).slice(0,4)})}).then(r=>r.json()).then(d=>{d&&d.ok?el.textContent='✓ Сохранено в кабинет, учитель увидит':no()}).catch(no)}
+$('#rCopy').onclick=()=>{const fb=()=>{$('#rTa').hidden=false;$('#rTa').select();$('#rCopy').textContent='Выдели и скопируй'};try{navigator.clipboard.writeText($('#rTa').value).then(()=>{$('#rCopy').textContent='Скопировано ✓'},fb)}catch(e){fb()}};
+/* ---- кнопки ---- */
+$('#stops').onclick=e=>{const b=e.target.closest('[data-stop]');if(b)start(b.dataset.stop)};
+$('#toMap').onclick=map;$('#modeBtn').onclick=()=>mode(S.mode==='master'?'novice':'master');
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mode(b.dataset.m));
+$('#nameIn').onchange=e=>{S.name=e.target.value.trim();save()};
+$('#wList').innerHTML=Object.entries(D.ADJ).map(([z,[p,r]])=>`<button data-w="${z}" class="${D.NEW.includes(z)?'new':''}"><span class="zh">${z}</span><i>${p}</i><small>${r}</small></button>`).join('');
+$('#wList').onclick=e=>{const b=e.target.closest('[data-w]');if(b)say(b.dataset.w)};
+$('#wordsBtn').onclick=()=>{$('#words').classList.add('on');$('#wClose').focus({preventScroll:true})};$('#wClose').onclick=()=>{hush();$('#words').classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#words').classList.remove('on')});
+window.NM={state:()=>C,start};mode(S.mode);map();
+</script>
+</body>
+</html>
